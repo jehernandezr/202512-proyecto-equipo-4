@@ -1,0 +1,26 @@
+{
+  "name": "proyecto-base",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "",
+  "description": "Proyecto base para el curso Pruebas Automatizadas de Software",
+  "keywords": [
+    "jest",
+    "puppeteer",
+    "misw"
+  ],
+  "homepage": "https://github.com/Uniandes-MISW4103/proyecto-base#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Uniandes-MISW4103/proyecto-base.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Uniandes-MISW4103/proyecto-base/issues"
+  },
+  "workspaces": [
+    "e2e/*",
+    "reconocimiento/*",
+    "vrt/*"
+  ],
+  "scripts": {}
+}
