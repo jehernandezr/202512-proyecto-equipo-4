@@ -19,4 +19,24 @@
 
 ## Información Adicional
 
-- **Notas Importantes**: [Cualquier otra información relevante para el equipo]
+- **Notas Importantes**:
+  - La instalación de dependencias de `misw-4103-monkey` se realiza con:  
+    ```bash
+    npm install -w monkey
+    ```
+  - La instalación de dependencias de `misw-4103-ripper` se realiza con:  
+    ```bash
+    npm install -w ripuppet
+    ```
+  - Para abrir Cypress desde el workspace `misw-4103-monkey`, usa:  
+    ```bash
+    npx --workspace=monkey cypress open
+    ```
+  - Para ejecutar `index.js` desde el workspace `ripuppet`, usa:  
+    ```bash
+    npm run start --workspace=ripuppet
+    ```
+  - Si al ejecutar `ripuppet` aparece un error sobre navegadores de Playwright, debes instalar los binarios ejecutando:  
+    ```bash
+    npx --workspace=ripuppet playwright install
+    ```
