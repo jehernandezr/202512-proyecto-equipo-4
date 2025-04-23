@@ -22,7 +22,7 @@
 - **Notas Importantes**:
   - La instalación de dependencias de `misw-4103-monkey` se realiza con:  
     ```bash
-    npm install -w monkey
+    npm install -w monkey cypress@4.11 --save-dev
     ```
   - La instalación de dependencias de `misw-4103-ripper` se realiza con:  
     ```bash
