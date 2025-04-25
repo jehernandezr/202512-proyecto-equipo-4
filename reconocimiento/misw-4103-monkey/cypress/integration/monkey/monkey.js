@@ -4,7 +4,7 @@ var fs = require('fs')
 
 const url = Cypress.config('baseUrl') || "http://localhost:2368/ghost/"
 const appName = Cypress.env('appName')|| "Ghost"
-const events = Cypress.env('events')|| 100
+const events = Cypress.env('events')|| 1000
 const delay = Cypress.env('delay') || 100
 var seed = Cypress.env('seed')
 
@@ -517,6 +517,7 @@ describe( `${appName} under monkeys`, function() {
         cy.get('input[name="password"]').type('Uniandes123.')
         cy.get('button.login').click()
     })
+
     cy.on('uncaught:exception', (err)=>{
         cy.task('genericLog', {'message':`An exception occurred: ${err}`});
         cy.task('genericReport', {'html': `<p><strong>Uncaught exception: </strong>${err}</p>`});
