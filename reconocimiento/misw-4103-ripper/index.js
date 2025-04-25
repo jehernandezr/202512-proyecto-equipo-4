@@ -85,6 +85,17 @@ console.log(inputValues);
       //-------------------------------------------------------------------------------------------------------------------------------------------------
       //Web application ripping
       //Initial params: Playwright's Page object, URL of the current page, index of current page, parent's index
+      await page.goto(`${baseUrl}/#/signin`, { waitUntil: 'networkidle' });
+
+      await page.waitForSelector('input[name="identification"]', { timeout: 10000 });
+
+      await page.fill('input[name="identification"]', 'equipo-4@email.com');
+      await page.fill('input[name="password"]', 'Uniandes123.');
+
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: 'networkidle' }),
+        page.click('button.login')
+      ]);
       await recursiveExploration(page, baseUrl, 0, -1); 
   
       printTree(); //Log in the console
