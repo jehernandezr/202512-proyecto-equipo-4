@@ -468,6 +468,14 @@ function tab(){
     cy.task("logCommand", { funtype: "Selector focus (tab)", info: info})
 }
 
+function loginGhost() {
+    cy.visit('http://localhost:2368/ghost/#/signin');
+    cy.get('input[name="identification"]').type('equipo-4@email.com');
+    cy.get('input[name="password"]').type('Uniandes123.');
+    cy.get('button.login').click();
+    cy.wait(2000);
+}
+
 function getEvtType(i){
     if(i===0) return "Random click"
     else if (i===1) return "Scroll event"
@@ -507,30 +515,28 @@ function randomEvent(){
     }
 }
 
-var pending_events = [,,,,,] 
+var pending_events = [,,,,,]
+
+cy.on('uncaught:exception', (err)=>{
+    cy.task('genericLog', {'message':`An exception occurred: ${err}`});
+    cy.task('genericReport', {'html': `<p><strong>Uncaught exception: </strong>${err}</p>`});
+});
+cy.on('window:alert', (text)=>{
+    cy.task('genericLog', {'message':`An alert was fired with the message: "${text}"`});
+    cy.task('genericReport', {'html': `<p><strong>An alert was fired with the message: </strong>${text}</p>`});
+});
+cy.on('fail', (err)=>{
+    cy.task('genericLog', {'message':`The test failed with the following error: ${err}`});
+    cy.task('genericReport', {'html': `<p><strong>Test failed with the error: </strong>${err}</p>`});
+    return false;
+});
 
 describe( `${appName} under monkeys`, function() {
     //Listener
     before(() => {
-        cy.visit('http://localhost:2368/ghost/#/signin')
-        cy.get('input[name="identification"]').type('equipo-4@email.com')
-        cy.get('input[name="password"]').type('Uniandes123.')
-        cy.get('button.login').click()
+        loginGhost();
     })
 
-    cy.on('uncaught:exception', (err)=>{
-        cy.task('genericLog', {'message':`An exception occurred: ${err}`});
-        cy.task('genericReport', {'html': `<p><strong>Uncaught exception: </strong>${err}</p>`});
-    });
-    cy.on('window:alert', (text)=>{
-        cy.task('genericLog', {'message':`An alert was fired with the message: "${text}"`});
-        cy.task('genericReport', {'html': `<p><strong>An alert was fired with the message: </strong>${text}</p>`});
-    });
-    cy.on('fail', (err)=>{
-        cy.task('genericLog', {'message':`The test failed with the following error: ${err}`});
-        cy.task('genericReport', {'html': `<p><strong>Test failed with the error: </strong>${err}</p>`});
-        return false;
-    });
     it(`visits ${appName} and survives monkeys`, function() {
         if(!seed) seed = getRandomInt(0, Number.MAX_SAFE_INTEGER);
 

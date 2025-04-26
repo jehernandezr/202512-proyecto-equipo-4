@@ -522,8 +522,8 @@ function fillInput(){ //Or fill form
             if(!Cypress.dom.isHidden(inp)) {
                 focused = true;
                 if(inp.getAttribute("type") == "email"){
-                    let type = faker.internet.email;
-                    cy.wrap(inp).type(faker.internet.email);
+                    let type = faker.internet.email();
+                    cy.wrap(inp).type(faker.internet.email());
                     info = `Input ${inp.id} was filled with ${type}`
                 }
                 else if(inp.getAttribute("type") == "button" || inp.getAttribute("type") == "submit" || inp.getAttribute("type") == "radio" || inp.getAttribute("type") == "checkbox"){
@@ -590,7 +590,16 @@ function clearLocalStorage(){
 }
 function clearCookies(){
     cy.clearCookies();
-    cy.task("logCommand", {funtype: "Chaos: Clear cookies", info: "Cookies are clear"})
+    cy.task("logCommand", {funtype: "Chaos: Clear cookies", info: "Cookies are clear"});
+    loginGhost();
+}
+
+function loginGhost() {
+    cy.visit('http://localhost:2368/ghost/');
+    cy.get('input[name="identification"]', { timeout: 10000 }).should('be.visible').type('equipo-4@email.com');
+    cy.get('input[name="password"]', { timeout: 10000 }).should('be.visible').type('Uniandes123.');
+    cy.get('button.login').should('be.visible').click();
+    cy.wait(2000);
 }
 
 //var screenshotIndex = 0;
@@ -637,28 +646,26 @@ const functions = [
     [fillInput, clearInput, clickRandAnchor, clickRandButton]
 ];
 
+cy.on('uncaught:exception', (err)=>{
+    cy.task('genericLog', {'message':`An exception occurred: ${err}`})
+    cy.task('genericReport', {'html': `<p><strong>Uncaught exception: </strong>${err}</p>`});
+});
+cy.on('window:alert', (text)=>{
+    cy.task('genericLog', {'message':`An alert was fired with the message: "${text}"`})
+    cy.task('genericReport', {'html': `<p><strong>An alert was fired with the message: </strong>${text}</p>`});
+});
+cy.on('fail', (err)=>{
+    cy.task('genericLog', {'message':`The test failed with the following error: ${err}`});
+    cy.task('genericReport', {'html': `<p><strong>Test failed with the error: </strong>${err}</p>`});
+    return false;
+});
+
 describe( `${appName} under smarter monkeys`, function() {
     //Listeners
     before(() => {
-        cy.visit('http://localhost:2368/ghost/#/signin')
-        cy.get('input[name="identification"]').type('equipo-4@email.com')
-        cy.get('input[name="password"]').type('Uniandes123.')
-        cy.get('button.login').click()
+        loginGhost();
     })
 
-    cy.on('uncaught:exception', (err)=>{
-        cy.task('genericLog', {'message':`An exception occurred: ${err}`})
-        cy.task('genericReport', {'html': `<p><strong>Uncaught exception: </strong>${err}</p>`});
-    });
-    cy.on('window:alert', (text)=>{
-        cy.task('genericLog', {'message':`An alert was fired with the message: "${text}"`})
-        cy.task('genericReport', {'html': `<p><strong>An alert was fired with the message: </strong>${text}</p>`});
-    });
-    cy.on('fail', (err)=>{
-        cy.task('genericLog', {'message':`The test failed with the following error: ${err}`});
-        cy.task('genericReport', {'html': `<p><strong>Test failed with the error: </strong>${err}</p>`});
-        return false;
-    });
     it(`visits ${appName} and survives smarter monkeys`, function() {
         if(!seed) seed = getRandomInt(0, Number.MAX_SAFE_INTEGER);
         
