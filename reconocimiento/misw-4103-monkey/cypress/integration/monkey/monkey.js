@@ -367,6 +367,9 @@ function horizontalScrollBk(){
 }
 
 function reload(){
+    cy.window().then((win) => {
+        win.onbeforeunload = null;
+    });
     cy.reload()
     focused = false
     cy.task("logCommand", { funtype: "Page navigation (Reload)", info: "Successfully reloaded the page"})

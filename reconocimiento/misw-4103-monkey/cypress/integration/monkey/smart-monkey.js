@@ -5,7 +5,7 @@ var faker = require('faker');
 
 const url = Cypress.config('baseUrl') || "http://localhost:2368/ghost/";
 const appName = Cypress.env('appName')|| "Ghost";
-const events = Cypress.env('events')|| 100;0
+const events = Cypress.env('events')|| 1000;
 const delay = Cypress.env('delay') || 100;
 var seed = Cypress.env('seed');
 
@@ -531,27 +531,27 @@ function fillInput(){ //Or fill form
                     info = `Input ${inp.id} of type ${inp.getAttribute()} was clicked`
                 }
                 else if(inp.getAttribute("type") == "date"){
-                    let type = faker.date;
-                    cy.wrap(inp).type(faker.date);
+                    let type = faker.date();
+                    cy.wrap(inp).type(faker.date());
                     info = `Input ${inp.id} was filled with ${type}`
                 }
                 else if(inp.getAttribute("type") == "tel"){
-                    let type = faker.phone;
+                    let type = faker.phone();
                     cy.wrap(inp).type(type);
                     info = `Input ${inp.id} was filled with ${type}`
                 }
                 else if(inp.getAttribute("type") == "url"){
-                    let type = faker.internet.url
+                    let type = faker.internet.url();
                     cy.wrap(inp).type(type);
                     info = `Input ${inp.id} was filled with ${type}`
                 }
                 else if(inp.getAttribute("type") == "number"){
-                    let type = faker.random.number
+                    let type = faker.random.number();
                     cy.wrap(inp).type(type);
                     info = `Input ${inp.id} was filled with ${type}`
                 }
                 else if(inp.getAttribute("type") == "text" || inp.getAttribute("type") == "password"){
-                    let type = faker.random.alphaNumeric
+                    let type = faker.random.alphaNumeric();
                     cy.wrap(inp).type(type);
                     info = `Input ${inp.id} was filled with ${type}`
                 }
