@@ -44,3 +44,19 @@ Se observaron algunas secciones, como "Explorar", que no fueron visitadas autom�
 Dado que el manejo avanzado de navegación interna de SPAs implicaba una complejidad mayor (capturar cambios de DOM en vivo), se optó por mantener el alcance de la actividad en las vistas principales requeridas.
 
 ### El resumen de los pros y los contras de las herramientas para pruebas de reconocimiento
+
+Pros:
+
+- Nos permiten encontrar errores que en pruebas normales sería difícil detectar.
+
+- Sirven para validar cómo se comporta el sistema ante eventos inesperados o escenarios raros.
+
+- Son útiles cuando no conocemos todos los flujos posibles de la aplicación.
+
+Contras:
+
+- No cubren de manera ordenada toda la aplicación, puede quedar información importante sin probar.
+
+- Los errores que aparecen a veces son poco expresivos.
+
+- Si no se limitan bien los eventos, pueden terminar probando cosas poco útiles.
