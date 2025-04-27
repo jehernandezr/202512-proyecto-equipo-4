@@ -13,7 +13,7 @@
 ## Acuerdos del Equipo
 
 
-## 📋 Estrategias para el grupo de estudio
+### Estrategias para el grupo de estudio
 
 1. **Metodología clara para cada reunión**  
    - **Lunes**:
@@ -36,7 +36,7 @@
 5. **Trabajo en subgrupos**
    - Para tareas complejas y para hacer revisión entre pares.
 
-## 📝 Acuerdos de trabajo sugeridos
+### Acuerdos de trabajo sugeridos
 
 - **Asistencia**: Avisar con tiempo si no se puede asistir a una reunión.
 - **Responsabilidad individual**: Cada miembro se encarga de sus tareas asignadas.
