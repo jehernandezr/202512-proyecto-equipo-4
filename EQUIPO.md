@@ -65,19 +65,19 @@
     ```bash
     npx --workspace=monkey cypress open
     ```
-     - Para ejecutar `monkey.js`
+     - Para ejecutar `monkey.js` de manera individual y obtener video
     ```bash
     npx --workspace=monkey cypress run --spec "cypress/integration/monkey/monkey.js"
-   ```
-   - Para ejecutar `smart-monkey.js`
+    ```
+    - Para ejecutar `smart-monkey.js` de manera individual y obtener video
     ```bash
     npx --workspace=monkey cypress run --spec "cypress/integration/monkey/smart-monkey.js"
     ```
   - Para ejecutar `index.js` desde el workspace `ripuppet`, usa:  
-    ```bash
-    npm run start --workspace=ripuppet
-    ```
+      ```bash
+      npm run start --workspace=ripuppet
+      ```
   - Si al ejecutar `ripuppet` aparece un error sobre navegadores de Playwright, debes instalar los binarios ejecutando:  
-    ```bash
-    npx --workspace=ripuppet playwright install
-    ```
+     ```bash
+     npx --workspace=ripuppet playwright install
+     ```
