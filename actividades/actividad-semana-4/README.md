@@ -12,6 +12,7 @@
 | Fernando Parra Villareal   | f.parrav@uniandes.edu.co      |
 | Jonatan Hernandez Rubio    | je.hernandezr@uniandes.edu.co |
 
+---
 
 ## Enlaces y Referencias
 > [!NOTE]
@@ -40,9 +41,11 @@
 |Análisis de resultados de Monkey y Ripper| 27/04/2025|
 |Video de corrección de la Estrategia de Pruebas y Pros y Contras de las pruebas de reconocimiento|  27/04/2025 |
 
+---
+
 ### Monkey Testing - Resultados
 
-
+---
 
 ### Ripper Testing - Resultados
 
@@ -53,6 +56,8 @@ Como resultado, el Ripper identificó y exploró las principales vistas del sist
 Se observaron algunas secciones, como "Explorar", que no fueron visitadas automáticamente. Esto se debe a que Ghost Admin es una SPA (Single Page Application), donde ciertos cambios de vista no ocurren a través de enlaces tradicionales, sino mediante actualizaciones dinámicas del contenido sin recargar la página.
 
 Dado que el manejo avanzado de navegación interna de SPAs implicaba una complejidad mayor (capturar cambios de DOM en vivo), se optó por mantener el alcance de la actividad en las vistas principales requeridas.
+
+---
 
 ### El resumen de los pros y los contras de las herramientas para pruebas de reconocimiento
 
