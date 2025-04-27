@@ -87,6 +87,17 @@ La prueba `monkey.js` fue ejecutada sobre el sistema Ghost de manera aleatoria y
 
 En términos generales, la aplicación Ghost se comportó de manera correcta en las secciones donde el monkey y el smart-monkey lograron interactuar exitosamente.
 
+### Resumen de los pros y contras de las pruebas de Monkey 
+Pros:
+- Al ejecutar eventos aleatorios en diferentes partes de la página, se simula escenarios inusuales o poco frecuentes.
+- Al ejecutar una gran cantidad de acciones de manera repetitiva se puede probar la estabilidad de la app bajo estrés.
+- Las pruebas Monkey pueden ejecutarse sin necesidad de conocer todos los flujos de trabajo de la app Ghost.
+
+Contras:Contras:
+- Al no seguir un plan definido, las pruebas de Monkey no garantizan que todos las secciones de la app sean probadas de manera sistemática.
+- Si se detecta un error, puede ser difícil de replicar debido a la aleatoriedad de los eventos.
+- Si no se limitan bien los tipos de eventos, pueden probar funciones o áreas irrelevantes de la aplicación, lo que genera resultados innecesarios.
+
 ---
 
 ### Ripper Testing - Resultados
@@ -112,19 +123,6 @@ Adicionalmente, se dejó registrado un video donde se observa la navegación a t
 
 De igual forma, las capturas de pantalla tomadas durante la ejecución y el reporte en formato HTML que visualiza el grafo están disponibles en el repositorio, bajo la ruta:
 actividades/actividad-semana-4/resultados-de-ejecucion/misw-4103-ripper
-
----
-
-### Resumen de los pros y contras de las pruebas de Monkey 
-Pros:
-- Al ejecutar eventos aleatorios en diferentes partes de la página, se simula escenarios inusuales o poco frecuentes.
-- Al ejecutar una gran cantidad de acciones de manera repetitiva se puede probar la estabilidad de la app bajo estrés.
-- Las pruebas Monkey pueden ejecutarse sin necesidad de conocer todos los flujos de trabajo de la app Ghost.
-
-Contras:Contras:
-- Al no seguir un plan definido, las pruebas de Monkey no garantizan que todos las secciones de la app sean probadas de manera sistemática.
-- Si se detecta un error, puede ser difícil de replicar debido a la aleatoriedad de los eventos.
-- Si no se limitan bien los tipos de eventos, pueden probar funciones o áreas irrelevantes de la aplicación, lo que genera resultados innecesarios.
 
 ### Resumen de los pros y contras de las pruebas de RIPuppet
 
