@@ -9,7 +9,7 @@
 |----------------------------|-------------------------------|
 | Daniela Rojas Bedoya       | d.rojasb@uniandes.edu.co      |
 | Daniel Serna Osorio        | d.sernao@uniandes.edu.co      |
-| Fernando Parra Villareal   | f.parrav@uniandes.edu.co      |
+| Fernando Parra Villarreal   | f.parrav@uniandes.edu.co      |
 | Jonatan Hernandez Rubio    | je.hernandezr@uniandes.edu.co |
 
 ---
@@ -43,7 +43,49 @@
 
 ---
 
-### Monkey Testing - Resultados
+### Monkey y Smart-Monkey Testing - Resultados
+
+La prueba `monkey.js` fue ejecutada sobre el sistema Ghost de manera aleatoria y de allí se determinó:
+
+- Se detectó que el proceso de Sign In en Ghost requiere campos obligatorios para email y password. Se solucionó mediante el uso de la función `loginGhost()` para iniciar sesión antes de la ejecución del monkey y el smart-monkey.
+
+- Se detectó que después de ejecutar `clearCookies()`, Ghost redireccionaba a la página de inicio de sesión, haciendo fallar la prueba. Se solucionó agregando la función `loginGhost()` dentro de la función `clearCookies()` para asegurar el inicio de sesión luego de borrar las cookies.
+
+- Se detectó que la app Ghost tiene secciones donde no permitían el desplazamiento, haciendo fallar las pruebas. Se solucionó por medio de la adición del atributo `{ensureScrollable: false}` en la función `cy.scrollTo()`.
+
+- Se actualizó la versión de Cypress de `4.2.0` a `4.11.0` para poder usar correctamente `cy.scrollTo(curX, curY, { ensureScrollable: false })`.
+
+- Se detectó que la app Ghost tiene elementos ocultos (`style="display: none;"`) que no permiten la interacción, haciendo fallar las pruebas. Se solucionó mediante la adición del atributo `{force: true}` en la función `dblclick()`.
+
+- Se detectó que en ocasiones el Monkey recargaba una página en edición, lo que provocaba el lanzamiento de un popup de advertencia sobre cambios no guardados. Se solucionó mediante el uso de `win.onbeforeunload = null` dentro de la función `reload()`.
+
+- Se destaca que los puntos mencionados anteriormente **no correspondían a defectos de la app Ghost**, sino a **ajustes en la prueba** para una óptima ejecución.
+
+- Se optimizó la ejecución corriendo las pruebas en paralelo (`monkey` y `smart-monkey`) para mejorar la eficiencia y simular al menos dos usuarios interactuando con la app Ghost.
+
+- Se ejecutó múltiples veces la prueba monkey configurada a **1000 eventos aleatorios** (~55 minutos), logrando el `logEnd` en múltiples ocasiones.
+
+- Se ejecutó múltiples veces la prueba monkey configurada a **1000 eventos aleatorios** (~65 minutos) sin lograr `logEnd`, por lo cual se limitó a **500 eventos aleatorios**.
+
+- Se optimizó la ejecución corriendo las pruebas en modalidad **headless**, reduciendo los tiempos de pruebas (~15 minutos) con los eventos configurados.
+
+### Conclusiones de comportamiento observadas
+
+- El proceso de **inicio de sesión** funcionó correctamente con y sin credenciales explícitas.
+
+- La app Ghost se comportó de manera errática luego de múltiples ejecuciones de limpieza de cookies, quedando congelada en el Dashboard.
+
+- La sección **Dashboard** funcionó correctamente bajo las pruebas de monkey y smart-monkey.
+
+- La sección **Posts** permitió la creación de nuevos posts en múltiples ocasiones, quedando como borradores debido a la aleatoriedad de los eventos.
+
+- La app Ghost se comportó correctamente en **diferentes tamaños de pantalla**, tanto de escritorio como de dispositivos móviles.
+
+- La **barra lateral de navegación** de Ghost respondió adecuadamente a los eventos aleatorios.
+
+- La sección de **Miembros (Members)** funcionó de manera correcta, aunque el monkey no logró crear un nuevo miembro en las pruebas realizadas.
+
+En términos generales, la aplicación Ghost se comportó de manera correcta en las secciones donde el monkey y el smart-monkey lograron interactuar exitosamente.
 
 ---
 
