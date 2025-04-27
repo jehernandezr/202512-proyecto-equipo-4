@@ -1,12 +1,13 @@
 # Equipo de Trabajo
 
-| Nombre Completo       | Correo Electrónico            |
-|-----------------------|-------------------------------|
-| Nombre Integrante 1   | correo1@uniandes.edu.co       |
-|                       |                               |
-|                       |                               |
-|                       |                               |
+| Nombre Completo            | Correo Electrónico            |
+|----------------------------|-------------------------------|
+| Daniela Rojas Bedoya       | d.rojasb@uniandes.edu.co      |
+| Daniel Serna Osorio        | d.sernao@uniandes.edu.co      |
+| Fernando Parra Villarreal   | f.parrav@uniandes.edu.co      |
+| Jonatan Hernandez Rubio    | je.hernandezr@uniandes.edu.co |
 
+---
 
 
 ## Acuerdos del Equipo
