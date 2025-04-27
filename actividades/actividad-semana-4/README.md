@@ -129,11 +129,14 @@ Contras:Contras:
 ### Resumen de los pros y contras de las pruebas de RIPuppet
 
 Pros:
-- Nos permiten encontrar errores que en pruebas normales sería difícil detectar.
-- Sirven para validar cómo se comporta el sistema ante eventos inesperados o escenarios raros.
-- Son útiles cuando no conocemos todos los flujos posibles de la aplicación.
+- Permite recorrer la aplicación de forma estructurada, identificando las principales vistas del sistema.
+- Es útil para reconocer la arquitectura de navegación cuando no conocemos todos los flujos posibles de la aplicación.
+- Ayuda a construir grafos de navegación que permiten visualizar el flujo de interacción entre secciones.
 
 Contras:
 - No cubren de manera ordenada toda la aplicación, puede quedar información importante sin probar.
-- Los errores que aparecen a veces son poco expresivos.
-- Si no se limitan bien los eventos, pueden terminar probando cosas poco útiles.
+- Si no se limitan bien los eventos, pueden terminar explorando otras partes no relacionadas a la ABP.
+- No detecta cambios sutiles en el contenido dinámico (como filtros aplicados en una misma vista).
+- Puede omitir estados intermedios importantes si no hay cambios estructurales en el DOM.
+- La exploración depende de la presencia de enlaces visibles y accesibles; si un flujo requiere eventos especiales, podría no ser detectado.
+
