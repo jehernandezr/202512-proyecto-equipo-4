@@ -1,6 +1,24 @@
 Cambios realizados
 
-Se implementó un filtro en el Ripper para restringir la exploración únicamente a enlaces dentro de la URL base (localhost).
+Se implementó un proceso de cold-start para que, al iniciar la exploración, el bot realice automáticamente el login en el panel de entrada de Ghost y quede ubicado en el Dashboard.  
+Esto asegura que la exploración comience en el punto de entrada esperado, evitando inconsistencias por páginas previas al login.
+
+```
+await page.goto(`${baseUrl}/#/signin`, { waitUntil: 'networkidle' });
+
+await page.waitForSelector('input[name="identification"]', { timeout: 10000 });
+
+await page.fill('input[name="identification"]', 'equipo-4@email.com');
+await page.fill('input[name="password"]', 'Uniandes123.');
+
+await Promise.all([
+page.waitForNavigation({ waitUntil: 'networkidle' }),
+page.click('button.login')
+]);
+await recursiveExploration(page, baseUrl, 0, -1); 
+```
+
+Adicionalmente, se implementó un filtro en el Ripper para restringir la exploración únicamente a enlaces dentro de la URL base (localhost).
 Esto evita que el bot navegue hacia páginas externas como documentación, foros o integraciones de Ghost, y mantiene el recorrido enfocado exclusivamente en nuestra instancia local de Ghost Admin.
 
 Antes estaba como 
