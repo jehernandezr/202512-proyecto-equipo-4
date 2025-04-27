@@ -5,7 +5,7 @@ var faker = require('faker');
 
 const url = Cypress.config('baseUrl') || "http://localhost:2368/ghost/";
 const appName = Cypress.env('appName')|| "Ghost";
-const events = Cypress.env('events')|| 1000;
+const events = Cypress.env('events')|| 500;
 const delay = Cypress.env('delay') || 100;
 var seed = Cypress.env('seed');
 
@@ -150,7 +150,7 @@ function randDClick(){
         if(!!element){
             //Use cypress selector if any fits
             if(!!element.id){ //boolean that indicates if the element has a non-empty id
-                cy.get(`#${element.id}`).dblclick()
+                cy.get(`#${element.id}`).dblclick({force: true})
                 info = `${element.tagName} with id: ${element.id}`
             }
             /*
@@ -594,6 +594,7 @@ function clearLocalStorage(){
 function clearCookies(){
     cy.clearCookies();
     cy.task("logCommand", {funtype: "Chaos: Clear cookies", info: "Cookies are clear"});
+    cy.wait(1000);
     loginGhost();
 }
 

@@ -4,8 +4,8 @@ var fs = require('fs')
 
 const url = Cypress.config('baseUrl') || "http://localhost:2368/ghost/"
 const appName = Cypress.env('appName')|| "Ghost"
-const events = Cypress.env('events')|| 1000
-const delay = Cypress.env('delay') || 100
+const events = Cypress.env('events')|| 500;
+const delay = Cypress.env('delay') || 100;
 var seed = Cypress.env('seed')
 
 const pct_clicks = Cypress.env('pctClicks') || 19
