@@ -115,20 +115,25 @@ actividades/actividad-semana-4/resultados-de-ejecucion/misw-4103-ripper
 
 ---
 
-### Resumen de los pros y contras de las pruebas de reconocimiento 
+### Resumen de los pros y contras de las pruebas de Monkey 
+Pros:
+- Al ejecutar eventos aleatorios en diferentes partes de la página, se simula escenarios inusuales o poco frecuentes.
+- Al ejecutar una gran cantidad de acciones de manera repetitiva se puede probar la estabilidad de la app bajo estrés.
+- Las pruebas Monkey pueden ejecutarse sin necesidad de conocer todos los flujos de trabajo de la app Ghost.
+
+Contras:Contras:
+- Al no seguir un plan definido, las pruebas de Monkey no garantizan que todos las secciones de la app sean probadas de manera sistemática.
+- Si se detecta un error, puede ser difícil de replicar debido a la aleatoriedad de los eventos.
+- Si no se limitan bien los tipos de eventos, pueden probar funciones o áreas irrelevantes de la aplicación, lo que genera resultados innecesarios.
+
+### Resumen de los pros y contras de las pruebas de RIPuppet
 
 Pros:
-
 - Nos permiten encontrar errores que en pruebas normales sería difícil detectar.
-
 - Sirven para validar cómo se comporta el sistema ante eventos inesperados o escenarios raros.
-
 - Son útiles cuando no conocemos todos los flujos posibles de la aplicación.
 
 Contras:
-
 - No cubren de manera ordenada toda la aplicación, puede quedar información importante sin probar.
-
 - Los errores que aparecen a veces son poco expresivos.
-
 - Si no se limitan bien los eventos, pueden terminar probando cosas poco útiles.
