@@ -81,3 +81,12 @@
      ```bash
      npx --workspace=ripuppet playwright install
      ```
+
+   - Si al ejecutar `cypress` sobre arquitectura ARM (apple sillicon) aparece un error, se debe usar rosseta
+     ```bash
+      /usr/sbin/softwareupdate --install-rosetta --agree-to-license
+     ``` 
+  - y especificar la arquitectura x86 al momento de correr cypress
+     ```bash
+     arch -x86_64 npm --workspace=monkey run monkey
+     ```
