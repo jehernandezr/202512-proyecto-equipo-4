@@ -1,4 +1,25 @@
-Cambios realizados
+### Ejecución de la herramienta
+
+Para ejecutar el Ripper (`ripuppet`) se debe seguir el siguiente procedimiento (desde la raíz):
+
+- Instalar las dependencias del workspace `ripuppet`:
+
+```
+npm install -w ripuppet
+```
+- Si al ejecutar aparece un error relacionado con los navegadores de Playwright, es necesario instalar los binarios correspondientes:
+
+```
+npx --workspace=ripuppet playwright install
+```
+
+- Ejecutar la herramienta Ripper:
+
+```
+npm run start --workspace=ripuppet
+```
+
+### Cambios realizados
 
 Se implementó un proceso de cold-start para que, al iniciar la exploración, el bot realice automáticamente el login en el panel de entrada de Ghost y quede ubicado en el Dashboard.  
 Esto asegura que la exploración comience en el punto de entrada esperado, evitando inconsistencias por páginas previas al login.
