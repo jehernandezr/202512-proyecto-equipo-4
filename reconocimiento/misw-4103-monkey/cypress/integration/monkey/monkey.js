@@ -2,10 +2,10 @@
 require('cypress-plugin-tab')
 var fs = require('fs')
 
-const url = Cypress.config('baseUrl') || "http://localhost:2368/ghost"
-const appName = Cypress.env('appName')|| "your app"
-const events = Cypress.env('events')|| 100
-const delay = Cypress.env('delay') || 100
+const url = Cypress.config('baseUrl') || "http://localhost:2368/ghost/"
+const appName = Cypress.env('appName')|| "Ghost"
+const events = Cypress.env('events')|| 500;
+const delay = Cypress.env('delay') || 100;
 var seed = Cypress.env('seed')
 
 const pct_clicks = Cypress.env('pctClicks') || 19
@@ -288,11 +288,11 @@ function avPag(){
     if(curPageMaxY - curY >= viewportHeight){ 
         if(curPageMaxY - (curY + viewportHeight) >= viewportHeight){
             curY = curY + viewportHeight
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
         } 
         else{
             curY = curPageMaxY - viewportHeight
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
             info += "Page limit reached! "
         }
         info += `Successfully scrolled down from y=${prev} to y=${curY}`
@@ -312,12 +312,12 @@ function rePag(){
     else{
         if(viewportHeight > curY){
             curY =  0
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
             info += "Page limit reached! "
         }
         else{
             curY = curY - viewportHeight
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
         }
         info += `Successfully scrolled up from y=${prev} to y=${curY}`
     }
@@ -330,11 +330,11 @@ function horizontalScrollFw(){
     if(curPageMaxX - curX >= viewportWidth){ 
         if(curPageMaxX - (curX + viewportWidth) >= viewportWidth){
             curX = curX + viewportWidth
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
         } 
         else{
             curX = curPageMaxX - viewportWidth
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
             info += "Page limit reached! "
         }
         info += `Successfully scrolled to the right from x=${prev} to x=${curX}`
@@ -354,12 +354,12 @@ function horizontalScrollBk(){
     else{
         if(viewportWidth > curX){
             curX =  0
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
             info += "Page limit reached! "
         }
         else{
             curX = curX - viewportWidth
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
         }
         info += `Successfully scrolled to the left from x=${prev} to x=${curX}`
     }
@@ -367,6 +367,9 @@ function horizontalScrollBk(){
 }
 
 function reload(){
+    cy.window().then((win) => {
+        win.onbeforeunload = null;
+    });
     cy.reload()
     focused = false
     cy.task("logCommand", { funtype: "Page navigation (Reload)", info: "Successfully reloaded the page"})
@@ -468,6 +471,14 @@ function tab(){
     cy.task("logCommand", { funtype: "Selector focus (tab)", info: info})
 }
 
+function loginGhost() {
+    cy.visit('http://localhost:2368/ghost/#/signin');
+    cy.get('input[name="identification"]').type('equipo-4@email.com');
+    cy.get('input[name="password"]').type('Uniandes123.');
+    cy.get('button.login').click();
+    cy.wait(2000);
+}
+
 function getEvtType(i){
     if(i===0) return "Random click"
     else if (i===1) return "Scroll event"
@@ -507,23 +518,28 @@ function randomEvent(){
     }
 }
 
-var pending_events = [,,,,,] 
+var pending_events = [,,,,,]
+
+cy.on('uncaught:exception', (err)=>{
+    cy.task('genericLog', {'message':`An exception occurred: ${err}`});
+    cy.task('genericReport', {'html': `<p><strong>Uncaught exception: </strong>${err}</p>`});
+});
+cy.on('window:alert', (text)=>{
+    cy.task('genericLog', {'message':`An alert was fired with the message: "${text}"`});
+    cy.task('genericReport', {'html': `<p><strong>An alert was fired with the message: </strong>${text}</p>`});
+});
+cy.on('fail', (err)=>{
+    cy.task('genericLog', {'message':`The test failed with the following error: ${err}`});
+    cy.task('genericReport', {'html': `<p><strong>Test failed with the error: </strong>${err}</p>`});
+    return false;
+});
 
 describe( `${appName} under monkeys`, function() {
     //Listener
-    cy.on('uncaught:exception', (err)=>{
-        cy.task('genericLog', {'message':`An exception occurred: ${err}`});
-        cy.task('genericReport', {'html': `<p><strong>Uncaught exception: </strong>${err}</p>`});
-    });
-    cy.on('window:alert', (text)=>{
-        cy.task('genericLog', {'message':`An alert was fired with the message: "${text}"`});
-        cy.task('genericReport', {'html': `<p><strong>An alert was fired with the message: </strong>${text}</p>`});
-    });
-    cy.on('fail', (err)=>{
-        cy.task('genericLog', {'message':`The test failed with the following error: ${err}`});
-        cy.task('genericReport', {'html': `<p><strong>Test failed with the error: </strong>${err}</p>`});
-        return false;
-    });
+    before(() => {
+        loginGhost();
+    })
+
     it(`visits ${appName} and survives monkeys`, function() {
         if(!seed) seed = getRandomInt(0, Number.MAX_SAFE_INTEGER);
 

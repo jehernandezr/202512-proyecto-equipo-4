@@ -3,9 +3,9 @@ require('cypress-plugin-tab');
 var fs = require('fs');
 var faker = require('faker');
 
-const url = Cypress.config('baseUrl') || "http://localhost:2368/ghost";
-const appName = Cypress.env('appName')|| "your app";
-const events = Cypress.env('events')|| 100;
+const url = Cypress.config('baseUrl') || "http://localhost:2368/ghost/";
+const appName = Cypress.env('appName')|| "Ghost";
+const events = Cypress.env('events')|| 500;
 const delay = Cypress.env('delay') || 100;
 var seed = Cypress.env('seed');
 
@@ -150,7 +150,7 @@ function randDClick(){
         if(!!element){
             //Use cypress selector if any fits
             if(!!element.id){ //boolean that indicates if the element has a non-empty id
-                cy.get(`#${element.id}`).dblclick()
+                cy.get(`#${element.id}`).dblclick({force: true})
                 info = `${element.tagName} with id: ${element.id}`
             }
             /*
@@ -300,11 +300,11 @@ function avPag(){
     if(curPageMaxY - curY >= viewportHeight){ 
         if(curPageMaxY - (curY + viewportHeight) >= viewportHeight){
             curY = curY + viewportHeight
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
         } 
         else{
             curY = curPageMaxY - viewportHeight
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
             info += "Page limit reached! "
         }
         info += `Successfully scrolled down from y=${prev} to y=${curY}`
@@ -324,12 +324,12 @@ function rePag(){
     else{
         if(viewportHeight > curY){
             curY =  0
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
             info += "Page limit reached! "
         }
         else{
             curY = curY - viewportHeight
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
         }
         info += `Successfully scrolled up from y=${prev} to y=${curY}`
     }
@@ -342,11 +342,11 @@ function horizontalScrollFw(){
     if(curPageMaxX - curX >= viewportWidth){ 
         if(curPageMaxX - (curX + viewportWidth) >= viewportWidth){
             curX = curX + viewportWidth
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
         } 
         else{
             curX = curPageMaxX - viewportWidth
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
             info += "Page limit reached! "
         }
         info += `Successfully scrolled to the right from x=${prev} to x=${curX}`
@@ -366,12 +366,12 @@ function horizontalScrollBk(){
     else{
         if(viewportWidth > curX){
             curX =  0
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
             info += "Page limit reached! "
         }
         else{
             curX = curX - viewportWidth
-            cy.scrollTo(curX, curY)
+            cy.scrollTo(curX, curY, { ensureScrollable: false })
         }
         info += `Successfully scrolled to the left from x=${prev} to x=${curX}`
     }
@@ -379,6 +379,9 @@ function horizontalScrollBk(){
 }
 
 function reload(){
+    cy.window().then((win) => {
+        win.onbeforeunload = null;
+    });
     cy.reload()
     focused = false
     cy.task("logCommand", { funtype: "Page navigation (Reload)", info: "Successfully reloaded the page"})
@@ -522,8 +525,8 @@ function fillInput(){ //Or fill form
             if(!Cypress.dom.isHidden(inp)) {
                 focused = true;
                 if(inp.getAttribute("type") == "email"){
-                    let type = faker.internet.email;
-                    cy.wrap(inp).type(faker.internet.email);
+                    let type = faker.internet.email();
+                    cy.wrap(inp).type(faker.internet.email());
                     info = `Input ${inp.id} was filled with ${type}`
                 }
                 else if(inp.getAttribute("type") == "button" || inp.getAttribute("type") == "submit" || inp.getAttribute("type") == "radio" || inp.getAttribute("type") == "checkbox"){
@@ -531,27 +534,27 @@ function fillInput(){ //Or fill form
                     info = `Input ${inp.id} of type ${inp.getAttribute()} was clicked`
                 }
                 else if(inp.getAttribute("type") == "date"){
-                    let type = faker.date;
-                    cy.wrap(inp).type(faker.date);
+                    let type = faker.date();
+                    cy.wrap(inp).type(faker.date());
                     info = `Input ${inp.id} was filled with ${type}`
                 }
                 else if(inp.getAttribute("type") == "tel"){
-                    let type = faker.phone;
+                    let type = faker.phone();
                     cy.wrap(inp).type(type);
                     info = `Input ${inp.id} was filled with ${type}`
                 }
                 else if(inp.getAttribute("type") == "url"){
-                    let type = faker.internet.url
+                    let type = faker.internet.url();
                     cy.wrap(inp).type(type);
                     info = `Input ${inp.id} was filled with ${type}`
                 }
                 else if(inp.getAttribute("type") == "number"){
-                    let type = faker.random.number
+                    let type = faker.random.number();
                     cy.wrap(inp).type(type);
                     info = `Input ${inp.id} was filled with ${type}`
                 }
                 else if(inp.getAttribute("type") == "text" || inp.getAttribute("type") == "password"){
-                    let type = faker.random.alphaNumeric
+                    let type = faker.random.alphaNumeric();
                     cy.wrap(inp).type(type);
                     info = `Input ${inp.id} was filled with ${type}`
                 }
@@ -590,7 +593,17 @@ function clearLocalStorage(){
 }
 function clearCookies(){
     cy.clearCookies();
-    cy.task("logCommand", {funtype: "Chaos: Clear cookies", info: "Cookies are clear"})
+    cy.task("logCommand", {funtype: "Chaos: Clear cookies", info: "Cookies are clear"});
+    cy.wait(1000);
+    loginGhost();
+}
+
+function loginGhost() {
+    cy.visit('http://localhost:2368/ghost/');
+    cy.get('input[name="identification"]', { timeout: 10000 }).should('be.visible').type('equipo-4@email.com');
+    cy.get('input[name="password"]', { timeout: 10000 }).should('be.visible').type('Uniandes123.');
+    cy.get('button.login').should('be.visible').click();
+    cy.wait(2000);
 }
 
 //var screenshotIndex = 0;
@@ -637,21 +650,26 @@ const functions = [
     [fillInput, clearInput, clickRandAnchor, clickRandButton]
 ];
 
+cy.on('uncaught:exception', (err)=>{
+    cy.task('genericLog', {'message':`An exception occurred: ${err}`})
+    cy.task('genericReport', {'html': `<p><strong>Uncaught exception: </strong>${err}</p>`});
+});
+cy.on('window:alert', (text)=>{
+    cy.task('genericLog', {'message':`An alert was fired with the message: "${text}"`})
+    cy.task('genericReport', {'html': `<p><strong>An alert was fired with the message: </strong>${text}</p>`});
+});
+cy.on('fail', (err)=>{
+    cy.task('genericLog', {'message':`The test failed with the following error: ${err}`});
+    cy.task('genericReport', {'html': `<p><strong>Test failed with the error: </strong>${err}</p>`});
+    return false;
+});
+
 describe( `${appName} under smarter monkeys`, function() {
     //Listeners
-    cy.on('uncaught:exception', (err)=>{
-        cy.task('genericLog', {'message':`An exception occurred: ${err}`})
-        cy.task('genericReport', {'html': `<p><strong>Uncaught exception: </strong>${err}</p>`});
-    });
-    cy.on('window:alert', (text)=>{
-        cy.task('genericLog', {'message':`An alert was fired with the message: "${text}"`})
-        cy.task('genericReport', {'html': `<p><strong>An alert was fired with the message: </strong>${text}</p>`});
-    });
-    cy.on('fail', (err)=>{
-        cy.task('genericLog', {'message':`The test failed with the following error: ${err}`});
-        cy.task('genericReport', {'html': `<p><strong>Test failed with the error: </strong>${err}</p>`});
-        return false;
-    });
+    before(() => {
+        loginGhost();
+    })
+
     it(`visits ${appName} and survives smarter monkeys`, function() {
         if(!seed) seed = getRandomInt(0, Number.MAX_SAFE_INTEGER);
         
