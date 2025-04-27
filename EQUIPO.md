@@ -12,10 +12,41 @@
 
 ## Acuerdos del Equipo
 
-> [!NOTE]
-> Esta sección debe contener los acuerdos de equipo para el desarrollo del proyecto. Estos serán utilizados en caso de recibir solicitudes de calificación individual, separación de integrantes, entre otros.
 
-1. (Ejemplo) **Comunicación**: Definir los canales principales de comunicación (ejemplo: WhatsApp, Slack, correo electrónico).
+## 📋 Estrategias para el grupo de estudio
+
+1. **Metodología clara para cada reunión**  
+   - **Lunes**:
+     - Revisar entregables anteriores.
+     - Dividir tareas en subtareas manejables.
+     - Acordar avance para mitad de la semana.
+   - **Mitad de semana (miércoles o jueves)**:
+     - Revisión de avances puede ser via Slack, de ser necesario una llamada grupal.
+   - **Fin de semana (sábado o domingo)**:
+     - Cierre de tareas.
+     - Ajustes finales y subida de entregables.
+
+3. **Comunicación constante pero eficiente**
+   - Grupo de Slack para dudas.
+   - Acuerdos importantes documentados en la pestaña de trabajos del grupo de Slack del equipo.
+
+4. **Visualización del progreso**
+   - A través del repositorio de código en Github y a través de los documentos compartidos.
+
+5. **Trabajo en subgrupos**
+   - Para tareas complejas y para hacer revisión entre pares.
+
+## 📝 Acuerdos de trabajo sugeridos
+
+- **Asistencia**: Avisar con tiempo si no se puede asistir a una reunión.
+- **Responsabilidad individual**: Cada miembro se encarga de sus tareas asignadas.
+- **Feedback constructivo**: Dar retroalimentación de manera respetuosa y propositiva.
+- **Uso de herramientas comunes**: Acordar una plataforma única para trabajo colaborativo.
+- **Tiempo límite en reuniones**: Reuniones de máximo 120 minutos.
+- **Celebrar logros**: Reconocer los avances y entregas exitosas.
+
+---
+
 
 
 ## Información Adicional
