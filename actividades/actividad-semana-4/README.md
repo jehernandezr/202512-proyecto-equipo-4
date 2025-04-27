@@ -113,8 +113,9 @@ Adicionalmente, se dejó registrado un video donde se observa la navegación a t
 De igual forma, las capturas de pantalla tomadas durante la ejecución y el reporte en formato HTML que visualiza el grafo están disponibles en el repositorio, bajo la ruta:
 actividades/actividad-semana-4/resultados-de-ejecucion/misw-4103-ripper
 
+---
 
-### Resumen de los pros y contras 
+### Resumen de los pros y contras de las pruebas de reconocimiento 
 
 Pros:
 
