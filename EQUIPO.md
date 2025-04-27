@@ -60,9 +60,18 @@
     ```bash
     npm install -w ripuppet
     ```
-  - Para abrir Cypress desde el workspace `misw-4103-monkey`, usa:  
+  - Para abrir Cypress desde el workspace `misw-4103-monkey`, usa:
+     - Para ejecutar las dos pruebas `monkey.js` y `smart-monkey.js`
     ```bash
     npx --workspace=monkey cypress open
+    ```
+     - Para ejecutar `monkey.js`
+    ```bash
+    npx --workspace=monkey cypress run --spec "cypress/integration/monkey/monkey.js"
+   ```
+   - Para ejecutar `smart-monkey.js`
+    ```bash
+    npx --workspace=monkey cypress run --spec "cypress/integration/monkey/smart-monkey.js"
     ```
   - Para ejecutar `index.js` desde el workspace `ripuppet`, usa:  
     ```bash
