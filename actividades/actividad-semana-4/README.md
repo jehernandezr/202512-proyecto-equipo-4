@@ -57,6 +57,12 @@ Se observaron algunas secciones, como "Explorar", que no fueron visitadas autom�
 
 Dado que el manejo avanzado de navegación interna de SPAs implicaba una complejidad mayor (capturar cambios de DOM en vivo), se optó por mantener el alcance de la actividad en las vistas principales requeridas.
 
+Adicionalmente, se dejó registrado un video donde se observa la navegación a través del grafo generado:
+[Ver video](https://uniandes-my.sharepoint.com/:v:/g/personal/d_rojasb_uniandes_edu_co/ESu2nKNUE0hBoVAdwfMIE5EBpFzGWOUad8Q_1_Ns-TisHQ)
+
+De igual forma, las capturas de pantalla tomadas durante la ejecución y el reporte en formato HTML que visualiza el grafo están disponibles en el repositorio, bajo la ruta:
+actividades/actividad-semana-4/resultados-de-ejecucion/misw-4103-ripper
+
 ---
 
 ### El resumen de los pros y los contras de las herramientas para pruebas de reconocimiento
