@@ -29,6 +29,17 @@
 > [!NOTE]
 > Describa brevemente las actividades realizadas durante la semana, los logros alcanzados y cualquier desafío encontrado.
 
+|Actividades de la semana| Fecha |
+|---|---|
+|Revisión de calificación y comentarios del trabajo de la semana 3|  21/04/2025|
+|Identificación de objetivos de la semana 04| Lunes 21/04/2025|
+|Corrección de objetivos y comentarios de documento Estrategia de Pruebas|  22/04/2025|
+|Ejecución de Monkey y Ripper|  22/04/2025 |
+|Corrección de TNT y Distribución de Esfuerzo del documento Estrategia de pruebas |  24/04/2025|
+|Ajustes a Monkey y Ripper|24/04/2025 - 27/04/2025|
+|Análisis de resultados de Monkey y Ripper| 27/04/2025|
+|Video de corrección de la Estrategia de Pruebas y Pros y Contras de las pruebas de reconocimiento|  27/04/2025 |
+
 ### Monkey Testing - Resultados
 
 
