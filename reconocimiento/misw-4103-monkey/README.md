@@ -1,6 +1,6 @@
 ## Cambios realizados a `monkey.js` y `smart-monkey.js`
 
-Se implementó un proceso de **cold-start** en el script `monkey.js` y `smart-monkey.js` para asegurar que, al iniciar la ejecución de eventos aleatorios, el bot realice automáticamente el **inicio de sesión (login)** en Ghost y quede ubicado en el **Dashboard**.
+Se implementó un proceso de **cold-start** en el script `monkey.js` y `smart-monkey.js` para asegurar que, al iniciar la ejecución de eventos aleatorios, se realice automáticamente el **inicio de sesión (login)** en Ghost y quede ubicado en el **Dashboard**.
 
 Esto garantiza que la exploración aleatoria comience en el punto correcto, evitando inconsistencias causadas por sesiones expiradas o navegación previa.
 
