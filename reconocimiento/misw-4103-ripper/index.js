@@ -118,15 +118,15 @@ console.log(inputValues);
   })();
 
 //Get all anchors <a>
-async function scrapLinks(page){
+async function scrapLinks(page) {
+  const baseUrl = config.url;
   const stories = await page.evaluate(() => {
     const anchors = Array.from(document.querySelectorAll('a'));
-    const links = anchors.map(anchor => anchor.href);
-    const webLinks = links.filter(link => link.toString().includes('http'));
-    return uniqueLinks = [...new Set(webLinks)];
-    });
-  
-  return stories;
+    return anchors.map(a => a.href);
+  });
+
+  const internalLinks = [...new Set(stories)].filter(link => link.startsWith(baseUrl));
+  return internalLinks;
 }
 
 /**
