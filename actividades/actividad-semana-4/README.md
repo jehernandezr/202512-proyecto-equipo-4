@@ -17,6 +17,10 @@
 > [!NOTE]
 > Liste todos los enlaces que consideren relevantes o necesarios para el informe.
 
+| Recurso                    | Enlace                        |
+|----------------------------|-------------------------------|
+| Estrategia de pruebas      |                               |
+| Video                      |                               |
 
 ---
 
