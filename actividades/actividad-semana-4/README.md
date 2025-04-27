@@ -33,7 +33,7 @@
 |Actividades de la semana| Fecha |
 |---|---|
 |Revisión de calificación y comentarios del trabajo de la semana 3|  21/04/2025|
-|Identificación de objetivos de la semana 04| Lunes 21/04/2025|
+|Identificación de objetivos de la semana 04| 21/04/2025|
 |Corrección de objetivos y comentarios de documento Estrategia de Pruebas|  22/04/2025|
 |Ejecución de Monkey y Ripper|  22/04/2025 |
 |Corrección de TNT y Distribución de Esfuerzo del documento Estrategia de pruebas |  24/04/2025|
