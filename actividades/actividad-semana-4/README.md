@@ -99,6 +99,14 @@ Se observaron algunas secciones, como "Explorar", que no fueron visitadas autom�
 
 Dado que el manejo avanzado de navegación interna de SPAs implicaba una complejidad mayor (capturar cambios de DOM en vivo), se optó por mantener el alcance de la actividad en las vistas principales requeridas.
 
+A diferencia del Monkey Testing en Cypress, donde el comportamiento depende de una semilla aleatoria para controlar la secuencia de eventos, en el Ripper no se utiliza una semilla.
+
+Sin embargo, el Ripper genera resultados consistentes en cada ejecución. Esto se debe a que la herramienta primero lista de manera sistemática los enlaces disponibles en la interfaz, y luego los recorre en un orden fijo.
+
+Como la ABP (Ghost Admin) no ha sufrido cambios durante las pruebas, el conjunto de enlaces disponibles y su orden de exploración han permanecido constantes.
+
+Gracias a esta configuración, cada ejecución del Ripper reproduce exactamente la misma ruta de navegación, generando los mismos nodos y capturas de pantalla en el grafo de estados.
+
 Adicionalmente, se dejó registrado un video donde se observa la navegación a través del grafo generado:
 [Ver video](https://uniandes-my.sharepoint.com/:v:/g/personal/d_rojasb_uniandes_edu_co/ESu2nKNUE0hBoVAdwfMIE5EBpFzGWOUad8Q_1_Ns-TisHQ)
 
