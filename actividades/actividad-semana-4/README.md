@@ -31,6 +31,12 @@
 
 ### Ripper Testing - Resultados
 
+Se ejecutó el Ripper sobre la instancia local de Ghost Admin (localhost:2368).
+Durante el recorrido, se aplicó un filtro para mantener la navegación únicamente dentro de la URL base, evitando enlaces externos a documentación o plataformas de terceros.
 
+Como resultado, el Ripper identificó y exploró las principales vistas del sistema, generando 13 capturas de pantalla correspondientes a secciones como el Dashboard, Posts, Pages, Tags, Members y Settings.
+Se observaron algunas secciones, como "Explorar", que no fueron visitadas automáticamente. Esto se debe a que Ghost Admin es una SPA (Single Page Application), donde ciertos cambios de vista no ocurren a través de enlaces tradicionales, sino mediante actualizaciones dinámicas del contenido sin recargar la página.
+
+Dado que el manejo avanzado de navegación interna de SPAs implicaba una complejidad mayor (capturar cambios de DOM en vivo), se optó por mantener el alcance de la actividad en las vistas principales requeridas.
 
 ### El resumen de los pros y los contras de las herramientas para pruebas de reconocimiento
