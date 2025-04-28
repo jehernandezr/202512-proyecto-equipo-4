@@ -20,8 +20,8 @@
 
 | Recurso                    | Enlace                        |
 |----------------------------|-------------------------------|
-| Estrategia de pruebas      |                               |
-| Video presentación                     |                               |
+| Estrategia de pruebas      | [enlace](https://uniandes-my.sharepoint.com/:b:/g/personal/d_rojasb_uniandes_edu_co/EQTGZmQNGLNJndL939meoTAByoI4gT6yxN4rc3fPk2DW4g)                             |
+| Video presentación                     |  [enlace](https://uniandes-my.sharepoint.com/:v:/g/personal/d_rojasb_uniandes_edu_co/ETt0KxlIXf1MgcM6rXCF5pIBOsoJo_GgtZtISvb-5MwTEw)                           |
 | Video de la ejecución de Ripper| [enlace](https://uniandes-my.sharepoint.com/:v:/g/personal/d_rojasb_uniandes_edu_co/ESu2nKNUE0hBoVAdwfMIE5EBpFzGWOUad8Q_1_Ns-TisHQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Fmdoyh)|
 |Videos de ejecución de Monkey| [enlace](https://uniandes-my.sharepoint.com/:f:/g/personal/f_parrav_uniandes_edu_co/EgovwwZ7WDNDhZ0UYJb4H48BzTO3jcuMsJZT7J4hhhfKKg?e=9en2yv)|
 |Presentación ppt|[enlace](https://uniandes-my.sharepoint.com/:b:/g/personal/d_rojasb_uniandes_edu_co/EcscUZNMCZxOi2vrbbTUjoMB2wVEICvHlL41P7aj5fiNYw?e=PxUwx0)|
