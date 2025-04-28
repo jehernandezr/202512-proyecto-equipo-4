@@ -22,6 +22,8 @@
 |----------------------------|-------------------------------|
 | Estrategia de pruebas      |                               |
 | Video                      |                               |
+| Video de la ejecución de Ripper| [enlace](https://uniandes-my.sharepoint.com/:v:/g/personal/d_rojasb_uniandes_edu_co/ESu2nKNUE0hBoVAdwfMIE5EBpFzGWOUad8Q_1_Ns-TisHQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Fmdoyh)|
+|Videos de ejecución de Monkey| [enlace](https://uniandes-my.sharepoint.com/:f:/g/personal/f_parrav_uniandes_edu_co/EgovwwZ7WDNDhZ0UYJb4H48BzTO3jcuMsJZT7J4hhhfKKg?e=9en2yv)|
 
 ---
 
