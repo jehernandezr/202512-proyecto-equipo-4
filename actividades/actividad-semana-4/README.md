@@ -45,6 +45,8 @@
 
 ### Monkey y Smart-Monkey Testing - Resultados
 
+**Semilla:  8503392739524607**
+
 La prueba `monkey.js` fue ejecutada sobre el sistema Ghost de manera aleatoria y de allí se determinó:
 
 - Se detectó que el proceso de Sign In en Ghost requiere campos obligatorios para email y password. Se solucionó mediante el uso de la función `loginGhost()` para iniciar sesión antes de la ejecución del monkey y el smart-monkey.
