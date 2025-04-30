@@ -1,11 +1,18 @@
-Feature: My feature
+Feature: Crear un post
 
-@user1 @mobile
-Scenario: My scenario 1
-  Given I wait
-  When I send a signal to user 2 containing "hi"
-
-@user2 @web
-Scenario: My scenario 2
-  Given I wait for a signal containing "hi"
-  When I wait
+  @user1 @web
+  Scenario: Como autor quiero crear un nuevo post para publicarlo en el sitio
+    Given I navigate to page "http://localhost:2368/ghost"
+    And I enter email "equipo-4@email.com"
+    And I enter password "Uniandes123."
+    And I click sign in button
+    And I wait for 2 seconds
+    Then I click new post button
+    And I wait for 2 seconds
+    And I enter post title "Test Title Post"
+    And I wait for 2 seconds
+    And I enter post body "Test Body Text Post"
+    And I click publish button
+    And I click continue to review
+    And I confirm publish post
+    And I close publish panel
