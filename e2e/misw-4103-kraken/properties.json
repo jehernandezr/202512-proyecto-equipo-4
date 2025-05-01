@@ -1,5 +1,10 @@
 {
+  "HEADLESS": "true",
   "USERNAME": "equipo-4@email.com",
   "PASSWORD": "Uniandes123.",
-  "GHOST_URL": "http://localhost:2368/ghost"
+  "GHOST_URL": "http://localhost:2368/ghost",
+  "TITLENEWPOST": "Title New Post [test]",
+  "TITLEDRAFTPOST": "Title Draft Post [test]",
+  "TITLEDELETEPOST": "Title Delete Post [test]",
+  "BODYTEXTPOST": "Body Text Post [test]"
 }
