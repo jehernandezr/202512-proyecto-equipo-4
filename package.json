@@ -22,5 +22,10 @@
     "reconocimiento/*",
     "vrt/*"
   ],
-  "scripts": {}
+  "scripts": {
+    "kraken:install": "npm install -w misw-4103-kraken",
+    "kraken:prepare": "npm run prepare -w misw-4103-kraken",
+    "kraken:test": "npm run test -w misw-4103-kraken",
+    "kraken:ui": "npm run test:ui -w misw-4103-kraken"
+  }
 }
