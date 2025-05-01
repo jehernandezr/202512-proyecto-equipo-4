@@ -55,3 +55,62 @@ Given('I login to Ghost with user {kraken-string} and password {kraken-string}',
 
   await this.driver.pause(1000);
 });
+
+When('I click on the tags menu', async function () {
+  const element = await this.driver.$('[data-test-nav="tags"]');
+  await element.click();
+});
+
+When('I click on the new tag button', async function () {
+  const button = await this.driver.$('header .view-actions a.gh-btn-primary');
+  await button.click();
+});
+
+When('I enter tag name {string}', async function (name) {
+  const input = await this.driver.$('[data-test-input="tag-name"]');
+  await input.setValue(name);
+});
+
+When('I enter tag color {string}', async function (color) {
+  const input = await this.driver.$('[data-test-input="accentColor"]');
+  await input.setValue(color);
+});
+
+When('I enter tag slug {string}', async function (slug) {
+  const input = await this.driver.$('[data-test-input="tag-slug"]');
+  await input.setValue(slug);
+});
+
+When('I enter tag description {string}', async function (description) {
+  const textarea = await this.driver.$('[data-test-input="tag-description"]');
+  await textarea.setValue(description);
+});
+
+When('I click save tag button', async function () {
+  const button = await this.driver.$('[data-test-button="save"]');
+  await button.click();
+});
+
+Then('I should see the tag {string} in the tag list', async function (tagName) {
+  await this.driver.pause(2000);
+
+  const backLink = await this.driver.$('[data-test-link="tags-back"]');
+  await backLink.click();
+
+  await this.driver.pause(1000);
+
+  const tagHeaders = await this.driver.$$('h3.gh-tag-list-name');
+
+  let found = false;
+  for (const tag of tagHeaders) {
+    const text = await tag.getText();
+    if (text.trim() === tagName) {
+      found = true;
+      break;
+    }
+  }
+
+  if (!found) {
+    throw new Error(`Expected to find tag "${tagName}" in the tag list, but it was not found.`);
+  }
+});
