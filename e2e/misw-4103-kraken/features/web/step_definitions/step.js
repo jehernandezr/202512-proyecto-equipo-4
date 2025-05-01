@@ -3,7 +3,7 @@ const expect = require("chai").expect;
 const TagPage = require('../../../pageObject/Tag');
 
 /**
- * LOGIN GENÉRICO DE GHOST (USADO POR TODOS LOS ESCENARIOS)
+ * LOGIN GENÉRICO DE GHOST (USADO POR TODOS LOS ESCENARIOS Y FUNCIONALIDADES)
  */
 Given('I login to Ghost with user {kraken-string} and password {kraken-string}', async function (user, password) {
   const emailInput = await this.driver.$('#identification');
