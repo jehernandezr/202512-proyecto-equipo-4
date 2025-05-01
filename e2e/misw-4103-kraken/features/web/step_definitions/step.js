@@ -1,6 +1,7 @@
 const { Given, When, Then } = require("@cucumber/cucumber");
 const expect = require("chai").expect;
 
+/**
 Given("I run this project", async function () {
   let element = await this.driver.$("button");
   return await element.click();
@@ -41,8 +42,11 @@ Then("a sucess login message should appear", async function () {
   let actual = await element.getText();
   expect(actual).to.equal("Hi Monitor!");
 });
+*/
 
-// Login genérico de Ghost 
+/**
+ * LOGIN GENÉRICO DE GHOST (USADO POR TODOS LOS ESCENARIOS)
+ */
 Given('I login to Ghost with user {kraken-string} and password {kraken-string}', async function (user, password) {
   const emailInput = await this.driver.$('#identification');
   await emailInput.setValue(user);
@@ -56,6 +60,9 @@ Given('I login to Ghost with user {kraken-string} and password {kraken-string}',
   await this.driver.pause(1000);
 });
 
+/**
+ * PASOS PARA CREAR UN NUEVO TAG
+ */
 When('I click on the tags menu', async function () {
   const element = await this.driver.$('[data-test-nav="tags"]');
   await element.click();
@@ -91,6 +98,25 @@ When('I click save tag button', async function () {
   await button.click();
 });
 
+/**
+ * PASO PARA MODIFICAR UN TAG EXISTENTE
+ */
+When('I click on the tag named {string}', async function (tagName) {
+  const tagLinks = await this.driver.$$('h3.gh-tag-list-name');
+  for (const tag of tagLinks) {
+    const text = await tag.getText();
+    if (text.trim() === tagName) {
+      const parent = await tag.parentElement();
+      await parent.click();
+      return;
+    }
+  }
+  throw new Error(`Tag with name "${tagName}" not found in the list`);
+});
+
+/**
+ * VERIFICACIÓN: EL TAG ESTÁ EN LA LISTA
+ */
 Then('I should see the tag {string} in the tag list', async function (tagName) {
   await this.driver.pause(2000);
 
