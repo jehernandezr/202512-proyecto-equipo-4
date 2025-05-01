@@ -61,13 +61,16 @@ Given('I login to Ghost with user {kraken-string} and password {kraken-string}',
 });
 
 /**
- * PASOS PARA CREAR UN NUEVO TAG
+ * PASOS PARA VER LOS TAGS
  */
 When('I click on the tags menu', async function () {
   const element = await this.driver.$('[data-test-nav="tags"]');
   await element.click();
 });
 
+/**
+ * PASOS PARA CREAR UN NUEVO TAG
+ */
 When('I click on the new tag button', async function () {
   const button = await this.driver.$('header .view-actions a.gh-btn-primary');
   await button.click();
@@ -138,5 +141,37 @@ Then('I should see the tag {string} in the tag list', async function (tagName) {
 
   if (!found) {
     throw new Error(`Expected to find tag "${tagName}" in the tag list, but it was not found.`);
+  }
+});
+
+/**
+ * ELIMINACIÓN DE TAG
+ */
+When('I click delete tag button', async function () {
+  const deleteButton = await this.driver.$('button[data-test-button="delete-tag"]');
+  await deleteButton.click();
+});
+
+When('I confirm delete tag', async function () {
+  const confirmModal = await this.driver.$('[data-test-modal="confirm-delete-tag"]');
+  await confirmModal.waitForExist({ timeout: 2000 });
+
+  const confirmButton = await confirmModal.$('button[data-test-button="confirm"]');
+  await confirmButton.click();
+});
+
+/**
+ * VERIFICACIÓN: EL TAG NO ESTÁ EN LA LISTA
+ */
+Then('I should not see the tag {string} in the tag list', async function (tagName) {
+  await this.driver.pause(2000);
+
+  const tagHeaders = await this.driver.$$('h3.gh-tag-list-name');
+
+  for (const tag of tagHeaders) {
+    const text = await tag.getText();
+    if (text.trim() === tagName) {
+      throw new Error(`Tag "${tagName}" should have been deleted but is still present.`);
+    }
   }
 });

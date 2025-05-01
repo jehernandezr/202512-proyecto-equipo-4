@@ -34,9 +34,32 @@ Scenario: Como administrador quiero editar un tag existente
   And I wait for 1 seconds
   And I click on the tag named "Tag Kraken Temp"
   And I wait for 1 seconds
-  And I enter tag name "Tag Kraken Editada"
+  And I enter tag name "Tag Kraken Editado"
   And I enter tag color "336699"
   And I enter tag description "Descripción actualizada del tag editado"
   And I click save tag button
   And I wait for 3 seconds
-  Then I should see the tag "Tag Kraken Editada" in the tag list
+  Then I should see the tag "Tag Kraken Editado" in the tag list
+
+@user3 @web
+Scenario: Como administrador quiero crear y eliminar un tag
+  Given I navigate to page "<GHOST_URL>"
+  And I login to Ghost with user "<USERNAME>" and password "<PASSWORD>"
+  And I wait for 2 seconds
+  When I click on the tags menu
+  And I wait for 1 seconds
+  And I click on the new tag button
+  And I wait for 1 seconds
+  And I enter tag name "Tag Kraken que sera eliminado"
+  And I enter tag description "Este tag será eliminado como parte de la prueba"
+  And I click save tag button
+  And I wait for 3 seconds
+  And I click on the tags menu
+  And I wait for 1 seconds
+  And I click on the tag named "Tag Kraken que sera eliminado"
+  And I wait for 1 seconds
+  And I click delete tag button
+  And I confirm delete tag
+  And I wait for 3 seconds
+  Then I should not see the tag "Tag Kraken que sera eliminado" in the tag list
+
