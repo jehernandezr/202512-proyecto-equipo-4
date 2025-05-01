@@ -1,4 +1,6 @@
 {
   "USERNAME": "equipo-4@email.com",
-  "PASSWORD": "Uniandes123."
+  "PASSWORD": "Uniandes123.",
+  "TITLEPOST": "Title Post [test]",
+  "BODYTEXTPOST": "Body Text Post [test]"
 }
