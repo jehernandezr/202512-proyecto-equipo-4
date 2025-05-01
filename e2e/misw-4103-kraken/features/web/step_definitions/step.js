@@ -41,3 +41,17 @@ Then("a sucess login message should appear", async function () {
   let actual = await element.getText();
   expect(actual).to.equal("Hi Monitor!");
 });
+
+// Login genérico de Ghost 
+Given('I login to Ghost with user {kraken-string} and password {kraken-string}', async function (user, password) {
+  const emailInput = await this.driver.$('#identification');
+  await emailInput.setValue(user);
+
+  const passwordInput = await this.driver.$('#password');
+  await passwordInput.setValue(password);
+
+  const loginButton = await this.driver.$('.login.gh-btn');
+  await loginButton.click();
+
+  await this.driver.pause(1000);
+});

@@ -1,4 +1,5 @@
 {
   "USERNAME": "equipo-4@email.com",
-  "PASSWORD": "Uniandes123."
+  "PASSWORD": "Uniandes123.",
+  "GHOST_URL": "http://localhost:2368/ghost"
 }
