@@ -6,16 +6,21 @@ Este repositorio cuenta con la configuración base de Cypress para la automatiza
 
 ## Requisitos Básicos
 
-- Node.js (versión 20 o superior). Recomendamos utilizar la versión `lts/iron`.
-- npm o yarn para la gestión de dependencias.
+- **Node.js** versión 18.x (recomendado para compatibilidad con Cypress 4.11)
+- **npm** (instalador de paquetes de Node.js)
 
 ## Instalación
 
-Instala las dependencias necesarias utilizando npm:
+Desde la raíz del proyecto, instala todas las dependencias:
 
 ```bash
 npm install
-npm run prepare # Instala las demás dependencias de Cypress automáticamente.
+```
+
+Luego, navega al subdirectorio de Cypress:
+
+```bash
+cd e2e/misw-4103-cypress
 ```
 
 ## Ejecución de Pruebas
@@ -53,3 +58,17 @@ Puedes ejecutar las pruebas en modo headless o con interfaz gráfica del navegad
     - `baseUrl`: URL base de la aplicación bajo prueba.
 
 Asegúrate de revisar y personalizar estas configuraciones según las necesidades de tu proyecto.
+
+## Cambios realizados
+
+- Se actualizó el archivo `cypress/support/e2e.js` para prevenir fallos innecesarios al cerrar automáticamente un diálogo modal dentro de la aplicación bajo prueba.
+- Algunas acciones, como eliminar elementos, generan redirecciones o cierres de modales que pueden causar excepciones de tipo `TransitionAborted`, las cuales no representan errores funcionales.
+- Para evitar que estas excepciones afecten negativamente la ejecución de los escenarios, se añadió el siguiente bloque de manejo global:
+
+```js
+Cypress.on('uncaught:exception', (err, runnable) => {
+  if (err.message.includes('TransitionAborted')) {
+    return false; 
+  }
+});
+```
