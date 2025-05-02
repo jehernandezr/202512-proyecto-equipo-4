@@ -1,6 +1,7 @@
 const { Given, When, Then } = require("@cucumber/cucumber");
 const expect = require("chai").expect;
 const TagPage = require('../../../pageObject/Tag');
+const PostPage = require('../../../pageObject/Posts');
 
 Given("I run this project", async function () {
     let element = await this.driver.$("button");
@@ -120,62 +121,15 @@ Then('I should not see the tag {string} in the tag list', async function (name) 
  * PASOS PARA CREAR Y PUBLICAR UN POST
  */
 Given('I create and publish a post with title {kraken-string} and body {kraken-string}', async function (title, bodyText) {
-    await this.driver.url('http://localhost:2368/ghost/#/posts');
-    await this.driver.pause(1000);
-
-    const newPostButton = await this.driver.$('[title="New post"]');
-    await newPostButton.click();
-    await this.driver.pause(1000);
-
-    const titleInput = await this.driver.$('.gh-editor-title');
-    await titleInput.setValue(title);
-
-    const bodyEditor = await this.driver.$('[data-lexical-editor="true"]');
-    await bodyEditor.click();
-    await bodyEditor.keys(bodyText);
-    await this.driver.pause(1000);
-
-    const publishBtn = await this.driver.$('[data-test-button="publish-flow"]');
-    await publishBtn.click();
-    await this.driver.pause(1000);
-
-    const continueBtn = await this.driver.$('[data-test-button="continue"]');
-    await continueBtn.click();
-    await this.driver.pause(1000);
-
-    const confirmBtn = await this.driver.$('[data-test-button="confirm-publish"]');
-    await confirmBtn.click();
-    await this.driver.pause(1000);
-
-    const closeBtn = await this.driver.$('[data-test-button="close-publish-flow"]');
-    await closeBtn.click();
-    await this.driver.pause(1000);
+    await new PostPage(this.driver).createAndPublishPost(title, bodyText);
 });
 
 /**
  * PASOS PARA CREAR UN DRAFT POST
  */
 Given('I create a draft post with title {kraken-string} and body {kraken-string}', async function (title, bodyText) {
-    await this.driver.url('http://localhost:2368/ghost/#/posts');
-    await this.driver.pause(1000);
-
-    const newPostButton = await this.driver.$('[title="New post"]');
-    await newPostButton.click();
-    await this.driver.pause(1000);
-
-    const titleInput = await this.driver.$('.gh-editor-title');
-    await titleInput.setValue(title);
-
-    const bodyEditor = await this.driver.$('[data-lexical-editor="true"]');
-    await bodyEditor.click();
-    await bodyEditor.keys(bodyText);
-    await this.driver.pause(1000);
-
-    const backToPosts = await this.driver.$('[data-test-link="posts"]');
-    await backToPosts.click();
-    await this.driver.pause(1000);
+    await new PostPage(this.driver).createDraftPost(title, bodyText);
 });
-
 
 When('I click on new post button', async function () {
     const element = await this.driver.$('[title="New post"]');
@@ -232,7 +186,6 @@ When('I edit post title {kraken-string}', async function (title) {
 When('I edit post body {kraken-string}', async function (bodyText) {
     const editor = await this.driver.$('[data-lexical-editor="true"]');
     await editor.click();
-    await editor.clearValue();
     await editor.keys(bodyText);
 });
 
@@ -285,39 +238,12 @@ When('I click on delete button', async function () {
 });
 
 When('I right click on the published post with title {kraken-string}', async function (title) {
-    const posts = await this.driver.$$('.gh-posts-list-item-group');
-    for (const post of posts) {
-        const titleEl = await post.$('.gh-content-entry-title');
-        const statusEl = await post.$('.published');
-        if (await titleEl.isExisting() && await statusEl.isExisting()) {
-            const titleText = await titleEl.getText();
-            const statusText = await statusEl.getText();
-            if (titleText.trim() === title && statusText.trim().toLowerCase() === 'published') {
-                await titleEl.click({button: 'right'});  // clic derecho
-                return;
-            }
-        }
-    }
-    throw new Error(`No published post found with title "${title}"`);
+    await new PostPage(this.driver).rightClickOnPublishedPostByTitle(title);
 });
 
 When('I right click on the draft post with title {kraken-string}', async function (title) {
-    const posts = await this.driver.$$('.gh-posts-list-item-group');
-    for (const post of posts) {
-        const titleEl = await post.$('.gh-content-entry-title');
-        const statusEl = await post.$('.draft');
-        if (await titleEl.isExisting() && await statusEl.isExisting()) {
-            const titleText = await titleEl.getText();
-            const statusText = await statusEl.getText();
-            if (titleText.trim() === title && statusText.trim().toLowerCase() === 'draft') {
-                await titleEl.click({button: 'right'});  // clic derecho
-                return;
-            }
-        }
-    }
-    throw new Error(`No draft post found with title "${title}"`);
+    await new PostPage(this.driver).rightClickOnDraftPostByTitle(title)
 });
-
 
 When('I click on delete option button', async function () {
     const deleteOptionButton = await this.driver.$('[data-test-button="delete"]');
@@ -330,60 +256,17 @@ When('I click on delete to confirm', async function () {
 });
 
 Then('I should see that the post title is {kraken-string} and status is Published', async function (title) {
-    const posts = await this.driver.$$('.gh-posts-list-item-group');
-    for (const post of posts) {
-        const titleEl = await post.$('.gh-content-entry-title');
-        const statusEl = await post.$('.published');
-        if (await titleEl.isExisting() && await statusEl.isExisting()) {
-            const titleText = await titleEl.getText();
-            const statusText = await statusEl.getText();
-            if (titleText.trim() === title && statusText.trim().toLowerCase() === 'published') {
-                return;
-            }
-        }
-    }
-    throw new Error(`No published post found with title "${title}"`);
-});
-
-Then('I should see that the post title is {kraken-string} and status is Draft', async function (title) {
-    const titleElement = await this.driver.$('.gh-posts-list-item .gh-content-entry-title');
-    const titleText = await titleElement.getText();
-    if (!titleText.includes(title)) {
-        throw new Error(`Expected title "${title}", but found "${titleText}"`);
-    }
-    const statusElement = await this.driver.$('.gh-posts-list-item .gh-content-entry-status .draft');
-    const statusText = await statusElement.getText();
-    if (!statusText.includes('Draft')) {
-        throw new Error(`Expected post status to be "Draft", but found "${statusText}"`);
-    }
+    await new PostPage(this.driver).assertPublishedPostExists(title);
 });
 
 Then('I should not see the published post with title {kraken-string}', async function (title) {
-    const posts = await this.driver.$$('.gh-posts-list-item-group');
-    for (const post of posts) {
-        const titleEl = await post.$('.gh-content-entry-title');
-        const statusEl = await post.$('.published');
-        if (await titleEl.isExisting() && await statusEl.isExisting()) {
-            const titleText = await titleEl.getText();
-            const statusText = await statusEl.getText();
-            if (titleText.trim() === title && statusText.trim().toLowerCase() === 'published') {
-                throw new Error(`Found a published post with title "${title}", but it should not exist.`);
-            }
-        }
-    }
+    await new PostPage(this.driver).assertPublishedPostNotExists(title);
+});
+
+Then('I should see that the post title is {kraken-string} and status is Draft', async function (title) {
+    await new PostPage(this.driver).assertDraftPostExists(title);
 });
 
 Then('I should not see the draft post with title {kraken-string}', async function (title) {
-    const posts = await this.driver.$$('.gh-posts-list-item-group');
-    for (const post of posts) {
-        const titleEl = await post.$('.gh-content-entry-title');
-        const statusEl = await post.$('.draft');
-        if (await titleEl.isExisting() && await statusEl.isExisting()) {
-            const titleText = await titleEl.getText();
-            const statusText = await statusEl.getText();
-            if (titleText.trim() === title && statusText.trim().toLowerCase() === 'draft') {
-                throw new Error(`Found a draft post with title "${title}", but it should not exist.`);
-            }
-        }
-    }
+    await new PostPage(this.driver).assertDraftPostNotExists(title);
 });
