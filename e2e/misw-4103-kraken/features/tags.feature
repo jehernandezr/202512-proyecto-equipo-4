@@ -1,7 +1,7 @@
 Feature: Tags
 
 @user1 @web
-Scenario: Como administrador quiero crear un nuevo tag
+Scenario: E001 - Crear un nuevo tag desde la vista de administración.
   Given I navigate to page "<GHOST_URL>"
   And I login to Ghost with user "<USERNAME>" and password "<PASSWORD>"
   And I wait for 2 seconds
@@ -18,7 +18,7 @@ Scenario: Como administrador quiero crear un nuevo tag
   Then I should see the tag "Tag Kraken" in the tag list
 
 @user2 @web
-Scenario: Como administrador quiero editar un tag existente
+Scenario: E002 - Editar el nombre, color y descripción de un tag previamente creado. 
   Given I navigate to page "<GHOST_URL>"
   And I login to Ghost with user "<USERNAME>" and password "<PASSWORD>"
   And I wait for 2 seconds
@@ -42,7 +42,7 @@ Scenario: Como administrador quiero editar un tag existente
   Then I should see the tag "Tag Kraken Editado" in the tag list
 
 @user3 @web
-Scenario: Como administrador quiero crear y eliminar un tag
+Scenario: E003 - Eliminar un tag existente y verificar que desaparece del listado.
   Given I navigate to page "<GHOST_URL>"
   And I login to Ghost with user "<USERNAME>" and password "<PASSWORD>"
   And I wait for 2 seconds
