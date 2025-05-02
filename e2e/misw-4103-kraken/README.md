@@ -25,22 +25,6 @@ Este proyecto está diseñado para estudiantes de maestría que buscan aprender 
 - **Node.js** (versión 20 o superior). Recomendamos utilizar la versión `lts/iron`.
 - **npm** o **yarn** para la gestión de dependencias.
 
-## Instalación
-
-Instala las dependencias necesarias utilizando npm:
-
-```bash
-npm install
-```
-
-## Ejecución de Pruebas
-
-Puedes ejecutar las pruebas en modo headless utilizando el siguiente comando:
-
-```bash
-npm test
-```
-
 ## Configuración
 
 El archivo `package.json` incluye la configuración básica para ejecutar pruebas con Kraken. A continuación, se detalla su contenido relevante:
@@ -59,9 +43,35 @@ Además, el archivo `properties.json` contiene las credenciales necesarias para 
 
 ```json
 {
-  "FIRSTNAME": "Monitor",
-  "LASTNAME": "Pruebas",
-  "USERNAME": "pruebas",
-  "PASSWORD": "MISO4208"
+  "USERNAME": "equipo-4@email.com",
+  "PASSWORD": "Uniandes123.",
+  "GHOST_URL": "http://localhost:2368/ghost"
 }
+```
+## Instalación
+
+Desde la raíz del proyecto, instala todas las dependencias necesarias:
+
+```bash
+npm install
+```
+
+## Luego navega al subdirectorio de Kraken:
+
+```bash
+cd e2e/misw-4103-kraken
+```
+
+## Ejecución de Pruebas
+
+Para ejecutar todos los escenarios definidos en la carpeta features/:
+
+```bash
+npx kraken-node run
+```
+
+Para ejecutar sólo las pruebas correspondientes a tags:
+
+```bash
+npx kraken-node run --feature features/tags.feature
 ```
