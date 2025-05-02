@@ -1,24 +1,51 @@
 export class TagPage {
-    goToTags() {
-      cy.get('[data-test-nav="tags"]').click();
+  goToTags() {
+    cy.get('[data-test-nav="tags"]').click();
+  }
+
+  clickNewTag() {
+    cy.get('a.gh-btn-primary[href="#/tags/new/"]').click();
+  }
+
+  fillTagForm(name, description, color, slug) {
+    if (name) {
+      cy.get('#tag-name').clear().type(name);
     }
-  
-    clickNewTag() {
-      cy.get('a.gh-btn-primary[href="#/tags/new/"]').click();
+    if (description) {
+      cy.get('[data-test-input="tag-description"]').clear().type(description);
     }
-  
-    fillTagForm(name, description) {
-      cy.get('#tag-name').type(name);
-      cy.get('[data-test-input="tag-description"]').type(description);
+    if (color) {
+      cy.get('[data-test-input="accentColor"]').clear().type(color);
     }
-  
-    save() {
-      cy.get('[data-test-button="save"]').click();
+    if (slug) {
+      cy.get('[data-test-input="tag-slug"]').clear().type(slug);
     }
-  
-    verifyTagExists(name) {
-      cy.get('[data-test-link="tags-back"]').click();
-      cy.contains('h3.gh-tag-list-name', name).should('exist');
-    }
+  }
+
+  save() {
+    cy.get('[data-test-button="save"]').click();
+  }
+
+  verifyTagExists(name) {
+    cy.get('[data-test-link="tags-back"]').click();
+    cy.wait(1000);
+    cy.contains('h3.gh-tag-list-name', name).should('exist');
+  }
+
+  verifyTagNotExists(name) {
+    cy.wait(1000);
+    cy.contains('h3.gh-tag-list-name', name).should('not.exist');
+  }
+
+  openTagByName(name) {
+    cy.contains('h3.gh-tag-list-name', name).click();
+    cy.wait(1000);
+  }
+
+  deleteTag() {
+    cy.get('button[data-test-button="delete-tag"]').click();
+    cy.get('[data-test-modal="confirm-delete-tag"]').should('exist');
+    cy.get('[data-test-modal="confirm-delete-tag"] button[data-test-button="confirm"]').click();
+    cy.wait(1000);
+  }
 }
-  
