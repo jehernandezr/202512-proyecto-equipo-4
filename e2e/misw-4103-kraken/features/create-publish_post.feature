@@ -4,7 +4,7 @@ Feature: Create and Publish a new Post
   So that it appears publicly on my site
 
   @user1 @web
-  Scenario: Como autor creo un nuevo post y lo publico
+  Scenario: E004 - Como autor creo un nuevo post y lo publico
     Given I navigate to page "<GHOST_URL>"
     And I login to Ghost with user "<USERNAME>" and password "<PASSWORD>"
     When I click on new post button

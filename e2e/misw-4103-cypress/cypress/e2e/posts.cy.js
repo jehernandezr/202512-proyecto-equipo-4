@@ -19,7 +19,7 @@ describe('Posts', () => {
         cy.wait(1000);
     })
 
-    it('Como autor creo un nuevo post y lo publico', () => {
+    it('E004 - Como autor creo un nuevo post y lo publico', () => {
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
         // WHEN: I click on new post button
@@ -37,7 +37,7 @@ describe('Posts', () => {
         postsPage.verifyPostExists(titleNewPost, 'Published')
     });
 
-    it('Como autor creo un draft post', () => {
+    it('E005 - Como autor creo un draft post', () => {
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
         // WHEN: I click on new post button
@@ -52,7 +52,7 @@ describe('Posts', () => {
         postsPage.verifyPostExists(titleDraftPost, 'Draft')
     });
 
-    it('Como autor borro un published post', () => {
+    it('E006 - Como autor borro un published post', () => {
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
         // AND: I create and publish a post
@@ -70,7 +70,7 @@ describe('Posts', () => {
         postsPage.verifyPostNotExists(titleDeletePublishedPost, 'Published')
     })
 
-    it('Como autor borro un draft post', () => {
+    it('E007 - Como autor borro un draft post', () => {
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
         // AND: I create and publish a post
@@ -87,7 +87,7 @@ describe('Posts', () => {
         postsPage.verifyPostNotExists(titleDeleteDraftPost, 'Draft')
     })
 
-    it('Como autor edito y republico un published post', () => {
+    it('E008 - Como autor edito y republico un published post', () => {
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
         // AND: I create and publish a post

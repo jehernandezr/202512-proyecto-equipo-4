@@ -4,7 +4,7 @@ Feature: Delete a draft Post
   So that I can remove it from my site
 
   @user1 @web
-  Scenario: Como autor borro un draft post
+  Scenario: E006 - Como autor borro un draft post
     Given I navigate to page "<GHOST_URL>"
     And I login to Ghost with user "<USERNAME>" and password "<PASSWORD>"
     And I wait for 1 seconds
