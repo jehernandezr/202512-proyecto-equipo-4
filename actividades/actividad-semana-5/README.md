@@ -38,6 +38,8 @@
 | E001  | F001              | Crear un nuevo tag desde la vista de administración.                        |
 | E002  | F001              | Editar el nombre, color y descripción de un tag previamente creado.          |
 | E003  | F001              | Eliminar un tag existente y verificar que desaparece del listado.            |
+| E004  | F001              | Crear un tag interno (nombre inicia con `#`) y verificar que se guarde.     |
+| E005  | F001              | Intentar crear un tag sin nombre y validar el mensaje de error.             |
 
 
 ### El resumen de los pros y los contras de las herramientas para regresión visual utilizadas
