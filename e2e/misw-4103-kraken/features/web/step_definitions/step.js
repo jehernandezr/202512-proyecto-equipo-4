@@ -1,5 +1,6 @@
-const {Given, When, Then} = require("@cucumber/cucumber");
+const { Given, When, Then } = require("@cucumber/cucumber");
 const expect = require("chai").expect;
+const TagPage = require('../../../pageObject/Tag');
 
 // Login genérico de Ghost
 Given('I login to Ghost with user {kraken-string} and password {kraken-string}', async function (user, password) {
@@ -318,67 +319,81 @@ When("I enter password {kraken-string}", async function (password) {
     return await element.setValue(password);
 });
 
-Then("a sucess login message should appear", async function () {
-    let element = await this.driver.$("h1");
-    let actual = await element.getText();
-    expect(actual).to.equal("Hi Monitor!");
+/**
+ * LOGIN GENÉRICO DE GHOST (USADO POR TODOS LOS ESCENARIOS Y FUNCIONALIDADES)
+ */
+Given('I login to Ghost with user {kraken-string} and password {kraken-string}', async function (user, password) {
+  const emailInput = await this.driver.$('#identification');
+  await emailInput.setValue(user);
+
+  const passwordInput = await this.driver.$('#password');
+  await passwordInput.setValue(password);
+
+  const loginButton = await this.driver.$('.login.gh-btn');
+  await loginButton.click();
+
+  await this.driver.pause(1000);
 });
 
+/**
+ * PASOS PARA VER LOS TAGS
+ */
 When('I click on the tags menu', async function () {
-    const element = await this.driver.$('[data-test-nav="tags"]');
-    await element.click();
+  await new TagPage(this.driver).goToTagsMenu();
 });
 
+/**
+ * PASOS PARA CREAR UN NUEVO TAG
+ */
 When('I click on the new tag button', async function () {
-    const button = await this.driver.$('header .view-actions a.gh-btn-primary');
-    await button.click();
+  await new TagPage(this.driver).clickNewTagButton();
 });
 
 When('I enter tag name {string}', async function (name) {
-    const input = await this.driver.$('[data-test-input="tag-name"]');
-    await input.setValue(name);
+  await new TagPage(this.driver).enterName(name);
 });
 
 When('I enter tag color {string}', async function (color) {
-    const input = await this.driver.$('[data-test-input="accentColor"]');
-    await input.setValue(color);
+  await new TagPage(this.driver).enterColor(color);
 });
 
 When('I enter tag slug {string}', async function (slug) {
-    const input = await this.driver.$('[data-test-input="tag-slug"]');
-    await input.setValue(slug);
+  await new TagPage(this.driver).enterSlug(slug);
 });
 
 When('I enter tag description {string}', async function (description) {
-    const textarea = await this.driver.$('[data-test-input="tag-description"]');
-    await textarea.setValue(description);
+  await new TagPage(this.driver).enterDescription(description);
 });
 
 When('I click save tag button', async function () {
-    const button = await this.driver.$('[data-test-button="save"]');
-    await button.click();
+  await new TagPage(this.driver).save();
 });
 
-Then('I should see the tag {string} in the tag list', async function (tagName) {
-    await this.driver.pause(2000);
+/**
+ * PASO PARA MODIFICAR UN TAG EXISTENTE
+ */
+When('I click on the tag named {string}', async function (name) {
+  await new TagPage(this.driver).clickTagByName(name);
+});
 
-    const backLink = await this.driver.$('[data-test-link="tags-back"]');
-    await backLink.click();
+/**
+ * ELIMINACIÓN DE TAG
+ */
+When('I click delete tag button', async function () {
+  await new TagPage(this.driver).delete();
+});
 
-    await this.driver.pause(1000);
+When('I confirm delete tag', async function () {
+  await new TagPage(this.driver).confirmDelete();
+});
 
-    const tagHeaders = await this.driver.$$('h3.gh-tag-list-name');
+/**
+ * VERIFICACIÓN DE PRESENCIA/AUSENCIA DE TAG
+ */
+Then('I should see the tag {string} in the tag list', async function (name) {
+  await new TagPage(this.driver).assertTagExists(name);
+});
 
-    let found = false;
-    for (const tag of tagHeaders) {
-        const text = await tag.getText();
-        if (text.trim() === tagName) {
-            found = true;
-            break;
-        }
-    }
-
-    if (!found) {
-        throw new Error(`Expected to find tag "${tagName}" in the tag list, but it was not found.`);
-    }
+Then('I should not see the tag {string} in the tag list', async function (name) {
+  await new TagPage(this.driver).assertTagNotExists(name);
 });

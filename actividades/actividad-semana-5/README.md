@@ -5,12 +5,12 @@
 
 ## Participantes
 
-| Nombre Completo       | Correo Electrónico         |
-|-----------------------|----------------------------|
-|                       |                            |
-|                       |                            |
-|                       |                            |
-|                       |                            |
+| Nombre Completo            | Correo Electrónico            |
+|----------------------------|-------------------------------|
+| Daniela Rojas Bedoya       | d.rojasb@uniandes.edu.co      |
+| Daniel Serna Osorio        | d.sernao@uniandes.edu.co      |
+| Fernando Parra Villarreal   | f.parrav@uniandes.edu.co      |
+| Jonatan Hernandez Rubio    | je.hernandezr@uniandes.edu.co |
 
 
 ## Enlaces y Referencias
@@ -27,16 +27,17 @@
 
 ### Listado de Funcionalidades
 
-| ID    | Funcionalidad                 | Descripción                                           |
-|-------|-------------------------------|-------------------------------------------------------|
-| F001  |                               |                                                       |
-
+| ID    | Funcionalidad       | Descripción                                                     |
+|-------|---------------------|-----------------------------------------------------------------|
+| F001  | Gestión de Tags     | Permite al administrador crear, editar y eliminar tags en Ghost.|
 
 ### Listado de Escenarios
 
-| ID    | ID Funcionalidad  | Descripción                                                       |
-|-------|-------------------|-------------------------------------------------------------------|
-| E001  |                   |                                                                   |
+| ID    | ID Funcionalidad  | Descripción                                                                 |
+|-------|-------------------|-----------------------------------------------------------------------------|
+| E001  | F001              | Crear un nuevo tag desde la vista de administración.                        |
+| E002  | F001              | Editar el nombre, color y descripción de un tag previamente creado.          |
+| E003  | F001              | Eliminar un tag existente y verificar que desaparece del listado.            |
 
 
 ### El resumen de los pros y los contras de las herramientas para regresión visual utilizadas
