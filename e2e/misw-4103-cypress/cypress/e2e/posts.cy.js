@@ -47,8 +47,45 @@ describe('Posts', () => {
         postsPage.enterTitlePost(titleDraftPost);
         postsPage.enterBodyPost(bodyTextPost);
         // AND: I click on back to posts
-        postsPage.backPosts()
+        postsPage.goToPosts()
         // THEN: I should see that the post title and status is Draft
         postsPage.verifyPostExists(titleDraftPost, 'Draft')
     });
+
+    it('Como autor borro un published post', () => {
+        // GIVEN: I navigate to the Ghost admin page
+        // AND: I login to Ghost with user and password
+        // AND: I create and publish a post
+        postsPage.clickNewPost();
+        postsPage.enterTitlePost(titleDeletePublishedPost);
+        postsPage.enterBodyPost(bodyTextPost);
+        postsPage.publishNewPost()
+        // AND: I go to Post page
+        postsPage.goToPosts();
+        // WHEN: I right click on the published post with title
+        postsPage.rightClickOnListedPost(titleDeletePublishedPost, 'Published')
+        // AND: I click and confirm to delete the post
+        postsPage.deletePost()
+        // THEN: I should not see the draft post with title
+        postsPage.verifyPostNotExists(titleDeletePublishedPost, 'Published')
+    })
+
+    it('Como autor borro un draft post', () => {
+        // GIVEN: I navigate to the Ghost admin page
+        // AND: I login to Ghost with user and password
+        // AND: I create and publish a post
+        postsPage.clickNewPost();
+        postsPage.enterTitlePost(titleDeleteDraftPost);
+        postsPage.enterBodyPost(bodyTextPost);
+        // AND: I go to Post page
+        postsPage.goToPosts();
+        // WHEN: I right click on the published post with title
+        postsPage.rightClickOnListedPost(titleDeleteDraftPost, 'Draft')
+        // AND: I click and confirm to delete the post
+        postsPage.deletePost()
+        // THEN: I should not see the draft post with title
+        postsPage.verifyPostNotExists(titleDeleteDraftPost, 'Draft')
+    })
+
+
 })

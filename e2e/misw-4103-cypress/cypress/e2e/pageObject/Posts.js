@@ -27,9 +27,28 @@ export class PostPage {
         cy.wait(500);
     }
 
-    backPosts() {
-        cy.get('[data-test-link="posts"]').click();
+    goToPosts() {
+        cy.visit('http://localhost:2368/ghost/#/posts');
         cy.wait(1000);
+    }
+
+    rightClickOnListedPost(title, status) {
+        cy.get('.gh-posts-list-item-group').each(($el) => {
+            const $title = $el.find('.gh-content-entry-title').text().trim();
+            const $status = $el.find('span.' + status.toLowerCase()).text().trim();
+
+            if ($title === title && $status.toLowerCase() === status.toLowerCase()) {
+                cy.wrap($el).scrollIntoView().rightclick();
+                cy.wait(500);
+                return false;
+            }
+        });
+    }
+
+    deletePost() {
+        cy.get('[data-test-button="delete"]', { timeout: 5000 }).first().should('be.visible').click({ force: true });
+        cy.wait(500);
+        cy.get('[data-test-button="confirm"]', { timeout: 5000 }).first().should('be.visible').click({ force: true });
     }
 
     verifyPostExists(title, status) {
@@ -41,6 +60,17 @@ export class PostPage {
                 expect(titleText).to.eq(title);
                 expect(statusText).to.eq(status);
                 return false;
+            }
+        });
+    }
+
+    verifyPostNotExists(title, status) {
+        cy.get('.gh-posts-list-item-group').each(($el) => {
+            const titleEl = $el.find('.gh-content-entry-title').text().trim();
+            const statusEl = $el.find('span.' + status.toLowerCase()).text().trim();
+
+            if (titleEl === title && statusEl.toLowerCase() === status.toLowerCase()) {
+                throw new Error(`Found a ${status.toLowerCase()} post with title "${title}", but it should not exist.`);
             }
         });
     }

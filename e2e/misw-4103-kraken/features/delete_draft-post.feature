@@ -10,7 +10,7 @@ Feature: Delete a draft Post
     And I wait for 1 seconds
     And I create a draft post with title "<TITLE_DELETE_DRAFT_POST>" and body "<BODY_TEXT_POST>"
     And I wait for 1 seconds
-    And I right click on the draft post with title "<TITLE_DELETE_DRAFT_POST>"
+    When I right click on the draft post with title "<TITLE_DELETE_DRAFT_POST>"
     And I wait for 1 seconds
     And I click on delete option button
     And I wait for 1 seconds
