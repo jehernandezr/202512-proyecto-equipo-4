@@ -5,13 +5,13 @@ export class PostPage {
     }
 
     enterTitlePost(title) {
-        cy.get('.gh-editor-title').type(title);
+        cy.get('.gh-editor-title').clear().type(title);
         cy.wait(1000);
     }
 
     enterBodyPost(description) {
         cy.get('[data-lexical-editor="true"]').then(($editors) => {
-            cy.wrap($editors[0]).type(description);
+            cy.wrap($editors[0]).clear().type(description);
         });
         cy.wait(1000);
     }
