@@ -6,5 +6,7 @@
   "TITLE_DRAFT_POST": "Title Draft Post [test]",
   "TITLE_DELETE_PUBLISHED_POST": "Title Delete Published Post [test]",
   "TITLE_DELETE_DRAFT_POST": "Title Delete Draft Post [test]",
-  "BODY_TEXT_POST": "Body Text Post [test]"
+  "TITLE_EDIT_PUBLISHED_POST": "Title Edit Published Post [test]",
+  "BODY_TEXT_POST": "Body Text Post [test] ",
+  "BODY_EDIT_TEXT_POST": "Body Edit Text Post [test] "
 }

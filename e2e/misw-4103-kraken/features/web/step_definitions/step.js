@@ -124,14 +124,15 @@ When('I click on edit button of the first post', async function () {
 });
 
 
-When('I edit post title {string}', async function (title) {
+When('I edit post title {kraken-string}', async function (title) {
     const element = await this.driver.$('.gh-editor-title');
     await element.setValue(title);
 });
 
-When('I edit post body {string}', async function (bodyText) {
+When('I edit post body {kraken-string}', async function (bodyText) {
     const editor = await this.driver.$('[data-lexical-editor="true"]');
     await editor.click();
+    await editor.clearValue();
     await editor.keys(bodyText);
 });
 
