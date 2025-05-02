@@ -36,4 +36,19 @@ describe('Posts', () => {
         // THEN: I should see that the post title and status is Published
         postsPage.verifyPostExists(titleNewPost, 'Published')
     });
+
+    it('Como autor creo un draft post', () => {
+        // GIVEN: I navigate to the Ghost admin page
+        // AND: I login to Ghost with user and password
+        // WHEN: I click on new post button
+        postsPage.clickNewPost();
+        // AND: I enter post title
+        // AND: I enter post body
+        postsPage.enterTitlePost(titleDraftPost);
+        postsPage.enterBodyPost(bodyTextPost);
+        // AND: I click on back to posts
+        postsPage.backPosts()
+        // THEN: I should see that the post title and status is Draft
+        postsPage.verifyPostExists(titleDraftPost, 'Draft')
+    });
 })
