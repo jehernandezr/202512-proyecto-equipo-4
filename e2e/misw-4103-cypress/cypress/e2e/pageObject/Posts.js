@@ -74,4 +74,17 @@ export class PostPage {
             }
         });
     }
+
+    clickAnalyticsButton() {
+        cy.get('.gh-post-list-cta.stats').first().click({ force: true });
+    }
+
+    clickEditPostFromActions() {
+        cy.get('[data-test-button="analytics-actions"]').first().click({ force: true });
+        cy.get('.edit-post').first().click({ force: true });
+    }
+
+    clickUpdatePost() {
+        cy.get('[data-test-button="publish-save"]').first().click({ force: true });
+    }
 }

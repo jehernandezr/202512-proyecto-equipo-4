@@ -87,5 +87,28 @@ describe('Posts', () => {
         postsPage.verifyPostNotExists(titleDeleteDraftPost, 'Draft')
     })
 
-
+    it('Como autor edito y republico un published post', () => {
+        // GIVEN: I navigate to the Ghost admin page
+        // AND: I login to Ghost with user and password
+        // AND: I create and publish a post
+        postsPage.clickNewPost();
+        postsPage.enterTitlePost(titleNewPost);
+        postsPage.enterBodyPost(bodyTextPost);
+        postsPage.publishNewPost()
+        // AND: I go to Post page
+        postsPage.goToPosts();
+        // WHEN: I click on analytics button of the first post
+        postsPage.clickAnalyticsButton()
+        // AND: I click on edit post option from actions button
+        postsPage.clickEditPostFromActions();
+        // ANDD: I edit post title and body
+        postsPage.enterTitlePost(titleEditPublishedPost);
+        postsPage.enterBodyPost(bodyEditTextPost);
+        // AND: I click on update button
+        postsPage.clickUpdatePost();
+        // AND: I go to Post page
+        postsPage.goToPosts();
+        // THEN: I should see that the post title and status is Published
+        postsPage.verifyPostExists(titleEditPublishedPost, 'Published')
+    })
 })

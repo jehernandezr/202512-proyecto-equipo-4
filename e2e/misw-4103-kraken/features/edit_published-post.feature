@@ -4,7 +4,7 @@ Feature: Edit a published Post
   So that I can update it for the users
 
   @user1 @web
-  Scenario: Como autor edito un published post
+  Scenario: Como autor edito y republico un published post
     Given I navigate to page "<GHOST_URL>"
     And I login to Ghost with user "<USERNAME>" and password "<PASSWORD>"
     And I wait for 1 seconds
@@ -14,7 +14,7 @@ Feature: Edit a published Post
     And I wait for 1 seconds
     And I click on actions button
     And I wait for 1 seconds
-    And I click on edit post option from actions button
+    When I click on edit post option from actions button
     And I wait for 1 seconds
     And I edit post title "<TITLE_EDIT_PUBLISHED_POST>"
     And I edit post body "<BODY_EDIT_TEXT_POST>"
