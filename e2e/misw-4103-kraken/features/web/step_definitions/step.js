@@ -49,6 +49,29 @@ Given('I create and publish a post with title {kraken-string} and body {kraken-s
     await this.driver.pause(1000);
 });
 
+// Create a draft post
+Given('I create a draft post with title {kraken-string} and body {kraken-string}', async function (title, bodyText) {
+    await this.driver.url('http://localhost:2368/ghost/#/posts');
+    await this.driver.pause(1000);
+
+    const newPostButton = await this.driver.$('[title="New post"]');
+    await newPostButton.click();
+    await this.driver.pause(1000);
+
+    const titleInput = await this.driver.$('.gh-editor-title');
+    await titleInput.setValue(title);
+
+    const bodyEditor = await this.driver.$('[data-lexical-editor="true"]');
+    await bodyEditor.click();
+    await bodyEditor.keys(bodyText);
+    await this.driver.pause(1000);
+
+    const backToPosts = await this.driver.$('[data-test-link="posts"]');
+    await backToPosts.click();
+    await this.driver.pause(1000);
+});
+
+
 Given("I run this project", async function () {
     let element = await this.driver.$("button");
     return await element.click();
@@ -177,12 +200,30 @@ When('I right click on the published post with title {kraken-string}', async fun
     throw new Error(`No published post found with title "${title}"`);
 });
 
+When('I right click on the draft post with title {kraken-string}', async function (title) {
+    const posts = await this.driver.$$('.gh-posts-list-item-group');
+    for (const post of posts) {
+        const titleEl = await post.$('.gh-content-entry-title');
+        const statusEl = await post.$('.draft');
+        if (await titleEl.isExisting() && await statusEl.isExisting()) {
+            const titleText = await titleEl.getText();
+            const statusText = await statusEl.getText();
+            if (titleText.trim() === title && statusText.trim().toLowerCase() === 'draft') {
+                await titleEl.click({button: 'right'});  // clic derecho
+                return;
+            }
+        }
+    }
+    throw new Error(`No draft post found with title "${title}"`);
+});
+
+
 When('I click on delete option button', async function () {
     const deleteOptionButton = await this.driver.$('[data-test-button="delete"]');
     await deleteOptionButton.click();
 });
 
-When('I click on delte to confirm', async function () {
+When('I click on delete to confirm', async function () {
     const confirmDeleteButton = await this.driver.$('[data-test-button="confirm"]');
     await confirmDeleteButton.click();
 });
@@ -216,7 +257,7 @@ Then('I should see that the post title is {kraken-string} and status is Draft', 
     }
 });
 
-Then('I should not see any published post with title {kraken-string}', async function (title) {
+Then('I should not see the published post with title {kraken-string}', async function (title) {
     const posts = await this.driver.$$('.gh-posts-list-item-group');
     for (const post of posts) {
         const titleEl = await post.$('.gh-content-entry-title');
@@ -226,6 +267,21 @@ Then('I should not see any published post with title {kraken-string}', async fun
             const statusText = await statusEl.getText();
             if (titleText.trim() === title && statusText.trim().toLowerCase() === 'published') {
                 throw new Error(`Found a published post with title "${title}", but it should not exist.`);
+            }
+        }
+    }
+});
+
+Then('I should not see the draft post with title {kraken-string}', async function (title) {
+    const posts = await this.driver.$$('.gh-posts-list-item-group');
+    for (const post of posts) {
+        const titleEl = await post.$('.gh-content-entry-title');
+        const statusEl = await post.$('.draft');
+        if (await titleEl.isExisting() && await statusEl.isExisting()) {
+            const titleText = await titleEl.getText();
+            const statusText = await statusEl.getText();
+            if (titleText.trim() === title && statusText.trim().toLowerCase() === 'draft') {
+                throw new Error(`Found a draft post with title "${title}", but it should not exist.`);
             }
         }
     }

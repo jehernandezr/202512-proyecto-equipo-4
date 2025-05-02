@@ -1,10 +1,10 @@
 {
-  "HEADLESS": "true",
   "USERNAME": "equipo-4@email.com",
   "PASSWORD": "Uniandes123.",
   "GHOST_URL": "http://localhost:2368/ghost",
-  "TITLENEWPOST": "Title New Post [test]",
-  "TITLEDRAFTPOST": "Title Draft Post [test]",
-  "TITLEDELETEPOST": "Title Delete Post [test]",
-  "BODYTEXTPOST": "Body Text Post [test]"
+  "TITLE_NEW_POST": "Title New Post [test]",
+  "TITLE_DRAFT_POST": "Title Draft Post [test]",
+  "TITLE_DELETE_PUBLISHED_POST": "Title Delete Published Post [test]",
+  "TITLE_DELETE_DRAFT_POST": "Title Delete Draft Post [test]",
+  "BODY_TEXT_POST": "Body Text Post [test]"
 }

@@ -9,8 +9,8 @@ Feature: Create and Publish a new Post
     And I login to Ghost with user "<USERNAME>" and password "<PASSWORD>"
     When I click on new post button
     And I wait for 1 seconds
-    And I enter post title "<TITLENEWPOST>"
-    And I enter post body "<BODYTEXTPOST>"
+    And I enter post title "<TITLE_NEW_POST>"
+    And I enter post body "<BODY_TEXT_POST>"
     And I click on publish button
     And I wait for 1 seconds
     And I click on continue to review
@@ -19,4 +19,4 @@ Feature: Create and Publish a new Post
     And I wait for 1 seconds
     And I close publish panel
     And I wait for 1 seconds
-    Then I should see that the post title is "<TITLENEWPOST>" and status is Published
+    Then I should see that the post title is "<TITLE_NEW_POST>" and status is Published
