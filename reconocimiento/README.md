@@ -20,10 +20,8 @@ Pasos para usarlo:
 
 1. Diríjase al repositorio en GitHub.
 2. Seleccione la pestaña _Actions_. Una vez la página haya cargado, encontrará un flujo llamado "Setup Herramientas Reconocimiento", el cual debe seleccionar.
-3. Abra el dropdown _Run Workflow_ (ver imagen) y oprima el botón para ejecutar el flujo
-![Screenshot 2025-03-31 at 6 43 59 PM](https://github.com/user-attachments/assets/0a50a966-1b96-4ff3-94d8-89bb0a6992b2)
+3. Abra el dropdown _Run Workflow_ (ver imagen) y oprima el botón para ejecutar el flujo.
 4. Una vez el flujo termine su ejecución, podrá ver los resultados en la lista. Del mismo modo, el repositorio deberá tener un nuevo commit con el módulo de las herramientas.
-![Screenshot 2025-03-31 at 7 43 25 PM](https://github.com/user-attachments/assets/a34a06c2-1fa0-43e1-847d-fbd86157eafb)
 
 Este flujo descarga el módulo _base_ de la herramienta que haya seleccionado en su repositorio, y actualiza el `package.json` para incluir scripts de ejecución. Una vez la ejecución haya finalizado, debe utilizar el comando `git pull` en su ambiente local para que los cambios se vean reflejados
 
