@@ -49,3 +49,20 @@
 
 
 ### El resumen de los pros y los contras de las herramientas para regresión visual utilizadas
+
+### Kraken
+#### Pros:
+1. La integración con Gherkin (Cucumber) facilita el uso del patrón Given-When-Then y facilitando pruebas entendibles por personas no técnicas.
+
+#### Contras:
+1. Requiere más configuración inicial debido a los archivos properties.json, mobile.json, steps, e instalación de dependencias.
+2. Limitaciones al momento de correr varios archivos .feature en SO Windows.
+
+### Cypress
+#### Pros:
+1. El soporte nativo con pageObject facilita el uso modular y mantenimiento de las clases y funciones (reusables).
+2. 
+
+#### Contras:
+1. La interacción con el navegador se dificulta en algunos componentes que dependen de eventos del DOM y aunque se pueden resolver (usando opciones o metodos), esto require una curva de aprendizaje.
+2. 
