@@ -43,9 +43,9 @@
 | E005  | F001              | Intentar crear un tag sin nombre y validar el mensaje de error.             |
 | E006  | F002              | Crear y publicar un Post y verificar que es creado.                         |
 | E007  | F002              | Crear un post sin publicar, dejandolo como draft y verificar que es creado. |
-| E008  | F002              | Borrar un post previamente publicado y verificar que borrado.               |
-| E009  | F002              | Borrar un draft post y verificar que borrado.                               |
-| E010  | F002              | Editar un post publicado y verificar que este fue editado.                  |
+| E008  | F002              | Borrar un post previamente publicado y verificar que es borrado.               |
+| E009  | F002              | Borrar un draft post y verificar que es borrado.                               |
+| E010  | F002              | Editar un post publicado y verificar que es editado.                  |
 
 
 ### El resumen de los pros y los contras de las herramientas para regresión visual utilizadas
