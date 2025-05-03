@@ -38,7 +38,7 @@ Este flujo descarga el módulo _base_ de la herramienta que haya seleccionado en
 
 Antes de ejecutar las pruebas, deben instalar todas las dependencias necesarias. Para ello, dirígase al README de la raíz del repositorio y revise la sección "_Cómo Contribuir_".
 
-## Cambios realizados a `monkey.js` y `smart-monkey.js`
+## Cambios realizados a `Monkey`
 
 Se implementó un proceso de **cold-start** en las pruebas `monkey.js` y `smart-monkey.js` para asegurar que, al iniciar la ejecución de eventos aleatorios, se realice automáticamente el **inicio de sesión** en Ghost y se quede ubicado en el **Dashboard**.
 
@@ -58,7 +58,7 @@ Esta función es invocada:
 - Al iniciar las pruebas `monkey.js`y `smart-monkey.js`.
 - Después de limpiar las cookies con `clearCookies()` para el reincio de sesión.
 
-## Ajustes realizados a `monkey`
+### Ajustes realizados a `monkey.js` y `smart-monkey.js`
 
 - **Prevención de fallos de sesión tras limpieza de cookies:**  
   Se implementó la función `loginGhost()` dentro de `reload()` para asegurar que el login se realice después de borrar las cookies y antes de iniciar los eventos aleatorios, garantizando que la sesión se reinicie correctamente.
@@ -93,7 +93,7 @@ npx --workspace=ripuppet playwright install
 npm run start --workspace=ripuppet
 ```
 
-### Ajustes realizados a `ripper`
+## Ajustes realizados a `Ripper`
 
 Se implementó un proceso de cold-start para que, al iniciar la exploración, el bot realice automáticamente el login en el panel de entrada de Ghost y quede ubicado en el Dashboard.  
 Esto asegura que la exploración comience en el punto de entrada esperado, evitando inconsistencias por páginas previas al login.
