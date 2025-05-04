@@ -17,6 +17,12 @@ describe('Tags', () => {
   const tempTagName = 'Tag Cypress que sera eliminado';
   const tempTagDesc = 'Este tag será eliminado como parte de la prueba';
 
+  const internalTagName = '#Interno Cypress';
+  const internalTagDesc = 'Este es un tag interno creado con Cypress';
+
+  const invalidColorTagName = 'Tag con color inválido';
+  const invalidColor = 'ZZZZZZ';
+
   beforeEach(() => {
     cy.visit('http://localhost:2368/ghost/#/signin');
     cy.get('#identification').type('equipo-4@email.com');
@@ -91,5 +97,42 @@ describe('Tags', () => {
     // THEN: I should not see the tag "Tag Cypress que sera eliminado" in the list of tags
     tagPage.verifyTagNotExists(tempTagName);
   });
+
+  it('E004 - Crear un tag interno (nombre inicia con `#`) y verificar que se guarde.', () => {
+    // GIVEN: I navigate to the Ghost admin page and click on the tags menu
+    tagPage.goToTags();
+    cy.wait(1000);
+    // AND: I click on the new tag button
+    tagPage.clickNewTag();
+    cy.wait(1000);
+    // AND: I enter tag name "#Interno Cypress" and description
+    tagPage.fillTagForm(internalTagName, internalTagDesc);
+    // AND: I click on the save button
+    tagPage.save();
+    cy.wait(3000);
+    // AND: I click on the tags menu again
+    tagPage.goToTags();
+    // AND: I go to the internal tags section
+    tagPage.goToInternalTags();
+    // THEN: I should see the tag "#Interno Cypress" in the list of tags
+    tagPage.verifyTagExistsInList(internalTagName);
+  });
+
+  it('E005 - Crear un tag con color inválido (no hex) y verificar mensaje de error.', () => {
+    // GIVEN: I navigate to the Ghost admin page and click on the tags menu
+    tagPage.goToTags();
+    cy.wait(1000);
+    // AND: I click on the new tag button
+    tagPage.clickNewTag();
+    cy.wait(1000);
+    // AND: I enter tag name "Tag con color inválido" and invalid color
+    tagPage.fillTagForm(invalidColorTagName, undefined, invalidColor);
+    // AND: I click on the save button
+    tagPage.save();
+    cy.wait(2000);
+    // THEN: I should see the invalid tag color error
+    tagPage.verifyInvalidColorError();
+  });
+
   
 });

@@ -79,6 +79,20 @@ Then(
 );
 
 /**
+ * PASO PARA VER UN TAG INTERNO
+ */
+When('I go to the internal tags section', async function () {
+    await new TagPage(this.driver).goToInternalTags();
+});
+
+/**
+ * PASO PARA VERIFICAR QUE EL COLOR DEL TAG ES INVÁLIDO
+ */
+Then('I should see the invalid tag color error', async function () {
+    await new TagPage(this.driver).assertInvalidColorError();
+});
+
+/**
  * PASOS PARA CREAR Y PUBLICAR UN POST
  */
 Given(

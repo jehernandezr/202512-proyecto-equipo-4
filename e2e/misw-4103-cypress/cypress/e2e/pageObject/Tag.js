@@ -26,10 +26,14 @@ export class TagPage {
     cy.get('[data-test-button="save"]').click();
   }
 
+  verifyTagExistsInList(name) {
+    cy.contains('h3.gh-tag-list-name', name).should('exist');
+  }
+  
   verifyTagExists(name) {
     cy.get('[data-test-link="tags-back"]').click();
     cy.wait(1000);
-    cy.contains('h3.gh-tag-list-name', name).should('exist');
+    this.verifyTagExistsInList(name);
   }
 
   verifyTagNotExists(name) {
@@ -47,5 +51,15 @@ export class TagPage {
     cy.get('[data-test-modal="confirm-delete-tag"]').should('exist');
     cy.get('[data-test-modal="confirm-delete-tag"] button[data-test-button="confirm"]').click();
     cy.wait(1000);
+  }
+
+  goToInternalTags() {
+    cy.get('[data-test-tags-nav="internal"]').click();
+  }
+
+  verifyInvalidColorError() {
+    cy.get('[data-test-error="accentColor"]')
+      .should('exist')
+      .and('contain.text', 'The colour should be in valid hex format');
   }
 }

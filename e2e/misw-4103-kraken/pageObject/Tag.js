@@ -65,9 +65,12 @@ class TagPage {
   
     async assertTagExists(name) {
       const backLink = await this.driver.$('[data-test-link="tags-back"]');
-      await backLink.click();
-      await this.driver.pause(1000);
-  
+      const exists = await backLink.isExisting();
+      if (exists) {
+        await backLink.click();
+        await this.driver.pause(1000);
+      }
+    
       const tags = await this.driver.$$('h3.gh-tag-list-name');
       for (const tag of tags) {
         const text = await tag.getText();
@@ -85,6 +88,22 @@ class TagPage {
         }
       }
     }
+
+    async goToInternalTags() {
+      const button = await this.driver.$('[data-test-tags-nav="internal"]');
+      await button.click();
+      await this.driver.pause(1000);
+    }
+
+    async assertInvalidColorError() {
+      const error = await this.driver.$('[data-test-error="accentColor"]');
+      const text = await error.getText();
+      const expected = 'The colour should be in valid hex format';
+      if (text.trim() !== expected) {
+        throw new Error(`Expected "${expected}" but got "${text.trim()}"`);
+      }
+    }      
+    
 }
   
 module.exports = TagPage;
