@@ -84,4 +84,5 @@ module.exports = {
   initializeContainer,
   sleep,
   readPropertiesFile,
+  randomString,
 };

@@ -11,21 +11,29 @@ class AdminRegisterPage {
 
   async setupAdminAccount(fullName, blogName, email, password) {
     await this.goToAdminPage();
-
+    await this.driver.pause(1000);
     await this.enterBlogName(blogName);
+    await this.driver.pause(500);
     await this.enterFullName(fullName);
+    await this.driver.pause(500);
     await this.enterEmail(email);
+    await this.driver.pause(500);
     await this.enterPassword(password);
+    await this.driver.pause(500);
     // Wait for the create account button to be clickable
 
     await this.clickCreateAccount();
     await this.driver.pause(500);
     await this.clickSkipOnboarding();
     await this.driver.pause(500);
+
   }
 
   async clickCreateAccount() {
-    const createAccountButton = await this.driver.$("form button[type='submit']");
+    const createAccountButton = await this.driver.$(
+      "form button[type='submit']"
+    );
+    await createAccountButton.waitForDisplayed({ timeout: 1000 });
     await createAccountButton.click();
   }
 
@@ -62,33 +70,44 @@ class AdminRegisterPage {
     return text;
   }
 
+   
   async logout() {
     await this.driver.pause(500);
-    const toastNews= await this.driver.$(".gh-nav-bottom>.gh-sidebar-banner>button");
-    await toastNews.waitForDisplayed({ timeout: 2000 });
-    await toastNews.click();
-    const profileDivElement = await this.driver.$(".gh-nav-bottom .gh-user-avatar");
+   
+    try {
+      const toastNews = await this.driver.$(
+        ".gh-nav-bottom>.gh-sidebar-banner>button"
+      );
+      await toastNews.waitForDisplayed({ timeout: 2000 });
+      await toastNews.click();
+    } catch (error) {
+      
+    }
+
+    const profileDivElement = await this.driver.$(
+      ".gh-nav-bottom .gh-user-avatar"
+    );
     await profileDivElement.waitForDisplayed({ timeout: 1000 });
     await profileDivElement.click();
 
-    const logoutButton = await this.driver.$('.user-menu-signout');
+    const logoutButton = await this.driver.$(".user-menu-signout");
     await logoutButton.waitForDisplayed({ timeout: 1000 });
     await logoutButton.click();
     await this.driver.pause(500);
   }
 
   async sigin(email, password) {
-    const emailInput = await this.driver.$('#identification');
+    const emailInput = await this.driver.$("#identification");
     await emailInput.waitForDisplayed({ timeout: 1000 });
     await emailInput.setValue(email);
-  
-    const passwordInput = await this.driver.$('#password');
+
+    const passwordInput = await this.driver.$("#password");
     await passwordInput.waitForDisplayed({ timeout: 1000 });
     await passwordInput.setValue(password);
-  
-    const loginButton = await this.driver.$('.login.gh-btn');
+
+    const loginButton = await this.driver.$(".login.gh-btn");
     await loginButton.click();
-  
+
     await this.driver.pause(500);
   }
 }

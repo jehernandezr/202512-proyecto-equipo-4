@@ -1,5 +1,6 @@
 const { Given, When, Then } = require("@cucumber/cucumber");
 const AdminRegisterPage = require("../../../pageObject/AdminRegister");
+const { randomString } = require("../support/utils");
 let expect;
 import("chai").then((chai) => {
   expect = chai.expect;
@@ -71,3 +72,49 @@ Then(
     expect(isLoggedIn).to.exist;
   }
 );
+
+Given("I am a registered admin", async function () {
+  await new AdminRegisterPage(this.driver, this.apiUrl).setupAdminAccount(
+    this.propertiesEnv.ADMIN_NAME,
+    this.propertiesEnv.REGISTER_PAGE_SITE_NAME,
+    this.propertiesEnv.USERNAME,
+    this.propertiesEnv.PASSWORD
+  );
+
+  await new AdminRegisterPage(this.driver, this.apiUrl).logout();
+  await new AdminRegisterPage(this.driver, this.apiUrl).goToAdminPage();
+});
+
+When("I try to login with invalid credentials", async function () {
+  await new AdminRegisterPage(this.driver, this.apiUrl).goToAdminPage();
+  await new AdminRegisterPage(this.driver, this.apiUrl).sigin(
+    `${randomString(10)}@yopmail.com`,
+    randomString(10)
+  );
+});
+
+Then(
+  "I should see the error message {kraken-string}",
+  async function (errorMessage) {
+    const errorMessageElement = await this.driver.$("p.main-error");
+    await errorMessageElement.waitForDisplayed({ timeout: 1000 });
+    const text = await errorMessageElement.getText();
+    expect(text).to.have.string(errorMessage);
+  }
+);
+
+When(
+  "I corrrect and enter the valid credentials {kraken-string} and {kraken-string}",
+  async function (username, password) {
+    await new AdminRegisterPage(this.driver, this.apiUrl).sigin(
+      username,
+      password
+    );
+  }
+);
+
+Then("I should be logged in successfully", async function () {
+  const isLoggedIn = await this.driver.$("a[data-test-nav='dashboard']");
+  await isLoggedIn.waitForDisplayed({ timeout: 1000 });
+  expect(isLoggedIn).to.exist;
+});
