@@ -1,0 +1,18 @@
+Feature: Create draft
+  As an author
+  I want to create a page in Ghost and leave it as draft
+  So that I can edit or publish it later
+
+  @user1 @web @requiresRegisterAndLogin
+  Scenario: E016 - Como autor creo una página en draft
+    Given I navigate to page as loged admin
+    And I wait for 1 seconds
+    And I navigate to page "<PAGES_URL>"
+    And I wait for 1 seconds
+    And I click new page button
+    And I wait for 1 seconds
+    And I write "<DRAFT_PAGE_TITLE>" in the title field
+    And I wait for 1 seconds
+    And I go back to the pages list
+    And I wait for 1 seconds
+    Then I should see on the page titled "<DRAFT_PAGE_TITLE>" with "Draft" status

@@ -1,0 +1,27 @@
+Feature: Schedule page
+  As an author
+  I want to schedule a page in Ghost to publish it in a specific time
+
+  @user1 @web @requiresRegisterAndLogin
+    Scenario: E018 - Como autor creo una página para publicar después
+      Given I navigate to page as loged admin
+      And I wait for 1 seconds
+      And I navigate to page "<PAGES_URL>"
+      And I wait for 1 seconds
+      And I click new page button
+      And I wait for 1 seconds
+      And I write "<SCHEDULED_PAGE_TITLE>" in the title field
+      And I wait for 1 seconds
+      And I click the publish button
+      And I wait for 1 seconds
+      And I click the publish setting button
+      And I wait for 1 seconds
+      And I click the schedule for later label
+      And I wait for 1 seconds
+      And I click the continue final review button
+      And I wait for 1 seconds
+      And I click the confirm publish button
+      And I wait for 1 seconds
+      And I click the close publish flow button
+      And I wait for 1 seconds
+      Then I should see on the page titled "<SCHEDULED_PAGE_TITLE>" with "Scheduled" status
