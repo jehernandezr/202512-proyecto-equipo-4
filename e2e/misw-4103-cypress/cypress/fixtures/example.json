@@ -1,4 +1,18 @@
 {
-  "email": "hello@cypress.io",
-  "password": "strongP4ssword"
+  "ADMIN_NAME": "Cypressenit Misw",
+  "USERNAME": "equipo-4@email.com",
+  "PASSWORD": "Uniandes123.",
+  "TITLE_NEW_POST": "Title New Post [test]",
+  "TITLE_DRAFT_POST": "Title Draft Post [test]",
+  "TITLE_DELETE_PUBLISHED_POST": "Title Delete Published Post [test]",
+  "TITLE_DELETE_DRAFT_POST": "Title Delete Draft Post [test]",
+  "TITLE_EDIT_PUBLISHED_POST": "Title Edit Published Post [test]",
+  "BODY_TEXT_POST": "Body Text Post [test] ",
+  "BODY_EDIT_TEXT_POST": "Body Edit Text Post [test] ",
+  "REGISTER_PAGE_SITE_NAME": "Ghosting MISW Site",
+  "MEMBER_NAME": "KrakenitAlpha Member",
+  "MEMBER_EMAIL": "krakenitalpha@yopmail.com",
+  "MEMBER_NAME_EDITED": "KrakenitBeta Member Edited",
+  "MEMBER_NAME_2": "KrakenitBeta Member",
+  "MEMBER_EMAIL_2": "krakenitbeta@yopmail.com"
 }

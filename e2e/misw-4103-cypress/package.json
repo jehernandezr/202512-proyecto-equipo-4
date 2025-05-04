@@ -21,6 +21,7 @@
     "test:ui": "cypress open"
   },
   "dependencies": {
-    "cypress": "^14.2.0"
+    "cypress": "^14.2.0",
+    "testcontainers": "^10.25.0"
   }
 }
