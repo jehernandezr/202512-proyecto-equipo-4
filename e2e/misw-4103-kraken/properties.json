@@ -14,5 +14,11 @@
   "MEMBER_EMAIL": "krakenitalpha@yopmail.com",
   "MEMBER_NAME_EDITED": "KrakenitBeta Member Edited",
   "MEMBER_NAME_2": "KrakenitBeta Member",
-  "MEMBER_EMAIL_2": "krakenitbeta@yopmail.com"
+  "MEMBER_EMAIL_2": "krakenitbeta@yopmail.com",
+  "PAGES_URL": "http://localhost:2368/ghost/#/pages",
+  "PUBLISHED_PAGES_URL": "http://localhost:2368/ghost/#/pages?type=published",
+  "SCHEDULED_PAGES_URL": "http://localhost:2368/ghost/#/pages?type=scheduled",
+  "DRAFT_PAGE_TITLE": "Draft Page Title",
+  "PUBLISHED_PAGE_TITLE": "Published Page Title",
+  "SCHEDULED_PAGE_TITLE": "Scheduled Page Title"
 }

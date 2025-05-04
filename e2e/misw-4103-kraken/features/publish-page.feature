@@ -1,0 +1,23 @@
+Feature: Publish page
+  As an author
+  I want to publish a page in Ghost
+
+  @user1 @web @requiresRegisterAndLogin
+  Scenario: E017 - Como autor creo una página para publicar
+    Given I navigate to page as loged admin
+    And I wait for 1 seconds
+    And I navigate to page "<PAGES_URL>"
+    And I wait for 1 seconds
+    And I click new page button
+    And I wait for 1 seconds
+    And I write "<PUBLISHED_PAGE_TITLE>" in the title field
+    And I wait for 1 seconds
+    And I click the publish button
+    And I wait for 1 seconds
+    And I click the continue final review button
+    And I wait for 1 seconds
+    And I click the confirm publish button
+    And I wait for 1 seconds
+    And I click the close publish flow button
+    And I wait for 1 seconds
+    Then I should see on the page titled "<PUBLISHED_PAGE_TITLE>" with "Published" status
