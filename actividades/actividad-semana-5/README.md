@@ -50,7 +50,7 @@
 | E011  | F004              | Crear una cuenta admin nueva en el setup y hacer logout y login nuevamente           |
 | E012  | F004              | Intento de Login con credenciales incorrectas y correcion de credenciales para un login exitoso          |
 | E013  | F005              | Intentar Crear un nuevo Miembro por primera vez luego de logearse           |
-| E014  | F005              | Intentar Crear un nuevo Miembro Luego de tener +1 creados  luego de logearse       |
+| E014  | F005              | Intentar Crear un nuevo Miembro con correo repetido luego de logearse       |
 | E015  | F005              | Editar la informacion de un Miembro luego de tener +1 miembro creado haciendo filtro por el nombre        |
 | E016  | F005              | Editar la informacion de un Miembro luego de tener +1 miembro creado y eliminarlo finalmente        |
 
