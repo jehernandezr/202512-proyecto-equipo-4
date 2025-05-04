@@ -71,6 +71,10 @@ Then("I should see the tag {string} in the tag list", async function (name) {
   await new TagPage(this.driver).assertTagExists(name);
 });
 
+Then("I should see the internal tag {string} in the tag list", async function (name) {
+  await new TagPage(this.driver).assertInternalTagExists(name);
+});
+
 Then(
   "I should not see the tag {string} in the tag list",
   async function (name) {

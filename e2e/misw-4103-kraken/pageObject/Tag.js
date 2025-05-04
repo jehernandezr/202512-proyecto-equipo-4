@@ -64,6 +64,7 @@ class TagPage {
     }
   
     async assertTagExists(name) {
+      await this.driver.pause(1000);
       const backLink = await this.driver.$('[data-test-link="tags-back"]');
       const exists = await backLink.isExisting();
       if (exists) {
@@ -71,6 +72,16 @@ class TagPage {
         await this.driver.pause(1000);
       }
     
+      const tags = await this.driver.$$('h3.gh-tag-list-name');
+      for (const tag of tags) {
+        const text = await tag.getText();
+        if (text.trim() === name) return;
+      }
+      throw new Error(`Expected to find tag "${name}", but it was not found.`);
+    }
+
+    async assertInternalTagExists(name) {
+      await this.driver.pause(1000);
       const tags = await this.driver.$$('h3.gh-tag-list-name');
       for (const tag of tags) {
         const text = await tag.getText();

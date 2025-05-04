@@ -74,7 +74,7 @@ Scenario: E004 - Crear un tag interno (nombre inicia con `#`) y verificar que se
   And I wait for 3 seconds
   And I click on the tags menu
   And I go to the internal tags section
-  Then I should see the tag "#Interno Kraken" in the tag list
+  Then I should see the internal tag "#Interno Kraken" in the tag list
 
 @user5 @web @requiresRegisterAndLogin
 Scenario: E005 - Crear un tag con color inválido (no hex) y verificar mensaje de error.
@@ -89,3 +89,4 @@ Scenario: E005 - Crear un tag con color inválido (no hex) y verificar mensaje d
   And I click save tag button
   And I wait for 2 seconds
   Then I should see the invalid tag color error
+  
