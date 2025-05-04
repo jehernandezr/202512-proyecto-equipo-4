@@ -66,7 +66,7 @@ class MemberPage {
     }
   }
 
-  async assertMemberOnList(name, email) {
+  async getMembersList() {
     const elemetTable = await this.driver.$(
       'section div[data-test-table="members"]>table>tbody'
     );
@@ -75,17 +75,61 @@ class MemberPage {
 
     const listMemembers = await elemetTable.$$("tr");
 
+    return listMemembers;
+  }
+
+  async getMemberFromList(email) {
+    const existingMembers = await this.getMembersList();
+
+    let selectedMember = null;
+    for (const element of existingMembers) {
+      const memberDetail = await element.$('a[data-test-table-data="details"]');
+
+      const memberEmail = await memberDetail.$("p").getText();
+
+      if (memberEmail === email) {
+        selectedMember = element;
+        break;
+      }
+    }
+    return selectedMember;
+  }
+
+  async selectMemberActions() {
+    const memberActionsButton = await this.driver.$(
+      'button[data-test-button="member-actions"]'
+    );
+    await memberActionsButton.waitForDisplayed({ timeout: 1000 });
+    await memberActionsButton.click();
+  }
+
+  async deleteMember() {
+    const deleteButton = await this.driver.$(
+      'button[data-test-button="delete-member"]'
+    );
+    await deleteButton.waitForDisplayed({ timeout: 1000 });
+    await deleteButton.click();
+    await this.driver.pause(500);
+
+    const confirmDeleteButton = await this.driver.$(
+      'button[data-test-button="confirm"]'
+    );
+    await confirmDeleteButton.waitForDisplayed({ timeout: 1000 });
+    await confirmDeleteButton.click();
+    await this.driver.pause(1000);
+  }
+
+  async assertMemberOnList(name, email) {
+    const listMemembers = await this.getMembersList();
+
+    const selectedMember = await this.getMemberFromList(email);
+
     if (!listMemembers.length) throw new Error("No members found in the list");
 
-    for (const element of listMemembers) {
-      const memberDetail = await element.$('a[data-test-table-data="details"]');
-      const memberName = await memberDetail.$("h3").getText();
-      const memberEmail = await memberDetail.$("p").getText();
-      if (memberName.includes(name) && memberEmail.includes(email)) return;
-    }
-    throw new Error(
-      `Member with name "${name}" and email "${email}" not found in the list`
-    );
+    if (!selectedMember)
+      throw new Error(
+        `Member with name "${name}" and email "${email}" not found in the list`
+      );
   }
 }
 

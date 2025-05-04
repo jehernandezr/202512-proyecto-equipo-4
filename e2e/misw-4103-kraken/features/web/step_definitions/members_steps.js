@@ -48,10 +48,9 @@ Then(
       .assertMemberOnList(name, email)
       .catch((err) => {
         error = err;
-        console.log("Error: ------------- ", error);
       });
 
-    expect(error).to.undefined;
+    expect(error).to.be.undefined;
   }
 );
 
@@ -68,7 +67,9 @@ Given(
 Then(
   "I should see the error message for the email {kraken-string}",
   async function (errorMessage) {
-    const errorElement = await this.driver.$('.gh-cp-member-email-name input[name="email"]+p');
+    const errorElement = await this.driver.$(
+      '.gh-cp-member-email-name input[name="email"]+p'
+    );
     await errorElement.waitForDisplayed({ timeout: 1000 });
     const errorText = await errorElement.getText();
     expect(errorText).include(errorMessage);
@@ -90,5 +91,53 @@ Then(
         error = err;
       });
     expect(error).to.be.undefined;
+  }
+);
+
+When(
+  "I want to edit the member with email {kraken-string}",
+  async function (email) {
+    const selectedMember = await new MemberPage(
+      this.driver,
+      this.apiUrl
+    ).getMemberFromList(email);
+
+    if (!selectedMember) {
+      throw new Error(`Member with email ${email} not found`);
+    }
+
+    await selectedMember.click();
+  }
+);
+
+When("I change the member name to {kraken-string}", async function (name) {
+  await new MemberPage(this.driver, this.apiUrl).enterMemberName(name);
+  await this.driver.pause(500);
+});
+
+When("I click on the settings button of the member", async function () {
+  await new MemberPage(this.driver, this.apiUrl).selectMemberActions();
+});
+
+When("I delete the member", async function () {
+  await new MemberPage(this.driver, this.apiUrl).deleteMember();
+  await this.driver.pause(1000);
+});
+
+Then(
+  "I should not see the member with name {kraken-string} and email {kraken-string} in the members list",
+  async function (name, email) {
+    let error;
+
+    await new MemberPage(this.driver, this.apiUrl)
+      .assertMemberOnList(name, email)
+      .catch((err) => {
+        error = err;
+      });
+
+    expect(error).to.not.be.undefined;
+    expect(error.message).to.include(
+      `Member with name "${name}" and email "${email}" not found in the list`
+    );
   }
 );

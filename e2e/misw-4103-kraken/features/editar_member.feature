@@ -5,3 +5,9 @@ Feature: Edit a Member
     Given I navigate to page as loged admin
     And I wait for 1 seconds
     And I have a member with name "<MEMBER_NAME>" and email "<MEMBER_EMAIL>"
+    When I want to edit the member with email "<MEMBER_EMAIL>"
+    And I wait for 1 seconds
+    And I change the member name to "<MEMBER_NAME_EDITED>"
+    And I click on the save button
+    Then I should see name "<MEMBER_NAME_EDITED>" and email "<MEMBER_EMAIL>" in the members list
+

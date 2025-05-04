@@ -11,5 +11,8 @@
   "BODY_EDIT_TEXT_POST": "Body Edit Text Post [test] ",
   "REGISTER_PAGE_SITE_NAME": "Ghosting MISW Site",
   "MEMBER_NAME": "KrakenitAlpha Member",
-  "MEMBER_EMAIL": "krakenitalpha@yopmail.com"
+  "MEMBER_EMAIL": "krakenitalpha@yopmail.com",
+  "MEMBER_NAME_EDITED": "KrakenitBeta Member Edited",
+  "MEMBER_NAME_2": "KrakenitBeta Member",
+  "MEMBER_EMAIL_2": "krakenitbeta@yopmail.com"
 }
