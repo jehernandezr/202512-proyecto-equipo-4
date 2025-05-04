@@ -3,10 +3,9 @@ Feature: Edit a published Post
   I want to edit a published post
   So that I can update it for the users
 
-  @user1 @web
+  @user1 @web @requiresRegisterAndLogin
   Scenario: E010 - Como autor edito y republico un published post
-    Given I navigate to page "<GHOST_URL>"
-    And I login to Ghost with user "<USERNAME>" and password "<PASSWORD>"
+    Given I navigate to page as loged admin
     And I wait for 1 seconds
     And I create and publish a post with title "<TITLE_NEW_POST>" and body "<BODY_TEXT_POST>"
     And I wait for 1 seconds

@@ -3,10 +3,9 @@ Feature: Create a draft Post
   I want to create a post in Ghost and leave it as draft
   So that I can edit or publish it later
 
-  @user1 @web
+  @user1 @web @requiresRegisterAndLogin
   Scenario: E007 - Como autor creo un draft post
-    Given I navigate to page "<GHOST_URL>"
-    And I login to Ghost with user "<USERNAME>" and password "<PASSWORD>"
+    Given I navigate to page as loged admin
     And I wait for 1 seconds
     When I click on new post button
     And I wait for 1 seconds

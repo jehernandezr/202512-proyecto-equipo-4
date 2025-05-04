@@ -3,10 +3,9 @@ Feature: Delete a draft Post
   I want to delete a draft post
   So that I can remove it from my site
 
-  @user1 @web
+  @user1 @web @requiresRegisterAndLogin
   Scenario: E008 - Como autor borro un draft post
-    Given I navigate to page "<GHOST_URL>"
-    And I login to Ghost with user "<USERNAME>" and password "<PASSWORD>"
+    Given I navigate to page as loged admin
     And I wait for 1 seconds
     And I create a draft post with title "<TITLE_DELETE_DRAFT_POST>" and body "<BODY_TEXT_POST>"
     And I wait for 1 seconds

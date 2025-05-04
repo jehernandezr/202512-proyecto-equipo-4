@@ -1,5 +1,5 @@
 {
-  "name": "proyecto-kraken-template",
+  "name": "misw-4103-kraken",
   "version": "1.0.0",
   "license": "MIT",
   "author": "",
@@ -20,5 +20,8 @@
   "dependencies": {
     "chai": "^5.2.0",
     "kraken-node": "^1.0.24"
+  },
+  "devDependencies": {
+    "testcontainers": "^10.25.0"
   }
 }

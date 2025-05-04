@@ -134,6 +134,7 @@ class PostPage {
         for (const post of posts) {
             const titleEl = await post.$('.gh-content-entry-title');
             const statusEl = await post.$('.draft');
+            await titleEl.waitForDisplayed({ timeout: 1000 });
             if (await titleEl.isExisting() && await statusEl.isExisting()) {
                 const titleText = await titleEl.getText();
                 const statusText = await statusEl.getText();

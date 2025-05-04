@@ -3,10 +3,9 @@ Feature: Delete a published Post
   I want to delete a published post
   So that I can remove it from my site
 
-  @user1 @web
+  @user1 @web @requiresRegisterAndLogin
   Scenario: E009 - Como autor borro un published post
-    Given I navigate to page "<GHOST_URL>"
-    And I login to Ghost with user "<USERNAME>" and password "<PASSWORD>"
+    Given I navigate to page as loged admin
     And I wait for 1 seconds
     And I create and publish a post with title "<TITLE_DELETE_PUBLISHED_POST>" and body "<BODY_TEXT_POST>"
     And I wait for 1 seconds
