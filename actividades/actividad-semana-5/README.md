@@ -76,7 +76,8 @@
 #### Pros:
 1. El soporte nativo con pageObject facilita el uso modular y mantenimiento de las clases y funciones (reusables).
 2. Amplia documentación y comunidad activa: Al ser una herramienta ampliamente adoptada, es más fácil encontrar soluciones y ejemplos para resolver errores.
-3. La herramienta visual incluida con la herramienta facilita el entendimiento y el progreso de las pruebas.
+3. La UI incluida con la herramienta facilita el entendimiento y el progreso de las pruebas.
+4. Recarga rápida y automatica de las pruebas cada vez que se realiza un cambio.
 
 #### Contras:
 1. La interacción con el navegador se dificulta en algunos componentes que dependen de eventos del DOM y aunque se pueden resolver (usando opciones o metodos), esto require una curva de aprendizaje.
