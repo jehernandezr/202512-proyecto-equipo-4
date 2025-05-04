@@ -66,6 +66,7 @@
 #### Pros:
 1. La integración con Gherkin (Cucumber) facilita el uso del patrón Given-When-Then y facilitando pruebas entendibles por personas no técnicas.
 2. Soporte completo para pruebas E2E en web y móviles (aunque en este proyecto solo se usó para web).
+3. El sistema de reportes que viene integrado aporta muy buena informacion sobre el set de pruebas.
 
 #### Contras:
 1. Requiere más configuración inicial debido a los archivos properties.json, mobile.json, steps, e instalación de dependencias.
@@ -75,6 +76,7 @@
 #### Pros:
 1. El soporte nativo con pageObject facilita el uso modular y mantenimiento de las clases y funciones (reusables).
 2. Amplia documentación y comunidad activa: Al ser una herramienta ampliamente adoptada, es más fácil encontrar soluciones y ejemplos para resolver errores.
+3. La herramienta visual incluida con la herramienta facilita el entendimiento y el progreso de las pruebas.
 
 #### Contras:
 1. La interacción con el navegador se dificulta en algunos componentes que dependen de eventos del DOM y aunque se pueden resolver (usando opciones o metodos), esto require una curva de aprendizaje.
