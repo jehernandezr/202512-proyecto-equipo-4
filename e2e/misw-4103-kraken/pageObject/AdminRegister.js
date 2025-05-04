@@ -26,7 +26,8 @@ class AdminRegisterPage {
     await this.driver.pause(500);
     await this.clickSkipOnboarding();
     await this.driver.pause(500);
-
+    await this.hideNewsNotification();
+    await this.driver.pause(500);
   }
 
   async clickCreateAccount() {
@@ -70,19 +71,20 @@ class AdminRegisterPage {
     return text;
   }
 
-   
-  async logout() {
-    await this.driver.pause(500);
-   
+  async hideNewsNotification() {
     try {
       const toastNews = await this.driver.$(
         ".gh-nav-bottom>.gh-sidebar-banner>button"
       );
       await toastNews.waitForDisplayed({ timeout: 2000 });
       await toastNews.click();
-    } catch (error) {
-      
-    }
+    } catch (error) {}
+  }
+
+  async logout() {
+    await this.driver.pause(500);
+
+    await this.hideNewsNotification();
 
     const profileDivElement = await this.driver.$(
       ".gh-nav-bottom .gh-user-avatar"

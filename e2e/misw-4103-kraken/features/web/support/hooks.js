@@ -19,13 +19,13 @@ Before(async function () {
   this.container = container;
   this.apiUrl = apiUrl;
 
-  const headless = 
-  {
+  const headless = {
     "goog:chromeOptions": {
       args: ["headless"],
     },
   };
-  this.deviceClient = new WebClient("chrome",null, this.userId);
+
+  this.deviceClient = new WebClient("chrome", null, this.userId);
   this.driver = await this.deviceClient.startKrakenForUserId(this.userId);
 });
 
@@ -33,7 +33,6 @@ After(async function () {
   await this.deviceClient.stopKrakenForUserId(this.userId);
 
   await this.container.stop();
-
 });
 
 Before({ tags: "@requiresRegisterAndLogin" }, async function () {
