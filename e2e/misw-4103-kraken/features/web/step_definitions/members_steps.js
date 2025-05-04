@@ -1,7 +1,6 @@
 const { Given, When, Then } = require("@cucumber/cucumber");
-const AdminRegisterPage = require("../pageObject/AdminRegister");
-const { randomString } = require("./web/support/utils");
-const MemberPage = require("../pageObject/Member");
+const { randomString } = require("../support/utils");
+const MemberPage = require("../../../pageObject/Member");
 let expect;
 import("chai").then((chai) => {
   expect = chai.expect;
