@@ -81,4 +81,4 @@
 
 #### Contras:
 1. La interacción con el navegador se dificulta en algunos componentes que dependen de eventos del DOM y aunque se pueden resolver (usando opciones o metodos), esto require una curva de aprendizaje.
-2. 
+2. Las pruebas están confinadas a una sola ventana del navegador, lo que impide probar múltiples tabs o ventanas simultáneas
