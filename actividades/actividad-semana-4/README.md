@@ -126,8 +126,8 @@ Gracias a esta configuración, cada ejecución del Ripper reproduce exactamente 
 Adicionalmente, se dejó registrado un video donde se observa la navegación a través del grafo generado:
 [Ver video](https://uniandes-my.sharepoint.com/:v:/g/personal/d_rojasb_uniandes_edu_co/ESu2nKNUE0hBoVAdwfMIE5EBpFzGWOUad8Q_1_Ns-TisHQ)
 
-De igual forma, las capturas de pantalla tomadas durante la ejecución y el reporte en formato HTML que visualiza el grafo están disponibles en el repositorio, bajo la ruta:
-actividades/actividad-semana-4/resultados-de-ejecucion/misw-4103-ripper
+De igual forma, las capturas de pantalla tomadas durante la ejecución y el reporte en formato HTML que visualiza el grafo están disponibles en el siguiente link:
+https://uniandes-my.sharepoint.com/:f:/g/personal/d_rojasb_uniandes_edu_co/Ervu7cBSls9PsARN-s4VqHABz2la6vKHWJGQyDsWAq5jNA?e=mrlLK7
 
 ### Resumen de los pros y contras de las pruebas de RIPuppet
 
