@@ -4,7 +4,7 @@ Feature: Unpublish page
   So that I can edit or publish it again
 
   @user1 @web @requiresRegisterAndLogin
-  Scenario: E019 - Como autor quiero retirar una página publicada
+  Scenario: E020 - Quitar publicacion a una pagina publicada y moverse al estado Draft
     Given I navigate to page as loged admin
     And I wait for 1 seconds
     And I navigate to page "<PUBLISHED_PAGES_URL>"

@@ -3,7 +3,7 @@ Feature: Schedule page
   I want to schedule a page in Ghost to publish it in a specific time
 
   @user1 @web @requiresRegisterAndLogin
-    Scenario: E018 - Como autor creo una página para publicar después
+    Scenario: E019: Agendar publicación de una pagina y verificar su estado en el listado de paginas como Scheduled
       Given I navigate to page as loged admin
       And I wait for 1 seconds
       And I navigate to page "<PAGES_URL>"

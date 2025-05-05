@@ -2,6 +2,7 @@ import {Page} from './pageObject/Page.js';
 
 const pageObject = new Page();
 
+// E017: Crear una página en draft y verificar su estado en el listado de páginas como "Draft".
 describe("Create a draft page", () => {
   beforeEach(() => {
     cy.visit("http://localhost:2368/ghost/#/signin");
@@ -24,6 +25,8 @@ describe("Create a draft page", () => {
     pageObject.validateTitleAndStatus(title, status);
   });
 
+  
+  //E018: Publicar una página y verificar su estado en el listado de páginas como "Published"
   it("Debería publicar una página", () => {
     const title = "Publish page";
     const status = "Published";
@@ -37,6 +40,8 @@ describe("Create a draft page", () => {
     pageObject.validateTitleAndStatus(title, status);
   });
 
+
+  //E019: Agendar publicación de una página y verificar su estado en el listado de páginas como "Scheduled"
   it("Debería agendar la publicación de una página", () => {
     const title = "Schedule page";
     const status = "Scheduled";
@@ -50,6 +55,8 @@ describe("Create a draft page", () => {
     pageObject.validateTitleAndStatus(title, status);
   });
 
+
+  //E020: Quitar publicación a una página publicada y moverse al estado "Draft".
   it("Debería quitar una página publicada", () => {
     const title = "Unpublish page";
     const status = "Draft";
@@ -69,6 +76,8 @@ describe("Create a draft page", () => {
     pageObject.validateTitleAndStatus(title, status);
   });
 
+
+  //E021: Desagendar página y moverse al estado "Draft"
   it("Debería quitar una página publicada", () => {
     const title = "Unschedule page";
     const status = "Draft";

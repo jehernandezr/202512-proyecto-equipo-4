@@ -4,7 +4,7 @@ Feature: Unschedule Page
   So that I can edit or publish it later
 
   @user1 @web @requiresRegisterAndLogin
-  Scenario: E020 - Como autor quiero retirar una página publicada para después
+  Scenario: E021 - Desagendar pagina y moverse al estado Draft
     Given I navigate to page as loged admin
     And I wait for 1 seconds
     And I navigate to page "<SCHEDULED_PAGES_URL>"

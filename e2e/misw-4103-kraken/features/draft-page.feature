@@ -4,7 +4,7 @@ Feature: Create draft
   So that I can edit or publish it later
 
   @user1 @web @requiresRegisterAndLogin
-  Scenario: E016 - Como autor creo una página en draft
+  Scenario: E017 - Crear una pagina en draft y verificar su estado en el listado de paginas como Draft
     Given I navigate to page as loged admin
     And I wait for 1 seconds
     And I navigate to page "<PAGES_URL>"

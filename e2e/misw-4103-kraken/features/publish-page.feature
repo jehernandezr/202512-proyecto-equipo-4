@@ -3,7 +3,7 @@ Feature: Publish page
   I want to publish a page in Ghost
 
   @user1 @web @requiresRegisterAndLogin
-  Scenario: E017 - Como autor creo una página para publicar
+  Scenario: E018 - Publicar una pagina y verificar su estado en el listado de paginas como Published
     Given I navigate to page as loged admin
     And I wait for 1 seconds
     And I navigate to page "<PAGES_URL>"
