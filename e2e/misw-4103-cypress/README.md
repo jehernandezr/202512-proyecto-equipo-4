@@ -8,6 +8,7 @@ Este repositorio cuenta con la configuración base de Cypress para la automatiza
 
 - **Node.js** versión 18.x (recomendado para compatibilidad con Cypress 4.11)
 - **npm** (instalador de paquetes de Node.js)
+- * Tener Docker instalado y en ejecucion
 
 ## Instalación
 
@@ -109,3 +110,18 @@ e2e: {
   },
 ```
 - La implementacion del uso de `testcontainers` la podrá ver en `cypress/support/utils.js`
+
+- El modo de uso de esta feature es mediante `tasks` de cypress:
+  ```js
+  cy.task("initContainer").then((url) => {
+      cy.log(`Container started with URL: ${url}`);
+      Cypress.env("ghostUrl", url);
+      adminRegisterPage = new AdminRegisterPage(url);
+    });
+  ```
+- Tambien se hace uso de los fixtures para referenciar datos de mejor forma
+    ```js
+    cy.fixture("example.json").then((propertiesEnv) => {
+      Cypress.env("propertiesEnv", propertiesEnv);
+    });
+    ```
