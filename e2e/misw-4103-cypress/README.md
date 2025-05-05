@@ -12,6 +12,16 @@ Este repositorio cuenta con la configuración base de Cypress para la automatiza
 
 ## Instalación
 
+### Dependencias
+
+```json
+"dependencies": {
+    "cypress": "^14.2.0",
+    "testcontainers": "^10.25.0"
+  }
+```
+
+
 Desde la raíz del proyecto, instala todas las dependencias:
 
 ```bash
