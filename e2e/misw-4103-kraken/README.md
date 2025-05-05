@@ -24,6 +24,7 @@ Este proyecto está diseñado para estudiantes de maestría que buscan aprender 
 
 - **Node.js** (versión 20 o superior). Recomendamos utilizar la versión `lts/iron`.
 - **npm** o **yarn** para la gestión de dependencias.
+- * Tener instalado docker y en ejecucion.
 
 ## Configuración
 
@@ -87,7 +88,6 @@ npm install
 cd e2e/misw-4103-kraken
 ```
 
-* Tener instalado docker y en ejecucion el docker destop.
 
 ## Ejecución de Pruebas
 
