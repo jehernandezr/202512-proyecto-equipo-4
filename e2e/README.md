@@ -8,10 +8,7 @@ Las pruebas End to End (E2E) son un tipo de prueba de software que valida el fun
 En este proyecto, se utilizarán los siguientes frameworks para realizar las pruebas E2E:
 
 - **Cypress**: es un framework moderno y fácil de usar para realizar pruebas E2E. Ofrece una interfaz intuitiva y herramientas integradas para depuración. Es ideal para pruebas en aplicaciones web modernas.
-- **Playwright**: es un framework que permite realizar pruebas automatizadas en múltiples navegadores (Chromium, Firefox, WebKit). Es conocido por su capacidad de manejar escenarios complejos y su soporte para pruebas en dispositivos móviles.
-- **Puppeteer**: es una biblioteca que proporciona una API de alto nivel para controlar navegadores basados en Chromium. Es útil para pruebas E2E y tareas de scraping.
-
-
+- **Kraken**: Framework creado por The Software Design Laba para pruebas E2E.
 ## Configuración
 
 El archivo `setup_frameworks.yml` es un flujo de trabajo de GitHub Actions diseñado para configurar automáticamente los frameworks necesarios para las pruebas E2E en un entorno de integración continua (CI).
