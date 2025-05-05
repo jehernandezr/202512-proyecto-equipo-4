@@ -33,7 +33,7 @@ const initializeContainer = async function () {
   try {
     const port = 2368;
     randomPort = Math.floor(Math.random() * (65535 - 1024 + 1)) + 1024;
-    container = await new GenericContainer("ghost:latest")
+    container = await new GenericContainer("ghost:5.115.0")
       .withExposedPorts(...[{ container: port, host: randomPort }])
       .withName(`${randomString(10)}-ghost`)
       .withEnvironment({
