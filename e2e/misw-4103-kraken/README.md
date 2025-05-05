@@ -35,17 +35,42 @@ El archivo `package.json` incluye la configuración básica para ejecutar prueba
 },
 "dependencies": {
     "chai": "^5.2.0",
-    "kraken-node": "^1.0.24"
+    "kraken-node": "^1.0.24",
+    "fs-extra": "^11.3.0"
 }
+"devDependencies": {
+    "@cucumber/cucumber": "^11.2.0",
+    "testcontainers": "^10.25.0"
+  }
 ```
+Se agrega dependencia `testcontainers` para poder hacer ejecuciones limpias sobre ghost, generando un contenedor nuevo por prueba y haciendo el flujo completo de setup automaticamente para los casos que lo requieren.
 
 Además, el archivo `properties.json` contiene las credenciales necesarias para las pruebas automatizadas. Este archivo debe ser configurado con los valores adecuados para tu entorno:
 
 ```json
 {
+  "ADMIN_NAME": "Krakenit Misw",
   "USERNAME": "equipo-4@email.com",
   "PASSWORD": "Uniandes123.",
-  "GHOST_URL": "http://localhost:2368/ghost"
+  "TITLE_NEW_POST": "Title New Post [test]",
+  "TITLE_DRAFT_POST": "Title Draft Post [test]",
+  "TITLE_DELETE_PUBLISHED_POST": "Title Delete Published Post [test]",
+  "TITLE_DELETE_DRAFT_POST": "Title Delete Draft Post [test]",
+  "TITLE_EDIT_PUBLISHED_POST": "Title Edit Published Post [test]",
+  "BODY_TEXT_POST": "Body Text Post [test] ",
+  "BODY_EDIT_TEXT_POST": "Body Edit Text Post [test] ",
+  "REGISTER_PAGE_SITE_NAME": "Ghosting MISW Site",
+  "MEMBER_NAME": "KrakenitAlpha Member",
+  "MEMBER_EMAIL": "krakenitalpha@yopmail.com",
+  "MEMBER_NAME_EDITED": "KrakenitBeta Member Edited",
+  "MEMBER_NAME_2": "KrakenitBeta Member",
+  "MEMBER_EMAIL_2": "krakenitbeta@yopmail.com",
+  "PAGES_URL": "http://localhost:2368/ghost/#/pages",
+  "PUBLISHED_PAGES_URL": "http://localhost:2368/ghost/#/pages?type=published",
+  "SCHEDULED_PAGES_URL": "http://localhost:2368/ghost/#/pages?type=scheduled",
+  "DRAFT_PAGE_TITLE": "Draft Page Title",
+  "PUBLISHED_PAGE_TITLE": "Published Page Title",
+  "SCHEDULED_PAGE_TITLE": "Scheduled Page Title"
 }
 ```
 ## Instalación
@@ -62,6 +87,8 @@ npm install
 cd e2e/misw-4103-kraken
 ```
 
+* Tener instalado docker y en ejecucion el docker destop.
+
 ## Ejecución de Pruebas
 
 Para ejecutar todos los escenarios definidos en la carpeta features/:
@@ -70,8 +97,32 @@ Para ejecutar todos los escenarios definidos en la carpeta features/:
 npx kraken-node run
 ```
 
-Para ejecutar sólo las pruebas correspondientes a tags:
+### Cambios realizados
 
-```bash
-npx kraken-node run --feature features/tags.feature
+A grandes rasgos se hace uso de test containers para el clean start de cada prueba.
+Se agrega la implementacion para la generacion de testContainers dentro del Before del archivo hooks.
+```js
+  this.propertiesEnv = readPropertiesFile();
+  const { container, apiUrl } = await promiseTimeout(
+    initializeContainer(),
+    30,
+    initializeContainer.name
+  );
 ```
+En el archivo `support/utils.js` encontraran la implementacion de las funciones usadas en el hook Before para la creacion del testContainer.
+
+
+Se agrega el siguiente hook `requiresRegisterAndLogin` para poder preparar el escenario para los test que requieren un admin ya loggeado.
+```js
+Before({ tags: "@requiresRegisterAndLogin" }, async function () {
+  await new AdminRegisterPage(this.driver, this.apiUrl).setupAdminAccount(
+    this.propertiesEnv.ADMIN_NAME,
+    this.propertiesEnv.REGISTER_PAGE_SITE_NAME,
+    this.propertiesEnv.USERNAME,
+    this.propertiesEnv.PASSWORD
+  );
+});
+```
+
+
+
