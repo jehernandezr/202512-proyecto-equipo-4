@@ -49,15 +49,13 @@ Puedes ejecutar las pruebas en modo headless o con interfaz gráfica del navegad
     module.exports = defineConfig({
       projectId: '7929191-23fa-4724-ae83-7da6a71391ca',
       e2e: {
-        baseUrl: 'https://angular-6-registration-login-example.stackblitz.io',
+        ...
       },
     });
     ```
 
     - `projectId`: Identificador único del proyecto.
-    - `baseUrl`: URL base de la aplicación bajo prueba.
 
-Asegúrate de revisar y personalizar estas configuraciones según las necesidades de tu proyecto.
 
 ## Cambios realizados
 
@@ -72,3 +70,42 @@ Cypress.on('uncaught:exception', (err, runnable) => {
   }
 });
 ```
+
+- Se ajusta el `cypress.config.js` para poder hacer uso de test containers y tener un clean start en algunos test.
+```js
+e2e: {
+    setupNodeEvents(on) {
+      on("task", {
+        async initContainer() {
+          if (SingletonConfig) return SingletonConfig.apiUrl;
+
+          console.log("Initializing container...");
+
+          const { container, apiUrl } = await initializeContainer();
+          SingletonConfig = { containerRunning: container, apiUrl };
+
+          await sleep(3500);
+          console.log("Container started:", SingletonConfig.containerRunning.getId());
+          return SingletonConfig.apiUrl;
+        },
+        async stopContainer() {
+          if (SingletonConfig) {
+            console.log("Stopping container...");
+
+            await SingletonConfig.containerRunning.stop();
+
+            console.log(
+              "Container stopped:",
+              SingletonConfig.containerRunning.getId()
+            );
+
+            SingletonConfig = null;
+          }
+
+          return null;
+        },
+      });
+    },
+  },
+```
+- La implementacion del uso de `testcontainers` la podrá ver en `cypress/support/utils.js`
