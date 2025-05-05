@@ -51,7 +51,7 @@ jobs:
       - name: Copy Base Contents
         run: |
           echo "Copying files from base-repo to target-repo"
-            rsync -a --exclude='.git' --exclude='package-lock.json' base-repo/ target-repo/e2e/misw-4103-${{ github.event.inputs.framework }}/
+            rsync -a --exclude='.git' --exclude='package-lock.json' base-repo/ target-repo/vrt/misw-4103-${{ github.event.inputs.framework }}/
           echo "Files copied successfully"
 
       - name: Set Framework Scripts
