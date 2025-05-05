@@ -14,16 +14,26 @@
 
 
 ## Enlaces y Referencias
-> [!NOTE]
-> Liste todos los enlaces que consideren relevantes o necesarios para el informe.
-
+- Link Cypress Evidencias 
+- Link Kraken Evidencias
 
 ---
 
 ## Informe Actividades
 
-> [!NOTE]
-> Describa brevemente las actividades realizadas durante la semana, los logros alcanzados y cualquier desafío encontrado.
+| ID    | Actividad                                                       | Descripción                                                                                                 |
+|-------|-----------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
+| A001  | Aprendizaje Cypress                                             | Estudio y configuración de Cypress para automatizar pruebas end-to-end en aplicaciones web.                  |
+| A002  | Aprendizaje Kraken con Gherkin y Cucumber                       | Familiarización con Kraken y creación de escenarios en lenguaje Gherkin usando Cucumber.                    |
+| A003  | Selección de Features a probar                                  | Identificación y priorización de las funcionalidades críticas a cubrir en las pruebas automatizadas.        |
+| A004  | Entendimiento de Testcontainers                                  | Análisis de Testcontainers para gestionar dependencias de base de datos y otros servicios en contenedores.  |
+| A005  | Entendimiento de Hooks en Cucumber                              | Profundización en los hooks (Before, After, etc.) de Cucumber para preparar y limpiar el entorno de pruebas.|
+| A006  | Distribución de Features a probar                               | Asignación de features entre miembros del equipo y definición de responsables para cada conjunto de pruebas.|
+| A007  | Implementación de Testcontainers para Kraken y Cypress          | Integración de Testcontainers en los proyectos de Kraken y Cypress para entornos de prueba reproducibles.    |
+| A008  | Implementación de escenarios de pruebas para cada funcionalidad | Desarrollo de scripts de prueba detallados que cubren cada feature seleccionada.                            |
+| A009  | Recolección de evidencias de las pruebas                        | Captura de pantalla y o videsos generados durante la ejecución de pruebas.                 |
+| A010  | Análisis de pros y contras                                      | Evaluación de ventajas y desventajas de las herramientas y enfoques utilizados durante el proceso.          |
+| A011  | Documentación de la actividad                                   | Creación de documentación interna y actualización del repositorio con guías de uso y resultados obtenidos. |
 
 ### Listado de Funcionalidades
 
