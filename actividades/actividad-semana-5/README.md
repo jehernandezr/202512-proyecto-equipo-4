@@ -67,6 +67,7 @@
 1. La integración con Gherkin (Cucumber) facilita el uso del patrón Given-When-Then y facilitando pruebas entendibles por personas no técnicas.
 2. Soporte completo para pruebas E2E en web y móviles (aunque en este proyecto solo se usó para web).
 3. El sistema de reportes que viene integrado aporta muy buena informacion sobre el set de pruebas.
+4. Soporta flujos paralelos y permite simular varios usuarios.
 
 #### Contras:
 1. Requiere más configuración inicial debido a los archivos properties.json, mobile.json, steps, e instalación de dependencias.
