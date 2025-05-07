@@ -34,6 +34,10 @@
     "resemblejs:install": "npm install -w misw-4103-resemblejs",
     "resemblejs:prepare": "npm run prepare -w misw-4103-resemblejs",
     "resemblejs:test": "npm run test -w misw-4103-resemblejs",
-    "resemblejs:ui": "npm run test:ui -w misw-4103-resemblejs"
+    "resemblejs:ui": "npm run test:ui -w misw-4103-resemblejs",
+    "backstopjs:install": "npm install -w misw-4103-backstopjs",
+    "backstopjs:prepare": "npm run prepare -w misw-4103-backstopjs",
+    "backstopjs:test": "npm run test -w misw-4103-backstopjs",
+    "backstopjs:ui": "npm run test:ui -w misw-4103-backstopjs"
   }
 }
