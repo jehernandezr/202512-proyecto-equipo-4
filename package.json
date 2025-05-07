@@ -30,6 +30,10 @@
     "cypress:install": "npm install -w misw-4103-cypress",
     "cypress:prepare": "npm run prepare -w misw-4103-cypress",
     "cypress:test": "npm run test -w misw-4103-cypress",
-    "cypress:ui": "npm run test:ui -w misw-4103-cypress"
+    "cypress:ui": "npm run test:ui -w misw-4103-cypress",
+    "resemblejs:install": "npm install -w misw-4103-resemblejs",
+    "resemblejs:prepare": "npm run prepare -w misw-4103-resemblejs",
+    "resemblejs:test": "npm run test -w misw-4103-resemblejs",
+    "resemblejs:ui": "npm run test:ui -w misw-4103-resemblejs"
   }
 }
