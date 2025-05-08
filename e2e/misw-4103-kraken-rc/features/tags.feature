@@ -3,6 +3,7 @@ Feature: Tags
 @user1 @web @requiresRegisterAndLogin
 Scenario: E001 - Crear un nuevo tag desde la vista de administración.
   Given I navigate to page as loged admin
+  And I set the screenshot id to "e001"
   And I wait for 2 seconds
   When I click on the tags menu
   And I wait for 2 seconds
@@ -19,6 +20,7 @@ Scenario: E001 - Crear un nuevo tag desde la vista de administración.
 @user2 @web @requiresRegisterAndLogin
 Scenario: E002 - Editar el nombre, color y descripción de un tag previamente creado. 
   Given I navigate to page as loged admin
+  And I set the screenshot id to "e002"
   And I wait for 2 seconds
   When I click on the tags menu
   And I wait for 2 seconds
@@ -42,6 +44,7 @@ Scenario: E002 - Editar el nombre, color y descripción de un tag previamente cr
 @user3 @web @requiresRegisterAndLogin
 Scenario: E003 - Eliminar un tag existente y verificar que desaparece del listado.
   Given I navigate to page as loged admin
+  And I set the screenshot id to "e003"
   And I wait for 2 seconds
   When I click on the tags menu
   And I wait for 1 seconds
@@ -63,6 +66,7 @@ Scenario: E003 - Eliminar un tag existente y verificar que desaparece del listad
 @user4 @web @requiresRegisterAndLogin
 Scenario: E004 - Crear un tag interno (nombre inicia con `#`) y verificar que se guarde.
   Given I navigate to page as loged admin
+  And I set the screenshot id to "e004"
   And I wait for 2 seconds
   When I click on the tags menu
   And I wait for 1 seconds
@@ -79,6 +83,7 @@ Scenario: E004 - Crear un tag interno (nombre inicia con `#`) y verificar que se
 @user5 @web @requiresRegisterAndLogin
 Scenario: E005 - Crear un tag con color inválido (no hex) y verificar mensaje de error.
   Given I navigate to page as loged admin
+  And I set the screenshot id to "e005"
   And I wait for 2 seconds
   When I click on the tags menu
   And I wait for 1 seconds
