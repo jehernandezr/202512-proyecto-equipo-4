@@ -6,6 +6,7 @@ Feature: Edit a published Post
   @user1 @web @requiresRegisterAndLogin
   Scenario: E010 - Como autor edito y republico un published post
     Given I navigate to page as loged admin
+    And I set the screenshot id to "e010"
     And I wait for 1 seconds
     And I create and publish a post with title "<TITLE_NEW_POST>" and body "<BODY_TEXT_POST>"
     And I wait for 1 seconds

@@ -6,6 +6,7 @@ Feature: Delete a draft Post
   @user1 @web @requiresRegisterAndLogin
   Scenario: E008 - Como autor borro un draft post
     Given I navigate to page as loged admin
+    And I set the screenshot id to "e008"
     And I wait for 1 seconds
     And I create a draft post with title "<TITLE_DELETE_DRAFT_POST>" and body "<BODY_TEXT_POST>"
     And I wait for 1 seconds

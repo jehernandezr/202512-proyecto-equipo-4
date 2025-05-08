@@ -6,6 +6,7 @@ Feature: Create a draft Post
   @user1 @web @requiresRegisterAndLogin
   Scenario: E007 - Como autor creo un draft post
     Given I navigate to page as loged admin
+    And I set the screenshot id to "e007"
     And I wait for 1 seconds
     When I click on new post button
     And I wait for 1 seconds

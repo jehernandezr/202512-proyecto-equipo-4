@@ -6,6 +6,7 @@ Feature: Create and Publish a new Post
   @user1 @web @requiresRegisterAndLogin
   Scenario: E006 - Como autor creo un nuevo post y lo publico
     Given I navigate to page as loged admin
+    And I set the screenshot id to "e006"
     When I click on new post button
     And I wait for 1 seconds
     And I enter post title "<TITLE_NEW_POST>"

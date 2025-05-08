@@ -6,6 +6,7 @@ Feature: Delete a published Post
   @user1 @web @requiresRegisterAndLogin
   Scenario: E009 - Como autor borro un published post
     Given I navigate to page as loged admin
+    And I set the screenshot id to "e009"
     And I wait for 1 seconds
     And I create and publish a post with title "<TITLE_DELETE_PUBLISHED_POST>" and body "<BODY_TEXT_POST>"
     And I wait for 1 seconds
