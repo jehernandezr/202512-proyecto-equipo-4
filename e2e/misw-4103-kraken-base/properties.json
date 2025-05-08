@@ -20,5 +20,6 @@
   "SCHEDULED_PAGES_URL": "http://localhost:2368/ghost/#/pages?type=scheduled",
   "DRAFT_PAGE_TITLE": "Draft Page Title",
   "PUBLISHED_PAGE_TITLE": "Published Page Title",
-  "SCHEDULED_PAGE_TITLE": "Scheduled Page Title"
+  "SCHEDULED_PAGE_TITLE": "Scheduled Page Title",
+  "GHOST_URL": "http://localhost:3000/ghost/#/signin"
 }

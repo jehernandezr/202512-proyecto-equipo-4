@@ -3,59 +3,101 @@ class PostPage {
         this.driver = driver;
     }
 
-    async createAndPublishPost(title, bodyText) {
-        const newPostButton = await this.driver.$('[title="New post"]');
-        await newPostButton.click();
-        await this.driver.pause(1000);
-
-        const titleInput = await this.driver.$('.gh-editor-title');
-        await titleInput.setValue(title);
-
-        const bodyEditor = await this.driver.$('[data-lexical-editor="true"]');
-        await bodyEditor.click();
-        await bodyEditor.keys(bodyText);
-        await this.driver.pause(1000);
-
-        const publishBtn = await this.driver.$('[data-test-button="publish-flow"]');
-        await publishBtn.click();
-        await this.driver.pause(1000);
-
-        const continueBtn = await this.driver.$('[data-test-button="continue"]');
-        await continueBtn.click();
-        await this.driver.pause(1000);
-
-        const confirmBtn = await this.driver.$('[data-test-button="confirm-publish"]');
-        await confirmBtn.click();
-        await this.driver.pause(1000);
-
-        const closeBtn = await this.driver.$('[data-test-button="close-publish-flow"]');
-        await closeBtn.click();
-        await this.driver.pause(1000);
+    async clickNewPostButton() {
+        const element = await this.driver.$('[title="New post"]');
+        await element.click();
+        await this.driver.pause(500);
     }
 
-    async createDraftPost(title, bodyText) {
-        const newPostButton = await this.driver.$('[title="New post"]');
-        await newPostButton.click();
-        await this.driver.pause(1000);
+    async enterTitle(title) {
+        const element = await this.driver.$('.gh-editor-title');
+        await element.setValue(title);
+        await this.driver.pause(500);
+    }
 
-        const titleInput = await this.driver.$('.gh-editor-title');
-        await titleInput.setValue(title);
-
-        const bodyEditor = await this.driver.$('[data-lexical-editor="true"]');
+    async enterBody(bodyText) {
+        const bodyEditor = await this.driver.$('div[data-kg="editor"][contenteditable="true"]');
         await bodyEditor.click();
+        await this.driver.pause(500);
         await bodyEditor.keys(bodyText);
-        await this.driver.pause(1000);
+        await this.driver.pause(500);
+    }
 
+    async clickBackToPosts() {
         const backToPosts = await this.driver.$('[data-test-link="posts"]');
         await backToPosts.click();
-        await this.driver.pause(1000);
+        await this.driver.pause(500);
+    }
+
+    async clickPublishButton() {
+        const button = await this.driver.$('div.gh-publishmenu-trigger');
+        await button.click();
+        await this.driver.pause(500);
+    }
+
+    async clickContinueToReview() {
+        const button = await this.driver.$('[data-test-button="continue"]');
+        await button.click();
+        await this.driver.pause(500);
+    }
+
+    async confirmPublish() {
+        const button = await this.driver.$('button.gh-publishmenu-button');
+        await button.click();
+        await this.driver.pause(500);
+    }
+
+    async closePublishPanel() {
+        const button = await this.driver.$('[data-test-button="close-publish-flow"]');
+        await button.click();
+    }
+
+    async clickLeaveButton() {
+        const leaveButton = await this.driver.$("[data-test-leave-button]");
+        await leaveButton.click();
+        await this.driver.pause(500);
+    }
+
+    async clickUpdateButton() {
+        const updateButton = await this.driver.$('[data-test-button="publish-save"]');
+        await updateButton.click();
+        await this.driver.pause(500);
+    }
+
+    async goToPostsPage(apiUrl) {
+        await this.driver.url(`http://localhost:3000/ghost/#/posts`);
+        await this.driver.pause(500);
+    }
+
+    async clickDeletePostOption() {
+        const deleteButton = await this.driver.$('[data-test-button="delete-post"]');
+        await deleteButton.click();
+        await this.driver.pause(500);
+    }
+
+    async clickDeleteButton() {
+        const deleteButton = await this.driver.$('[data-test-button="delete-post-confirm"]');
+        await deleteButton.click();
+        await this.driver.pause(500);
+    }
+
+    async clickDeleteOptionButton() {
+        const deleteOptionButton = await this.driver.$('[data-test-button="delete"]');
+        await deleteOptionButton.click();
+        await this.driver.pause(500);
+    }
+
+    async clickDeleteToConfirm() {
+        const confirmDeleteButton = await this.driver.$('[data-test-button="confirm"]');
+        await confirmDeleteButton.click();
+        await this.driver.pause(500);
     }
 
     async assertPublishedPostExists(title) {
-        const posts = await this.driver.$$('.gh-posts-list-item-group');
+        const posts = await this.driver.$$('h3.gh-content-entry-title');
         for (const post of posts) {
-            const titleEl = await post.$('.gh-content-entry-title');
-            const statusEl = await post.$('.published');
+            const titleEl = post;
+            const statusEl = await this.driver.$('span.gh-content-status-published');
             if (await titleEl.isExisting() && await statusEl.isExisting()) {
                 const titleText = await titleEl.getText();
                 const statusText = await statusEl.getText();
@@ -143,6 +185,49 @@ class PostPage {
                 }
             }
         }
+    }
+
+    async clickPostsMenu() {
+        const postsLink = await this.driver.$('[data-test-nav="posts"]');
+        await postsLink.click();
+        await this.driver.pause(500);
+    }
+
+    async clickEditFirstPost() {
+        const editButton = await this.driver.$(".gh-post-list-button .gh-post-list-cta.edit");
+        await editButton.click();
+        await this.driver.pause(500);
+    }
+
+    async editTitle(title) {
+        const element = await this.driver.$(".gh-editor-title");
+        await element.setValue(title);
+        await this.driver.pause(500);
+    }
+
+    async editBody(bodyText) {
+        const editor = await this.driver.$('[data-lexical-editor="true"]');
+        await editor.click();
+        await editor.keys(bodyText);
+        await this.driver.pause(500);
+    }
+
+    async clickAnalyticsButton() {
+        const analyticsButton = await this.driver.$(".gh-post-list-cta.stats");
+        await analyticsButton.click();
+        await this.driver.pause(500);
+    }
+
+    async clickActionsButton() {
+        const button = await this.driver.$('[data-test-button="analytics-actions"]');
+        await button.click();
+        await this.driver.pause(500);
+    }
+
+    async clickEditPostOption() {
+        const option = await this.driver.$(".edit-post");
+        await option.click();
+        await this.driver.pause(500);
     }
 }
 

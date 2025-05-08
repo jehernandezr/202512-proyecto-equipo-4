@@ -1,191 +1,221 @@
-const { Given, When, Then } = require("@cucumber/cucumber");
+const {
+    Given,
+    When,
+    Then
+} = require("@cucumber/cucumber");
 let expect;
 import("chai").then((chai) => {
-  expect = chai.expect;
+    expect = chai.expect;
 });
-const { takeScreenshot } = require("../support/screenshot");
+const {takeScreenshot} = require("../support/screenshot");
 const PostPage = require("../../../pageObject/Posts");
 const AdminRegisterPage = require("../../../pageObject/AdminRegister");
 
 /**
- * PASOS PARA CREAR Y PUBLICAR UN POST
+ * LOGIN GENÉRICO DE GHOST (USADO POR TODOS LOS ESCENARIOS Y FUNCIONALIDADES)
+ * TEMPORAL MIENTRAS SE IMPLEMENTA TESTCONTAINERS PARA LA V4.5.0
  */
+Given("I navigate to page2 {kraken-string}", async function (page) {
+    await this.driver.url(page);
+    await takeScreenshot(this);
+});
+Given('I login to Ghost with user2 {kraken-string} and password {kraken-string}', async function (user, password) {
+    const loginForm = await this.driver.$('form#login');
+    await loginForm.waitForDisplayed({timeout: 10000});
+
+    const emailInput = await this.driver.$('input[name="identification"]');
+    await emailInput.waitForDisplayed({timeout: 5000});
+    await emailInput.setValue(user);
+
+    const passwordInput = await this.driver.$('input[name="password"]');
+    await passwordInput.waitForDisplayed({timeout: 5000});
+    await passwordInput.setValue(password);
+
+    const loginButton = await this.driver.$('button.login.gh-btn');
+    await loginButton.waitForClickable({timeout: 5000});
+    await loginButton.click();
+});
+
 Given(
-  "I create and publish a post with title {kraken-string} and body {kraken-string}",
-  async function (title, bodyText) {
-    await new PostPage(this.driver).createAndPublishPost(title, bodyText);
-  }
+    "I create and publish a post with title {kraken-string} and body {kraken-string}",
+    async function (title, bodyText) {
+        const postPage = new PostPage(this.driver);
+        await postPage.clickNewPostButton();
+        await takeScreenshot(this);
+        await postPage.enterTitle(title);
+        await postPage.enterBody(bodyText);
+        await takeScreenshot(this);
+        await postPage.clickPublishButton();
+        await takeScreenshot(this);
+        await postPage.confirmPublish();
+        await takeScreenshot(this);
+    }
 );
 
-/**
- * PASOS PARA CREAR UN DRAFT POST
- */
 Given(
-  "I create a draft post with title {kraken-string} and body {kraken-string}",
-  async function (title, bodyText) {
-    await new PostPage(this.driver).createDraftPost(title, bodyText);
-  }
+    "I create a draft post with title {kraken-string} and body {kraken-string}",
+    async function (title, bodyText) {
+        const postPage = new PostPage(this.driver);
+        await postPage.clickNewPostButton();
+        await takeScreenshot(this);
+        await postPage.enterTitle(title);
+        await postPage.enterBody(bodyText);
+        await takeScreenshot(this);
+        await postPage.clickBackToPosts();
+        await takeScreenshot(this);
+    }
 );
 
 When("I click on new post button", async function () {
-  const element = await this.driver.$('[title="New post"]');
-  await element.click();
+    await new PostPage(this.driver).clickNewPostButton();
+    await takeScreenshot(this);
 });
 
 When("I enter post title {kraken-string}", async function (title) {
-  const element = await this.driver.$(".gh-editor-title");
-  await element.setValue(title);
+    await new PostPage(this.driver).enterTitle(title);
+    await takeScreenshot(this);
 });
 
 When("I enter post body {kraken-string}", async function (bodyText) {
-  const editor = await this.driver.$('[data-lexical-editor="true"]');
-  await editor.click();
-  await editor.keys(bodyText);
+    await new PostPage(this.driver).enterBody(bodyText);
+    await takeScreenshot(this);
 });
 
 When("I click on publish button", async function () {
-  const button = await this.driver.$('[data-test-button="publish-flow"]');
-  await button.click();
+    await new PostPage(this.driver).clickPublishButton();
+    await takeScreenshot(this);
 });
 
 When("I click on continue to review", async function () {
-  const button = await this.driver.$('[data-test-button="continue"]');
-  await button.click();
+    await new PostPage(this.driver).clickContinueToReview();
 });
 
 When("I confirm publish post", async function () {
-  const button = await this.driver.$('[data-test-button="confirm-publish"]');
-  await button.click();
+    await new PostPage(this.driver).confirmPublish();
 });
 
 When("I close publish panel", async function () {
-  const button = await this.driver.$('[data-test-button="close-publish-flow"]');
-  await button.click();
+    await new PostPage(this.driver).closePublishPanel();
 });
 
 When("I click on posts menu", async function () {
-  const postsLink = await this.driver.$('[data-test-nav="posts"]');
-  await postsLink.click();
+    await new PostPage(this.driver).clickPostsMenu();
+    await takeScreenshot(this);
 });
 
 When("I click on edit button of the first post", async function () {
-  const editButton = await this.driver.$(
-    ".gh-post-list-button .gh-post-list-cta.edit"
-  );
-  await editButton.click();
+    await new PostPage(this.driver).clickEditFirstPost();
+    await takeScreenshot(this);
 });
 
 When("I edit post title {kraken-string}", async function (title) {
-  const element = await this.driver.$(".gh-editor-title");
-  await element.setValue(title);
+    await new PostPage(this.driver).editTitle(title);
+    await takeScreenshot(this);
 });
 
 When("I edit post body {kraken-string}", async function (bodyText) {
-  const editor = await this.driver.$('[data-lexical-editor="true"]');
-  await editor.click();
-  await editor.keys(bodyText);
-});
-
-When("I go back", async function () {
-  await this.driver.back();
+    await new PostPage(this.driver).editBody(bodyText);
+    await takeScreenshot(this);
 });
 
 When("I click on analytics button of the first post", async function () {
-  const analyticsButton = await this.driver.$(".gh-post-list-cta.stats");
-  await analyticsButton.click();
+    await new PostPage(this.driver).clickAnalyticsButton();
+    await takeScreenshot(this);
 });
 
 When("I click on actions button", async function () {
-  const button = await this.driver.$('[data-test-button="analytics-actions"]');
-  await button.click();
+    await new PostPage(this.driver).clickActionsButton();
+    await takeScreenshot(this);
 });
 
 When("I click on edit post option from actions button", async function () {
-  const option = await this.driver.$(".edit-post");
-  await option.click();
+    await new PostPage(this.driver).clickEditPostOption();
+    await takeScreenshot(this);
 });
 
 When("I click on leave button", async function () {
-  const leaveButton = await this.driver.$("[data-test-leave-button]");
-  await leaveButton.click();
+    await new PostPage(this.driver).clickLeaveButton();
+    await takeScreenshot(this);
 });
 
 When("I click on update button", async function () {
-  const updateButton = await this.driver.$('[data-test-button="publish-save"]');
-  await updateButton.click();
+    await new PostPage(this.driver).clickUpdateButton();
+    await takeScreenshot(this);
 });
 
 When("I go to posts page", async function () {
-  await this.driver.url(`${this.apiUrl}/ghost/#/posts`);
+    await new PostPage(this.driver).goToPostsPage(this.apiUrl);
+    await takeScreenshot(this);
 });
 
 When("I click on back to posts", async function () {
-  const backLink = await this.driver.$('[data-test-link="posts"]');
-  await backLink.click();
+    await new PostPage(this.driver).clickBackToPosts();
+    await takeScreenshot(this);
 });
 
 When("I click on delete post option from actions button", async function () {
-  const deleteButton = await this.driver.$('[data-test-button="delete-post"]');
-  await deleteButton.click();
+    await new PostPage(this.driver).clickDeletePostOption();
+    await takeScreenshot(this);
 });
 
 When("I click on delete button", async function () {
-  const deleteButton = await this.driver.$(
-    '[data-test-button="delete-post-confirm"]'
-  );
-  await deleteButton.click();
+    await new PostPage(this.driver).clickDeleteButton();
+    await takeScreenshot(this);
 });
 
 When(
-  "I right click on the published post with title {kraken-string}",
-  async function (title) {
-    await new PostPage(this.driver).rightClickOnPublishedPostByTitle(title);
-  }
+    "I right click on the published post with title {kraken-string}",
+    async function (title) {
+        await new PostPage(this.driver).rightClickOnPublishedPostByTitle(title);
+        await takeScreenshot(this);
+    }
 );
 
-When(
-  "I right click on the draft post with title {kraken-string}",
-  async function (title) {
-    await new PostPage(this.driver).rightClickOnDraftPostByTitle(title);
-  }
+When("I right click on the draft post with title {kraken-string}",
+    async function (title) {
+        await new PostPage(this.driver).rightClickOnDraftPostByTitle(title);
+        await takeScreenshot(this);
+    }
 );
 
 When("I click on delete option button", async function () {
-  const deleteOptionButton = await this.driver.$('[data-test-button="delete"]');
-  await deleteOptionButton.click();
+    await new PostPage(this.driver).clickDeleteOptionButton();
+    await takeScreenshot(this);
 });
 
 When("I click on delete to confirm", async function () {
-  const confirmDeleteButton = await this.driver.$(
-    '[data-test-button="confirm"]'
-  );
-  await confirmDeleteButton.click();
+    await new PostPage(this.driver).clickDeleteToConfirm();
+    await takeScreenshot(this);
 });
 
 Then(
-  "I should see that the post title is {kraken-string} and status is Published",
-  async function (title) {
-    await new PostPage(this.driver).assertPublishedPostExists(title);
-  }
+    "I should see that the post title is {kraken-string} and status is Published",
+    async function (title) {
+        await new PostPage(this.driver).assertPublishedPostExists(title);
+        await takeScreenshot(this);
+    }
 );
 
 Then(
-  "I should not see the published post with title {kraken-string}",
-  async function (title) {
-    await new PostPage(this.driver).assertPublishedPostNotExists(title);
-  }
+    "I should not see the published post with title {kraken-string}",
+    async function (title) {
+        await new PostPage(this.driver).assertPublishedPostNotExists(title);
+        await takeScreenshot(this);
+    }
 );
 
 Then(
-  "I should see that the post title is {kraken-string} and status is Draft",
-  async function (title) {
-    await new PostPage(this.driver).assertDraftPostExists(title);
-  }
+    "I should see that the post title is {kraken-string} and status is Draft",
+    async function (title) {
+        await new PostPage(this.driver).assertDraftPostExists(title);
+        await takeScreenshot(this);
+    }
 );
 
 Then(
-  "I should not see the draft post with title {kraken-string}",
-  async function (title) {
-    await new PostPage(this.driver).assertDraftPostNotExists(title);
-  }
+    "I should not see the draft post with title {kraken-string}",
+    async function (title) {
+        await new PostPage(this.driver).assertDraftPostNotExists(title);
+        await takeScreenshot(this);
+    }
 );
