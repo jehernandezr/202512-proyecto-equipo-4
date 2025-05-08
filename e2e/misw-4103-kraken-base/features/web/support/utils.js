@@ -35,7 +35,7 @@ const initializeContainer = async function () {
   try {
     const port = 2368;
     randomPort = Math.floor(Math.random() * (65535 - 1024 + 1)) + 1024;
-    container = await new GenericContainer("ghost:5.115.0")
+    container = await new GenericContainer("ghost:4.5.0")
       .withExposedPorts(...[{ container: port, host: randomPort }])
       .withName(`${randomString(10)}-ghost`)
       .withEnvironment({
@@ -54,6 +54,55 @@ const initializeContainer = async function () {
   }
 
   return {container, apiUrl};
+};
+
+// Used in scenarios where Ghost did not initialize correctly (possibly stuck in maintenance mode).
+const initializeContainerv2 = async function () {
+  let container;
+  let apiUrl;
+
+  try {
+    const port = 2368;
+    const randomPort = Math.floor(Math.random() * (65535 - 1024 + 1)) + 1024;
+
+    container = await new GenericContainer("ghost:4.5.0")
+      .withExposedPorts(...[{ container: port, host: randomPort }])
+      .withTmpFs({ "/var/lib/ghost/content": "rw" })
+      .withName(`${randomString(10)}-ghost`)
+      .withEnvironment({
+        NODE_ENV: "development",
+        url: `http://localhost:${randomPort}`,
+      })
+      .start();
+
+    const host = container.getHost();
+    apiUrl = `http://${host}:${randomPort}`;
+
+    let retries = 0;
+    while (retries < 20) {
+      try {
+        const res = await fetch(apiUrl);
+        const html = await res.text();
+        if (!html.includes("We’ll be right back.")) {
+          break;
+        }
+      } catch (e) {
+      }
+      await sleep(1000);
+      retries++;
+    }
+
+    if (retries === 20) {
+      throw new Error("Ghost did not initialize correctly (possibly stuck in maintenance mode).");
+    }
+
+  } catch (error) {
+    console.error("Error initializing container:", error);
+    if (container) await container.stop();
+    throw error;
+  }
+
+  return { container, apiUrl };
 };
 
 const readPropertiesFile = () => {
