@@ -4,7 +4,7 @@ class TagPage {
     }
   
     async goToTagsMenu() {
-      const element = await this.driver.$('[data-test-nav="tags"]');
+      const element = await this.driver.$('a[href="#/tags/"]');
       await element.click();
     }
   
@@ -14,27 +14,27 @@ class TagPage {
     }
   
     async enterName(name) {
-      const input = await this.driver.$('[data-test-input="tag-name"]');
+      const input = await this.driver.$('#tag-name');
       await input.setValue(name);
     }
-  
+    
     async enterColor(color) {
-      const input = await this.driver.$('[data-test-input="accentColor"]');
+      const input = await this.driver.$('input[name="accent-color"]:not([type="color"])');
       await input.setValue(color);
     }
-  
+    
     async enterSlug(slug) {
-      const input = await this.driver.$('[data-test-input="tag-slug"]');
+      const input = await this.driver.$('#tag-slug');
       await input.setValue(slug);
     }
-  
+    
     async enterDescription(desc) {
-      const textarea = await this.driver.$('[data-test-input="tag-description"]');
+      const textarea = await this.driver.$('#tag-description');
       await textarea.setValue(desc);
-    }
+    }    
   
     async save() {
-      const button = await this.driver.$('[data-test-button="save"]');
+      const button = await this.driver.$('section.view-actions button.gh-btn-primary');
       await button.click();
     }
   
@@ -65,7 +65,7 @@ class TagPage {
   
     async assertTagExists(name) {
       await this.driver.pause(1000);
-      const backLink = await this.driver.$('[data-test-link="tags-back"]');
+      const backLink = await this.driver.$('a[href="#/tags/"]');
       const exists = await backLink.isExisting();
       if (exists) {
         await backLink.click();
@@ -77,8 +77,10 @@ class TagPage {
         const text = await tag.getText();
         if (text.trim() === name) return;
       }
+    
       throw new Error(`Expected to find tag "${name}", but it was not found.`);
     }
+    
 
     async assertInternalTagExists(name) {
       await this.driver.pause(1000);
