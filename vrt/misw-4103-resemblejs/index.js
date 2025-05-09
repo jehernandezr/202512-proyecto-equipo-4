@@ -16,22 +16,6 @@ async function generateReport() {
     <head>
       <title>Manual VRT Report</title>
       <link href="index.css" type="text/css" rel="stylesheet">
-      <style>
-        body { font-family: sans-serif; }
-        .scenario { margin-bottom: 40px; }
-        .step { margin-bottom: 10px; }
-        .side-by-side {
-          display: flex;
-          gap: 20px;
-          margin-bottom: 10px;
-        }
-        .side-by-side img { width: 250px; border: 1px solid #ccc; }
-        .diff-full img {
-          width: 100%;
-          border: 1px solid #ccc;
-        }
-        .data-line { white-space: pre-wrap; }
-      </style>
     </head>
     <body>
       <h1>Manual Visual Regression Report</h1>
@@ -84,19 +68,38 @@ async function generateReport() {
                         .onComplete((data) => {
                             fs.writeFileSync(diffImgPath, data.getBuffer());
 
-                            stepHtml += `
-              <div class="diff-full">
-                <strong>Diff</strong><br><img src="${path.relative(outputDir, diffImgPath)}" />
-              </div>
-            </div> <!-- closes .step -->
-            <pre class="data-line">Data: ${JSON.stringify({
-                                isSameDimensions: data.isSameDimensions,
-                                dimensionDifference: data.dimensionDifference,
-                                rawMisMatchPercentage: data.rawMisMatchPercentage,
-                                misMatchPercentage: data.misMatchPercentage,
-                                diffBounds: data.diffBounds,
-                                analysisTime: data.analysisTime
-                            })}</pre>`;
+                            stepHtml = `
+<div class="browser" id="${scenario}-${step}">
+  <div class="btitle">
+    <h2>Scenario: ${scenario} - ${step}</h2>
+    <p class="data-line">Data: ${JSON.stringify({
+      isSameDimensions: data.isSameDimensions,
+      dimensionDifference: data.dimensionDifference,
+      rawMisMatchPercentage: data.rawMisMatchPercentage,
+      misMatchPercentage: data.misMatchPercentage,
+      diffBounds: data.diffBounds,
+      analysisTime: data.analysisTime
+    })}</p>
+  </div>
+  <div class="imgline">
+    <div class="imgcontainer">
+      <span class="imgname">Reference</span>
+      <img class="img2" src="${path.relative(outputDir, baseImgPath)}" />
+    </div>
+    <div class="imgcontainer">
+      <span class="imgname">Test</span>
+      <img class="img2" src="${path.relative(outputDir, rcImgPath)}" />
+    </div>
+  </div>
+  <div class="imgline">
+    <div class="imgcontainer">
+      <span class="imgname">Diff</span>
+      <img class="imgfull" src="${path.relative(outputDir, diffImgPath)}" />
+    </div>
+  </div>
+</div>
+`;
+
                             scenarioHtmlBlocks[scenario] += stepHtml;
                             resolve();
                         });
