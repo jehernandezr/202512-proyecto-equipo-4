@@ -36,8 +36,7 @@ Given('I login to Ghost with user2 {kraken-string} and password {kraken-string}'
     await loginButton.click();
 });
 
-Given(
-    "I create and publish a post with title {kraken-string} and body {kraken-string}",
+Given("I create and publish a post with title {kraken-string} and body {kraken-string}",
     async function (title, bodyText) {
         const postPage = new PostPage(this.driver);
         await postPage.clickNewPostButton();
@@ -48,6 +47,8 @@ Given(
         await postPage.clickPublishButton();
         await takeScreenshot(this);
         await postPage.confirmPublish();
+        await takeScreenshot(this);
+        await postPage.goToPostsPage();
         await takeScreenshot(this);
     }
 );
@@ -164,12 +165,28 @@ When("I click on delete button", async function () {
 });
 
 When(
-    "I right click on the published post with title {kraken-string}",
+    "I click on the published post with title {kraken-string}",
     async function (title) {
-        await new PostPage(this.driver).rightClickOnPublishedPostByTitle(title);
+        await new PostPage(this.driver).ClickOnPublishedPostByTitle(title);
         await takeScreenshot(this);
     }
 );
+
+When("I open the post settings sidebar", async function () {
+    await new PostPage(this.driver).openPostSettingsSidebar();
+    await takeScreenshot(this);
+});
+
+When("I click on delete post button", async function () {
+    const page = new PostPage(this.driver);
+    await page.clickOnDeleteButton();
+    await takeScreenshot(this);
+});
+
+When("I click on delete post to confirm", async function () {
+    await new PostPage(this.driver).clickOnDeleteToConfirm();
+    await takeScreenshot(this);
+});
 
 When("I right click on the draft post with title {kraken-string}",
     async function (title) {
@@ -196,24 +213,21 @@ Then(
     }
 );
 
-Then(
-    "I should not see the published post with title {kraken-string}",
+Then("I should not see the published post with title {kraken-string}",
     async function (title) {
         await new PostPage(this.driver).assertPublishedPostNotExists(title);
         await takeScreenshot(this);
     }
 );
 
-Then(
-    "I should see that the post title is {kraken-string} and status is Draft",
+Then("I should see that the post title is {kraken-string} and status is Draft",
     async function (title) {
         await new PostPage(this.driver).assertDraftPostExists(title);
         await takeScreenshot(this);
     }
 );
 
-Then(
-    "I should not see the draft post with title {kraken-string}",
+Then("I should not see the draft post with title {kraken-string}",
     async function (title) {
         await new PostPage(this.driver).assertDraftPostNotExists(title);
         await takeScreenshot(this);

@@ -109,16 +109,16 @@ class PostPage {
         throw new Error(`No published post found with title "${title}"`);
     }
 
-    async rightClickOnPublishedPostByTitle(title) {
-        const posts = await this.driver.$$('.gh-posts-list-item-group');
+    async ClickOnPublishedPostByTitle(title) {
+        const posts = await this.driver.$$('h3.gh-content-entry-title');
         for (const post of posts) {
-            const titleEl = await post.$('.gh-content-entry-title');
-            const statusEl = await post.$('.published');
+            const titleEl = post;
+            const statusEl = await this.driver.$('span.gh-content-status-published');
             if (await titleEl.isExisting() && await statusEl.isExisting()) {
                 const titleText = await titleEl.getText();
                 const statusText = await statusEl.getText();
                 if (titleText.trim() === title && statusText.trim().toLowerCase() === 'published') {
-                    await titleEl.click({ button: 'right' });
+                    await titleEl.click();
                     return;
                 }
             }
@@ -144,10 +144,10 @@ class PostPage {
     }
 
     async assertPublishedPostNotExists(title) {
-        const posts = await this.driver.$$('.gh-posts-list-item-group');
+        const posts = await this.driver.$$('h3.gh-content-entry-title');
         for (const post of posts) {
-            const titleEl = await post.$('.gh-content-entry-title');
-            const statusEl = await post.$('.published');
+            const titleEl = post;
+            const statusEl = await this.driver.$('span.gh-content-status-published');
             if (await titleEl.isExisting() && await statusEl.isExisting()) {
                 const titleText = await titleEl.getText();
                 const statusText = await statusEl.getText();
@@ -227,6 +227,27 @@ class PostPage {
     async clickEditPostOption() {
         const option = await this.driver.$(".edit-post");
         await option.click();
+        await this.driver.pause(500);
+    }
+
+    async openPostSettingsSidebar() {
+        const settingsButton = await this.driver.$('button.gh-actions-cog');
+        await settingsButton.click();
+        await this.driver.pause(500);
+    }
+
+    async clickOnDeleteButton() {
+        const deleteBtn = await this.driver.$('button.settings-menu-delete-button');
+        await deleteBtn.scrollIntoView();
+        await this.driver.pause(200);
+        await deleteBtn.click();
+        await this.driver.pause(500);
+    }
+
+    async clickOnDeleteToConfirm() {
+        const confirmBtn = await this.driver.$('button.gh-btn-red');
+        await confirmBtn.scrollIntoView();
+        await confirmBtn.click();
         await this.driver.pause(500);
     }
 }

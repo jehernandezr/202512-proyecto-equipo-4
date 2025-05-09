@@ -28,7 +28,7 @@ export class PostPage {
     }
 
     goToPosts() {
-        cy.visit('http://2368/ghost/#/posts');
+        cy.visit('http://localhost:2368/ghost/#/posts');
         cy.wait(1000);
     }
 
@@ -52,7 +52,7 @@ export class PostPage {
     }
 
     verifyPostExists(title, status) {
-        cy.visit('http://2368/ghost/#/posts');
+        cy.visit('http://localhost:2368/ghost/#/posts');
         cy.get('.gh-posts-list-item').each(($el) => {
             const titleText = $el.find(title).text().trim();
             const statusText = $el.find(status).text().trim();
