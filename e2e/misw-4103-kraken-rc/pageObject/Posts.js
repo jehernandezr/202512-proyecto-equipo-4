@@ -247,7 +247,7 @@ class PostPage {
 
     async clickOnDeleteToConfirm() {
         const confirmBtn = await this.driver.$('[data-test-button="delete-post-confirm"]');
-        await confirmBtn.scrollIntoView();  // opcional si hay problemas de visibilidad
+        await confirmBtn.scrollIntoView();
         await confirmBtn.click();
         await this.driver.pause(500);
     }

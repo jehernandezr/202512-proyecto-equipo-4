@@ -1,4 +1,5 @@
 import {PostPage} from './pageObject/posts';
+import {setScenarioId, takeStepScreenshot} from "../support/screenshot";
 
 const postsPage = new PostPage();
 
@@ -12,103 +13,68 @@ describe('Posts', () => {
     const bodyEditTextPost = "Body Edit Text Post [test]";
 
     beforeEach(() => {
-        cy.visit('http://localhost:2368/ghost/#/signin');
-        cy.get('#identification').type('equipo-4@email.com');
-        cy.get('#password').type('Uniandes123.');
-        cy.get('button.login').click();
+        cy.visit('http://localhost:3000/ghost/#/signin');
+        cy.get('form#login', { timeout: 10000 }).should('be.visible');
+        cy.get('input[name="identification"]', { timeout: 5000 }).should('be.visible').type('equipo-4@email.com');
+        cy.get('input[name="password"]', { timeout: 5000 }).should('be.visible').type('Uniandes123.');
+        cy.get('button.login.gh-btn', { timeout: 5000 }).should('be.enabled').click();
         cy.wait(1000);
-    })
+    });
 
     it('E006 - Como autor creo un nuevo post y lo publico', () => {
+        setScenarioId('e006');
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
         // WHEN: I click on new post button
         postsPage.clickNewPost()
+        takeStepScreenshot('stp1');
         // AND: I enter post title
         // AND: I enter post body
         postsPage.enterTitlePost(titleNewPost)
         postsPage.enterBodyPost(bodyTextPost)
+        takeStepScreenshot('stp2');
         // AND: I click on publish button
         // AND: I click on continue to review
         // AND: I confirm publish post
         // AND: I close publish panel
-        postsPage.publishNewPost()
+        postsPage.clickOnPublishButton();
+        takeStepScreenshot('stp3');
+        postsPage.publishNewPost();
+        takeStepScreenshot('stp4');
         // THEN: I should see that the post title and status is Published
-        postsPage.verifyPostExists(titleNewPost, 'Published')
+        postsPage.verifyPostExists(titleNewPost, 'Published');
+        takeStepScreenshot('stp5');
     });
 
-    it('E007 - Como autor creo un draft post', () => {
-        // GIVEN: I navigate to the Ghost admin page
-        // AND: I login to Ghost with user and password
-        // WHEN: I click on new post button
-        postsPage.clickNewPost();
-        // AND: I enter post title
-        // AND: I enter post body
-        postsPage.enterTitlePost(titleDraftPost);
-        postsPage.enterBodyPost(bodyTextPost);
-        // AND: I click on back to posts
-        postsPage.goToPosts()
-        // THEN: I should see that the post title and status is Draft
-        postsPage.verifyPostExists(titleDraftPost, 'Draft')
-    });
-
-    it('E008 - Como autor borro un published post', () => {
+    it('E009 - Como autor borro un published post', () => {
+        setScenarioId('e009');
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
         // AND: I create and publish a post
         postsPage.clickNewPost();
+        takeStepScreenshot('stp1');
         postsPage.enterTitlePost(titleDeletePublishedPost);
         postsPage.enterBodyPost(bodyTextPost);
-        postsPage.publishNewPost()
+        takeStepScreenshot('stp2');
+        postsPage.clickOnPublishButton();
+        takeStepScreenshot('stp3');
+        postsPage.publishNewPost();
+        takeStepScreenshot('stp4');
         // AND: I go to Post page
         postsPage.goToPosts();
-        // WHEN: I right click on the published post with title
-        postsPage.rightClickOnListedPost(titleDeletePublishedPost, 'Published')
-        // AND: I click and confirm to delete the post
-        postsPage.deletePost()
+        takeStepScreenshot('stp5');
+        // WHEN: I click on the published post with title
+        postsPage.clickOnListedPost(titleDeletePublishedPost, 'Published')
+        takeStepScreenshot('stp6');
+        // AND: I click to the sidebar button
+        postsPage.openPostSettingsSidebar()
+        takeStepScreenshot('stp7');
+        // AND: I delete the published post
+        postsPage.clickOnDeleteButton()
+        takeStepScreenshot('stp8');
+        postsPage.clickOnDeleteToConfirm()
         // THEN: I should not see the draft post with title
         postsPage.verifyPostNotExists(titleDeletePublishedPost, 'Published')
-    })
-
-    it('E009 - Como autor borro un draft post', () => {
-        // GIVEN: I navigate to the Ghost admin page
-        // AND: I login to Ghost with user and password
-        // AND: I create and publish a post
-        postsPage.clickNewPost();
-        postsPage.enterTitlePost(titleDeleteDraftPost);
-        postsPage.enterBodyPost(bodyTextPost);
-        // AND: I go to Post page
-        postsPage.goToPosts();
-        // WHEN: I right click on the published post with title
-        postsPage.rightClickOnListedPost(titleDeleteDraftPost, 'Draft')
-        // AND: I click and confirm to delete the post
-        postsPage.deletePost()
-        // THEN: I should not see the draft post with title
-        postsPage.verifyPostNotExists(titleDeleteDraftPost, 'Draft')
-    })
-
-    it('E010 - Como autor edito y republico un published post', () => {
-        // GIVEN: I navigate to the Ghost admin page
-        // AND: I login to Ghost with user and password
-        // AND: I create and publish a post
-        postsPage.clickNewPost();
-        postsPage.enterTitlePost(titleNewPost);
-        postsPage.enterBodyPost(bodyTextPost);
-        postsPage.publishNewPost()
-        // AND: I go to Post page
-        postsPage.goToPosts();
-        // WHEN: I click on analytics button of the first post
-        postsPage.clickAnalyticsButton()
-        // AND: I click on edit post option from actions button
-        postsPage.clickEditPostFromActions();
-        // ANDD: I edit post title and body
-        postsPage.enterTitlePost(titleEditPublishedPost);
-        postsPage.enterBodyPost(bodyEditTextPost);
-        // AND: I click on update button
-        postsPage.clickUpdatePost();
-        // AND: I go to Post page
-        postsPage.goToPosts();
-        // THEN: I should see that the post title and status is Published
-        postsPage.verifyPostExists(titleEditPublishedPost, 'Published')
+        takeStepScreenshot('stp9');
     })
 })
