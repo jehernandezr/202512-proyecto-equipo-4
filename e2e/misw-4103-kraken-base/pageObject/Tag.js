@@ -49,17 +49,18 @@ class TagPage {
         }
       }
       throw new Error(`Tag with name "${name}" not found`);
-    }
+    }    
   
     async delete() {
-      const deleteBtn = await this.driver.$('button[data-test-button="delete-tag"]');
+      const deleteBtn = await this.driver.$('button.gh-btn.gh-btn-red.gh-btn-icon');
       await deleteBtn.click();
-    }
+    }    
   
     async confirmDelete() {
-      const modal = await this.driver.$('[data-test-modal="confirm-delete-tag"]');
-      await modal.waitForExist({ timeout: 2000 });
-      const confirmBtn = await modal.$('button[data-test-button="confirm"]');
+      const modal = await this.driver.$('section.modal-content');
+      await modal.waitForDisplayed({ timeout: 2000 });
+      const confirmBtns = await modal.$$('button.gh-btn.gh-btn-red.gh-btn-icon');
+      const confirmBtn = confirmBtns[confirmBtns.length - 1];
       await confirmBtn.click();
     }
   
