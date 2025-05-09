@@ -74,7 +74,6 @@ When("I click on new post button", async function () {
 
 When("I enter post title {kraken-string}", async function (title) {
     await new PostPage(this.driver).enterTitle(title);
-    await takeScreenshot(this);
 });
 
 When("I enter post body {kraken-string}", async function (bodyText) {
