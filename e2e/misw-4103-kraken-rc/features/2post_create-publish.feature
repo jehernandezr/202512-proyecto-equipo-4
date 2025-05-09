@@ -8,15 +8,10 @@ Feature: Create and Publish a new Post
     Given I navigate to page as loged admin
     And I set the screenshot id to "e006"
     When I click on new post button
-    And I wait for 1 seconds
     And I enter post title "<TITLE_NEW_POST>"
     And I enter post body "<BODY_TEXT_POST>"
     And I click on publish button
-    And I wait for 1 seconds
     And I click on continue to review
-    And I wait for 1 seconds
     And I confirm publish post
-    And I wait for 1 seconds
     And I close publish panel
-    And I wait for 1 seconds
     Then I should see that the post title is "<TITLE_NEW_POST>" and status is Published
