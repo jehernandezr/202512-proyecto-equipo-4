@@ -4,9 +4,9 @@ Feature: Create a draft Post
   So that I can edit or publish it later
 
   @user1 @web @requiresRegisterAndLogin
-  Scenario: E007 - Como autor creo un draft post
+  Scenario: E008 - Como autor creo un draft post
     Given I navigate to page as loged admin
-    And I set the screenshot id to "e007"
+    And I set the screenshot id to "e008"
     When I click on new post button
     And I enter post title "<TITLE_DRAFT_POST>"
     And I enter post body "<BODY_TEXT_POST>"

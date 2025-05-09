@@ -124,6 +124,5 @@ export class PostPage {
             .scrollIntoView()
             .should('be.visible')
             .click({force: true});
-        cy.wait(500);
     }
 }

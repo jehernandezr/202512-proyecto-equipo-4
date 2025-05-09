@@ -46,8 +46,8 @@ describe('Posts', () => {
         takeStepScreenshot('stp5');
     });
 
-    it('E009 - Como autor borro un published post', () => {
-        setScenarioId('e009');
+    it('E007 - Como autor elimino un published post', () => {
+        setScenarioId('e007');
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
         // AND: I create and publish a post

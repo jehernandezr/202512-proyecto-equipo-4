@@ -48,52 +48,8 @@ describe('Posts', () => {
         takeStepScreenshot('stp5');
     });
 
-    it('E007 - Como autor creo un draft post', () => {
+    it('E007 - Como autor elimino un published post', () => {
         setScenarioId('e007');
-        // GIVEN: I navigate to the Ghost admin page
-        // AND: I login to Ghost with user and password
-        // WHEN: I click on new post button
-        postsPage.clickNewPost();
-        takeStepScreenshot('stp1');
-        // AND: I enter post title
-        // AND: I enter post body
-        postsPage.enterTitlePost(titleDraftPost);
-        postsPage.enterBodyPost(bodyTextPost);
-        takeStepScreenshot('stp2');
-        // AND: I click on back to posts
-        postsPage.goToPosts()
-        // THEN: I should see that the post title and status is Draft
-        postsPage.verifyPostExists(titleDraftPost, 'Draft')
-        takeStepScreenshot('stp3');
-    });
-
-    it('E008 - Como autor borro un draft post', () => {
-        setScenarioId('e008');
-        // GIVEN: I navigate to the Ghost admin page
-        // AND: I login to Ghost with user and password
-        // AND: I create and publish a post
-        postsPage.clickNewPost();
-        takeStepScreenshot('stp1');
-        postsPage.enterTitlePost(titleDeleteDraftPost);
-        postsPage.enterBodyPost(bodyTextPost);
-        takeStepScreenshot('stp2');
-        // AND: I go to Post page
-        postsPage.goToPosts();
-        takeStepScreenshot('stp3');
-        // WHEN: I right click on the published post with title
-        postsPage.rightClickOnListedPost(titleDeleteDraftPost, 'Draft')
-        takeStepScreenshot('stp4');
-        // AND: I click and confirm to delete the post
-        postsPage.deletePost()
-        takeStepScreenshot('stp5');
-        // THEN: I should not see the draft post with title
-        postsPage.verifyPostNotExists(titleDeleteDraftPost, 'Draft')
-        postsPage.goToPosts();
-        takeStepScreenshot('stp6');
-    })
-
-    it('E009 - Como autor borro un published post', () => {
-        setScenarioId('e009');
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
         // AND: I create and publish a post
@@ -119,11 +75,56 @@ describe('Posts', () => {
         takeStepScreenshot('stp7');
         // AND: I delete the published post
         postsPage.clickOnDeleteButton()
-        takeStepScreenshot('stp8');
         postsPage.clickOnDeleteToConfirm()
+        takeStepScreenshot('stp8');
         // THEN: I should not see the draft post with title
         postsPage.verifyPostNotExists(titleDeletePublishedPost, 'Published')
+        postsPage.goToPosts();
         takeStepScreenshot('stp9');
+    })
+
+    it('E008 - Como autor creo un draft post', () => {
+        setScenarioId('e008');
+        // GIVEN: I navigate to the Ghost admin page
+        // AND: I login to Ghost with user and password
+        // WHEN: I click on new post button
+        postsPage.clickNewPost();
+        takeStepScreenshot('stp1');
+        // AND: I enter post title
+        // AND: I enter post body
+        postsPage.enterTitlePost(titleDraftPost);
+        postsPage.enterBodyPost(bodyTextPost);
+        takeStepScreenshot('stp2');
+        // AND: I click on back to posts
+        postsPage.goToPosts()
+        // THEN: I should see that the post title and status is Draft
+        postsPage.verifyPostExists(titleDraftPost, 'Draft')
+        takeStepScreenshot('stp3');
+    });
+
+    it('E009 - Como autor elimino un draft post', () => {
+        setScenarioId('e009');
+        // GIVEN: I navigate to the Ghost admin page
+        // AND: I login to Ghost with user and password
+        // AND: I create and publish a post
+        postsPage.clickNewPost();
+        takeStepScreenshot('stp1');
+        postsPage.enterTitlePost(titleDeleteDraftPost);
+        postsPage.enterBodyPost(bodyTextPost);
+        takeStepScreenshot('stp2');
+        // AND: I go to Post page
+        postsPage.goToPosts();
+        takeStepScreenshot('stp3');
+        // WHEN: I right click on the published post with title
+        postsPage.rightClickOnListedPost(titleDeleteDraftPost, 'Draft')
+        takeStepScreenshot('stp4');
+        // AND: I click and confirm to delete the post
+        postsPage.deletePost()
+        takeStepScreenshot('stp5');
+        // THEN: I should not see the draft post with title
+        postsPage.verifyPostNotExists(titleDeleteDraftPost, 'Draft')
+        postsPage.goToPosts();
+        takeStepScreenshot('stp6');
     })
 
     it('E010 - Como autor edito y republico un published post', () => {

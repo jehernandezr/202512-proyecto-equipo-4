@@ -38,28 +38,28 @@
 
 ### Listado de Escenarios
 
-| ID    | ID Funcionalidad  | Descripción                                                                 | base | rc  |
-|-------|-------------------|-----------------------------------------------------------------------------|------|-----|
-| E001  | F001              | Crear un nuevo tag desde la vista de administración.                        |  x   |  x  |
-| E002  | F001              | Editar el nombre, color y descripción de un tag previamente creado.         |      |  x  |
-| E003  | F001              | Eliminar un tag existente y verificar que desaparece del listado.           |  x   |  x  |
-| E004  | F001              | Crear un tag interno (nombre inicia con `#`) y verificar que se guarde.     |      |  x  |
-| E005  | F001              | Crear un tag con color inválido (no hex) y verificar mensaje de error.      |      |  x  |
-| E006  | F002              | Crear y publicar un Post y verificar que es creado.                         |      |  x  |
-| E007  | F002              | Crear un post sin publicar, dejandolo como draft y verificar que es creado. |      |  x  |
-| E008  | F002              | Borrar un post previamente publicado y verificar que es borrado.            |      |  x  |
-| E009  | F002              | Borrar un draft post y verificar que es borrado.                            |      |  x  |
-| E010  | F002              | Editar un post publicado y verificar que es editado.                        |      |  x  |
-| E011  | F004              | Crear una cuenta admin nueva en el setup y hacer logout y login nuevamente  |      |  x  |
-| E012  | F004              | Intento de Login con credenciales incorrectas y correcion de credenciales para un login exitoso |      |  x  |
-| E013  | F005              | Intentar Crear un nuevo Miembro por primera vez luego de logearse           |      |  x  |
-| E014  | F005              | Intentar Crear un nuevo Miembro con correo repetido luego de logearse       |      |  x  |
-| E015  | F005              | Editar la informacion de un Miembro luego de tener +1 miembro creado haciendo filtro por el nombre |      |  x  |
-| E016  | F005              | Editar la informacion de un Miembro luego de tener +1 miembro creado y eliminarlo finalmente |      |  x  |
-| E017  | F003              | Crear una página en draft y verificar su estado en el listado de páginas como "Draft". |      |  x  |
-| E018  | F003              | Publicar una página y verificar su estado en el listado de páginas como "Published"   |      |  x  |
-| E019  | F003              | Agendar publicación de una página y verificar su estado en el listado de páginas como "Scheduled" |      |  x  |
-| E020  | F003              | Quitar publicación a una página publicada y moverse al estado "Draft".      |      |  x  |
-| E021  | F003              | Desagendar página y moverse al estado "Draft"                               |      |  x  |
+| ID   | ID Funcionalidad  | Descripción                                                                                        | base | rc  |
+|------|-------------------|----------------------------------------------------------------------------------------------------|:----:|:---:|
+| E001 | F001              | Crear un nuevo tag desde la vista de administración.                                               |  x   |  x  |
+| E002 | F001              | Editar el nombre, color y descripción de un tag previamente creado.                                |      |  x  |
+| E003 | F001              | Eliminar un tag existente y verificar que desaparece del listado.                                  |  x   |  x  |
+| E004 | F001              | Crear un tag interno (nombre inicia con `#`) y verificar que se guarde.                            |      |  x  |
+| E005 | F001              | Crear un tag con color inválido (no hex) y verificar mensaje de error.                             |      |  x  |
+| E006 | F002              | Crear y publicar un Post y verificar que es creado.                                                |  x   |  x  |
+| E007 | F002              | Eliminar un post previamente publicado y verificar que es borrado.                                 |  x   |  x  |
+| E008 | F002              | Crear un post sin publicar, dejandolo como draft y verificar que es creado.                        |      |  x  |
+| E009 | F002              | Eliminar un draft post y verificar que es borrado.                                                 |      |  x  |
+| E010 | F002              | Editar un post publicado y verificar que es editado.                                               |      |  x  |
+| E011 | F004              | Crear una cuenta admin nueva en el setup y hacer logout y login nuevamente                         |      |  x  |
+| E012 | F004              | Intento de Login con credenciales incorrectas y correcion de credenciales para un login exitoso    |      |  x  |
+| E013 | F005              | Intentar Crear un nuevo Miembro por primera vez luego de logearse                                  |      |  x  |
+| E014 | F005              | Intentar Crear un nuevo Miembro con correo repetido luego de logearse                              |      |  x  |
+| E015 | F005              | Editar la informacion de un Miembro luego de tener +1 miembro creado haciendo filtro por el nombre |      |  x  |
+| E016 | F005              | Editar la informacion de un Miembro luego de tener +1 miembro creado y eliminarlo finalmente       |      |  x  |
+| E017 | F003              | Crear una página en draft y verificar su estado en el listado de páginas como "Draft".             |      |  x  |
+| E018 | F003              | Publicar una página y verificar su estado en el listado de páginas como "Published"                |      |  x  |
+| E019 | F003              | Agendar publicación de una página y verificar su estado en el listado de páginas como "Scheduled"  |      |  x  |
+| E020 | F003              | Quitar publicación a una página publicada y moverse al estado "Draft".                             |      |  x  |
+| E021 | F003              | Desagendar página y moverse al estado "Draft"                                                      |      |  x  |
 
 ### El resumen de los pros y los contras de las herramientas para regresión visual utilizadas

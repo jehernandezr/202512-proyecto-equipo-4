@@ -4,9 +4,9 @@ Feature: Delete a draft Post
   So that I can remove it from my site
 
   @user1 @web @requiresRegisterAndLogin
-  Scenario: E008 - Como autor borro un draft post
+  Scenario: E009 - Como autor elimino un draft post
     Given I navigate to page as loged admin
-    And I set the screenshot id to "e008"
+    And I set the screenshot id to "e009"
     And I create a draft post with title "<TITLE_DELETE_DRAFT_POST>" and body "<BODY_TEXT_POST>"
     When I right click on the draft post with title "<TITLE_DELETE_DRAFT_POST>"
     And I click on delete option button

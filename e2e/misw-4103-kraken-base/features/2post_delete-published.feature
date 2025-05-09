@@ -4,10 +4,10 @@ Feature: Delete a published Post
   So that I can remove it from my site
 
   @user1 @web
-  Scenario: E009 - Como autor borro un published post
+  Scenario: E007 - Como autor elimino un published post
     Given I navigate to page2 "<GHOST_URL>"
     Given I login to Ghost with user2 "<USERNAME>" and password "<PASSWORD>"
-    And I set the screenshot id to "e009"
+    And I set the screenshot id to "e007"
     And I create and publish a post with title "<TITLE_DELETE_PUBLISHED_POST>" and body "<BODY_TEXT_POST>"
     When I click on the published post with title "<TITLE_DELETE_PUBLISHED_POST>"
     And I open the post settings sidebar
