@@ -23,7 +23,6 @@
     "kraken-node": "^1.0.24"
   },
   "devDependencies": {
-    "@cucumber/cucumber": "^11.2.0",
     "testcontainers": "^10.25.0"
   }
 }
