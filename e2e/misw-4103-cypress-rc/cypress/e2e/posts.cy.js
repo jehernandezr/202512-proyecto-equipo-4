@@ -1,8 +1,6 @@
 import {PostPage} from './pageObject/posts';
+import {AdminRegisterPage} from "./pageObject/AdminRegister";
 import {setScenarioId, takeStepScreenshot} from "../support/screenshot";
-
-
-const postsPage = new PostPage();
 
 describe('Posts', () => {
     const titleNewPost = "Title New Post [test]";
@@ -12,19 +10,37 @@ describe('Posts', () => {
     const titleEditPublishedPost = "Title Edit Published Post [test]";
     const bodyTextPost = 'Body Text Post [test]';
     const bodyEditTextPost = "Body Edit Text Post [test]";
+    let adminRegisterPage;
+    let postsPage;
+    let propertiesEnv;
 
-    beforeEach(() => {
-        cy.visit('http://localhost:2368/ghost/#/signin');
-        cy.get('#identification').type('equipo-4@email.com');
-        cy.get('#password').type('Uniandes123.');
-        cy.get('button.login').click();
-        cy.wait(1000);
-    })
+    beforeEach(function () {
+        cy.task("initContainer").then((url) => {
+            cy.log(`Container started with URL: ${url}`);
+            Cypress.env("ghostUrl", url);
+            adminRegisterPage = new AdminRegisterPage(url);
+            postsPage = new PostPage(url);
+        });
+        cy.fixture("example.json").then((propertiesEnv) => {
+            Cypress.env("propertiesEnv", propertiesEnv);
+        });
+    });
+
+    afterEach(function () {
+        cy.task("stopContainer");
+    });
 
     it('E006 - Como autor creo un nuevo post y lo publico', () => {
         setScenarioId('e006');
+        propertiesEnv = Cypress.env("propertiesEnv");
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
+        adminRegisterPage.setupAdminAccount(
+            propertiesEnv.ADMIN_NAME,
+            propertiesEnv.REGISTER_PAGE_SITE_NAME,
+            propertiesEnv.USERNAME,
+            propertiesEnv.PASSWORD
+        );
         // WHEN: I click on new post button
         postsPage.clickNewPost();
         takeStepScreenshot('stp1');
@@ -50,8 +66,15 @@ describe('Posts', () => {
 
     it('E007 - Como autor elimino un published post', () => {
         setScenarioId('e007');
+        propertiesEnv = Cypress.env("propertiesEnv");
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
+        adminRegisterPage.setupAdminAccount(
+            propertiesEnv.ADMIN_NAME,
+            propertiesEnv.REGISTER_PAGE_SITE_NAME,
+            propertiesEnv.USERNAME,
+            propertiesEnv.PASSWORD
+        );
         // AND: I create and publish a post
         postsPage.clickNewPost();
         takeStepScreenshot('stp1');
@@ -85,8 +108,15 @@ describe('Posts', () => {
 
     it('E008 - Como autor creo un draft post', () => {
         setScenarioId('e008');
+        propertiesEnv = Cypress.env("propertiesEnv");
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
+        adminRegisterPage.setupAdminAccount(
+            propertiesEnv.ADMIN_NAME,
+            propertiesEnv.REGISTER_PAGE_SITE_NAME,
+            propertiesEnv.USERNAME,
+            propertiesEnv.PASSWORD
+        );
         // WHEN: I click on new post button
         postsPage.clickNewPost();
         takeStepScreenshot('stp1');
@@ -104,8 +134,15 @@ describe('Posts', () => {
 
     it('E009 - Como autor elimino un draft post', () => {
         setScenarioId('e009');
+        propertiesEnv = Cypress.env("propertiesEnv");
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
+        adminRegisterPage.setupAdminAccount(
+            propertiesEnv.ADMIN_NAME,
+            propertiesEnv.REGISTER_PAGE_SITE_NAME,
+            propertiesEnv.USERNAME,
+            propertiesEnv.PASSWORD
+        );
         // AND: I create and publish a post
         postsPage.clickNewPost();
         takeStepScreenshot('stp1');
@@ -129,8 +166,15 @@ describe('Posts', () => {
 
     it('E010 - Como autor edito y republico un published post', () => {
         setScenarioId('e010');
+        propertiesEnv = Cypress.env("propertiesEnv");
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
+        adminRegisterPage.setupAdminAccount(
+            propertiesEnv.ADMIN_NAME,
+            propertiesEnv.REGISTER_PAGE_SITE_NAME,
+            propertiesEnv.USERNAME,
+            propertiesEnv.PASSWORD
+        );
         // AND: I create and publish a post
         postsPage.clickNewPost();
         takeStepScreenshot('stp1');
