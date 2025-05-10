@@ -1,5 +1,6 @@
 const { Given, When, Then } = require("@cucumber/cucumber");
 const AdminRegisterPage = require("../../../pageObject/AdminRegister");
+const { takeScreenshot } = require("../support/screenshot");
 const { randomString } = require("../support/utils");
 let expect;
 import("chai").then((chai) => {
@@ -13,6 +14,16 @@ Given(
     takeScreenshot(this);
   }
 );
+
+Given("I click on setup my account", async function () {
+  await new AdminRegisterPage(this.driver, this.apiUrl).clickSetupMyAccount();
+  takeScreenshot(this);
+});
+
+Given("I skip the invite", async function () {
+  await new AdminRegisterPage(this.driver, this.apiUrl).skipInvite();
+  takeScreenshot(this);
+});
 
 When("I click on create account", async function () {
   await new AdminRegisterPage(this.driver, this.apiUrl).clickCreateAccount();
@@ -52,8 +63,9 @@ Then(
       this.driver,
       this.apiUrl
     ).obtaintWelcomeMessage();
+    takeScreenshot(this);
 
-    expect(text).to.equal(`Welcome! It’s time to set up ${siteName}.`);
+    expect(text).to.equal(`Dashboard`);
   }
 );
 
@@ -63,6 +75,8 @@ Then("I should be able to logout", async function () {
   await isLoggedOut.waitForDisplayed({
     timeout: 30000,
   });
+  takeScreenshot(this);
+
   expect(isLoggedOut).to.exist;
 });
 
@@ -73,8 +87,8 @@ Then(
       username,
       password
     );
-
-    const isLoggedIn = await this.driver.$("a[data-test-nav='dashboard']");
+    takeScreenshot(this);
+    const isLoggedIn = await this.driver.$(".gh-canvas-header-content>h2");
     expect(isLoggedIn).to.exist;
   }
 );
@@ -101,15 +115,15 @@ When("I try to login with invalid credentials", async function () {
   takeScreenshot(this);
 });
 
-When(
-  "I see the error message {kraken-string}",
-  async function (errorMessage) {
-    const errorMessageElement = await this.driver.$("p.main-error");
-    await errorMessageElement.waitForDisplayed({ timeout: 1000 });
-    const text = await errorMessageElement.getText();
-    expect(text).to.have.string(errorMessage);
-  }
-);
+When("I see the error message {kraken-string}", async function (errorMessage) {
+  const errorMessageElement = await this.driver.$("p.main-error");
+  await errorMessageElement.waitForDisplayed({ timeout: 1000 });
+
+  takeScreenshot(this);
+
+  const text = await errorMessageElement.getText();
+  expect(text).to.have.string(errorMessage);
+});
 
 When(
   "I corrrect and enter the valid credentials {kraken-string} and {kraken-string}",
@@ -123,7 +137,9 @@ When(
 );
 
 Then("I should be logged in successfully", async function () {
-  const isLoggedIn = await this.driver.$("a[data-test-nav='dashboard']");
+  const isLoggedIn = await this.driver.$(".gh-canvas-header-content>h2");
   await isLoggedIn.waitForDisplayed({ timeout: 1000 });
+  takeScreenshot(this);
+
   expect(isLoggedIn).to.exist;
 });

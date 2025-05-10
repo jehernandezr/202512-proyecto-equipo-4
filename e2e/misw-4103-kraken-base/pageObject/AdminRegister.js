@@ -9,6 +9,18 @@ class AdminRegisterPage {
     await this.driver.pause(1000);
   }
 
+  async clickSetupMyAccount() {
+    const createAccountButton = await this.driver.$("a[href='#/setup/two/']");
+    await createAccountButton.waitForDisplayed({ timeout: 1000 });
+    await createAccountButton.click();
+  }
+
+  async skipInvite(){
+    const skipInviteButton = await this.driver.$("section>button[class='gh-flow-skip']");
+    await skipInviteButton.waitForDisplayed({ timeout: 1000 });
+    await skipInviteButton.click();
+  }
+
   async setupAdminAccount(fullName, blogName, email, password) {
     await this.goToAdminPage();
     await this.driver.pause(1000);
@@ -65,7 +77,7 @@ class AdminRegisterPage {
     await passwordInput.setValue(password);
   }
   async obtaintWelcomeMessage() {
-    const welcomeMessage = await this.driver.$(".gh-onboarding-header>p");
+    const welcomeMessage = await this.driver.$(".gh-canvas-header-content>h2");
     await welcomeMessage.waitForDisplayed({ timeout: 2000 });
     const text = await welcomeMessage.getText();
     return text;
@@ -84,7 +96,6 @@ class AdminRegisterPage {
   async logout() {
     await this.driver.pause(500);
 
-    await this.hideNewsNotification();
 
     const profileDivElement = await this.driver.$(
       ".gh-nav-bottom .gh-user-avatar"
@@ -99,11 +110,11 @@ class AdminRegisterPage {
   }
 
   async sigin(email, password) {
-    const emailInput = await this.driver.$("#identification");
+    const emailInput = await this.driver.$("input[name='identification']");
     await emailInput.waitForDisplayed({ timeout: 1000 });
     await emailInput.setValue(email);
 
-    const passwordInput = await this.driver.$("#password");
+    const passwordInput = await this.driver.$("input[name='password']");
     await passwordInput.waitForDisplayed({ timeout: 1000 });
     await passwordInput.setValue(password);
 
