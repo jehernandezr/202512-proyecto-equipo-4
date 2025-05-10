@@ -40,6 +40,8 @@ Then("I should see the member created date", async function () {
     .catch((err) => {
       error = err;
     });
+  takeScreenshot(this);
+
   expect(error).to.be.undefined;
 });
 
@@ -54,6 +56,7 @@ Then(
       .catch((err) => {
         error = err;
       });
+    takeScreenshot(this);
 
     expect(error).to.be.undefined;
   }
@@ -66,6 +69,7 @@ Given(
       name,
       email
     );
+    takeScreenshot(this);
   }
 );
 
@@ -77,6 +81,8 @@ Then(
     );
     await errorElement.waitForDisplayed({ timeout: 1000 });
     const errorText = await errorElement.getText();
+    takeScreenshot(this);
+
     expect(errorText).include(errorMessage);
   }
 );
@@ -95,6 +101,8 @@ Then(
       .catch((err) => {
         error = err;
       });
+    takeScreenshot(this);
+
     expect(error).to.be.undefined;
   }
 );
@@ -144,6 +152,7 @@ Then(
       .catch((err) => {
         error = err;
       });
+    takeScreenshot(this);
 
     expect(error).to.not.be.undefined;
     expect(error.message).to.include(

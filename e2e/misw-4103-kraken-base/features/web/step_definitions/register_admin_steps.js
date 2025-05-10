@@ -101,8 +101,8 @@ When("I try to login with invalid credentials", async function () {
   takeScreenshot(this);
 });
 
-Then(
-  "I should see the error message {kraken-string}",
+When(
+  "I see the error message {kraken-string}",
   async function (errorMessage) {
     const errorMessageElement = await this.driver.$("p.main-error");
     await errorMessageElement.waitForDisplayed({ timeout: 1000 });

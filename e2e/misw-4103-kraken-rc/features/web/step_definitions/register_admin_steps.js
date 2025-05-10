@@ -1,6 +1,7 @@
 const { Given, When, Then } = require("@cucumber/cucumber");
 const AdminRegisterPage = require("../../../pageObject/AdminRegister");
 const { randomString } = require("../support/utils");
+const { takeScreenshot } = require("../support/screenshot");
 let expect;
 import("chai").then((chai) => {
   expect = chai.expect;
@@ -52,6 +53,7 @@ Then(
       this.driver,
       this.apiUrl
     ).obtaintWelcomeMessage();
+    takeScreenshot(this);
 
     expect(text).to.equal(`Welcome! It’s time to set up ${siteName}.`);
   }
@@ -63,6 +65,8 @@ Then("I should be able to logout", async function () {
   await isLoggedOut.waitForDisplayed({
     timeout: 30000,
   });
+  takeScreenshot(this);
+
   expect(isLoggedOut).to.exist;
 });
 
@@ -73,6 +77,7 @@ Then(
       username,
       password
     );
+    takeScreenshot(this);
 
     const isLoggedIn = await this.driver.$("a[data-test-nav='dashboard']");
     expect(isLoggedIn).to.exist;
@@ -101,12 +106,14 @@ When("I try to login with invalid credentials", async function () {
   takeScreenshot(this);
 });
 
-Then(
-  "I should see the error message {kraken-string}",
+When(
+  "I see the error message {kraken-string}",
   async function (errorMessage) {
     const errorMessageElement = await this.driver.$("p.main-error");
     await errorMessageElement.waitForDisplayed({ timeout: 1000 });
     const text = await errorMessageElement.getText();
+    takeScreenshot(this);
+
     expect(text).to.have.string(errorMessage);
   }
 );
@@ -125,5 +132,7 @@ When(
 Then("I should be logged in successfully", async function () {
   const isLoggedIn = await this.driver.$("a[data-test-nav='dashboard']");
   await isLoggedIn.waitForDisplayed({ timeout: 1000 });
+  takeScreenshot(this);
+
   expect(isLoggedIn).to.exist;
 });
