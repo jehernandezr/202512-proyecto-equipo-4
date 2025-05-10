@@ -1,4 +1,7 @@
 export class TagPage {
+  constructor(url) {
+    this.url = url;
+  }
   goToTags() {
     cy.get('[data-test-nav="tags"]').click();
   }
