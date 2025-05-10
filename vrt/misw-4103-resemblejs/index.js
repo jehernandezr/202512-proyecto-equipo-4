@@ -73,21 +73,21 @@ async function generateReport() {
   <div class="btitle">
     <h2>Scenario: ${scenario} - ${step}</h2>
     <p class="data-line">Data: ${JSON.stringify({
-      isSameDimensions: data.isSameDimensions,
-      dimensionDifference: data.dimensionDifference,
-      rawMisMatchPercentage: data.rawMisMatchPercentage,
-      misMatchPercentage: data.misMatchPercentage,
-      diffBounds: data.diffBounds,
-      analysisTime: data.analysisTime
-    })}</p>
+                                isSameDimensions: data.isSameDimensions,
+                                dimensionDifference: data.dimensionDifference,
+                                rawMisMatchPercentage: data.rawMisMatchPercentage,
+                                misMatchPercentage: data.misMatchPercentage,
+                                diffBounds: data.diffBounds,
+                                analysisTime: data.analysisTime
+                            })}</p>
   </div>
   <div class="imgline">
     <div class="imgcontainer">
-      <span class="imgname">Reference</span>
+      <span class="imgname">Base</span>
       <img class="img2" src="${path.relative(outputDir, baseImgPath)}" />
     </div>
     <div class="imgcontainer">
-      <span class="imgname">Test</span>
+      <span class="imgname">Release Candidate</span>
       <img class="img2" src="${path.relative(outputDir, rcImgPath)}" />
     </div>
   </div>

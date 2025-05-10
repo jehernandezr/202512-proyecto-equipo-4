@@ -12,8 +12,6 @@ Feature: Create and Publish a new Post
     And I enter post title "<TITLE_NEW_POST>"
     And I enter post body "<BODY_TEXT_POST>"
     And I click on publish button
-    #And I click on continue to review
     And I confirm publish post
-    #And I close publish panel
     And I go to posts page
     Then I should see that the post title is "<TITLE_NEW_POST>" and status is Published

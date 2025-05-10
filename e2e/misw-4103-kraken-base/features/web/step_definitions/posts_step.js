@@ -92,6 +92,7 @@ When("I click on continue to review", async function () {
 
 When("I confirm publish post", async function () {
     await new PostPage(this.driver).confirmPublish();
+    await takeScreenshot(this);
 });
 
 When("I close publish panel", async function () {
@@ -145,7 +146,6 @@ When("I click on update button", async function () {
 
 When("I go to posts page", async function () {
     await new PostPage(this.driver).goToPostsPage(this.apiUrl);
-    await takeScreenshot(this);
 });
 
 When("I click on back to posts", async function () {

@@ -120,6 +120,7 @@ class PostPage {
                 const statusText = await statusEl.getText();
                 if (titleText.trim() === title && statusText.trim().toLowerCase() === 'published') {
                     await titleEl.click();
+                    await this.driver.pause(500);
                     return;
                 }
             }
