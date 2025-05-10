@@ -10,15 +10,18 @@ Given(
   "I navigate to page Admin panel and is the first time i open the page",
   async function () {
     await new AdminRegisterPage(this.driver, this.apiUrl).goToAdminPage();
+    takeScreenshot(this);
   }
 );
 
 When("I click on create account", async function () {
   await new AdminRegisterPage(this.driver, this.apiUrl).clickCreateAccount();
+  takeScreenshot(this);
 });
 
 When("I enter my name {kraken-string}", async function (fullName) {
   await new AdminRegisterPage(this.driver, this.apiUrl).enterFullName(fullName);
+  takeScreenshot(this);
 });
 
 When(
@@ -27,15 +30,18 @@ When(
     await new AdminRegisterPage(this.driver, this.apiUrl).enterBlogName(
       blogName
     );
+    takeScreenshot(this);
   }
 );
 
 When("I enter email {kraken-string}", async function (email) {
   await new AdminRegisterPage(this.driver, this.apiUrl).enterEmail(email);
+  takeScreenshot(this);
 });
 
 When("I enter a password {kraken-string}", async function (password) {
   await new AdminRegisterPage(this.driver, this.apiUrl).enterPassword(password);
+  takeScreenshot(this);
 });
 
 Then(
@@ -83,6 +89,7 @@ Given("I am a registered admin", async function () {
 
   await new AdminRegisterPage(this.driver, this.apiUrl).logout();
   await new AdminRegisterPage(this.driver, this.apiUrl).goToAdminPage();
+  takeScreenshot(this);
 });
 
 When("I try to login with invalid credentials", async function () {
@@ -91,6 +98,7 @@ When("I try to login with invalid credentials", async function () {
     `${randomString(10)}@yopmail.com`,
     randomString(10)
   );
+  takeScreenshot(this);
 });
 
 Then(
@@ -110,6 +118,7 @@ When(
       username,
       password
     );
+    takeScreenshot(this);
   }
 );
 

@@ -1,6 +1,7 @@
 const { Given, When, Then } = require("@cucumber/cucumber");
 const { randomString } = require("../support/utils");
 const MemberPage = require("../../../pageObject/Member");
+const { takeScreenshot } = require("../support/screenshot");
 let expect;
 import("chai").then((chai) => {
   expect = chai.expect;
@@ -8,10 +9,12 @@ import("chai").then((chai) => {
 
 When("I click on the members menu", async function () {
   await new MemberPage(this.driver, this.apiUrl).goToMemberPage();
+  takeScreenshot(this);
 });
 
 When("I click on the create new member button", async function () {
   await new MemberPage(this.driver, this.apiUrl).clickCreateNewMemberButton();
+  takeScreenshot(this);
 });
 
 When(
@@ -21,11 +24,13 @@ When(
     await new MemberPage(this.driver, this.apiUrl).enterMemberEmail(email);
 
     await this.driver.pause(1000);
+    takeScreenshot(this);
   }
 );
 
 When("I click on the save button", async function () {
   await new MemberPage(this.driver, this.apiUrl).saveMember();
+  takeScreenshot(this);
 });
 
 Then("I should see the member created date", async function () {
@@ -106,6 +111,8 @@ When(
       throw new Error(`Member with email ${email} not found`);
     }
 
+    takeScreenshot(this);
+
     await selectedMember.click();
   }
 );
@@ -113,15 +120,18 @@ When(
 When("I change the member name to {kraken-string}", async function (name) {
   await new MemberPage(this.driver, this.apiUrl).enterMemberName(name);
   await this.driver.pause(500);
+  takeScreenshot(this);
 });
 
 When("I click on the settings button of the member", async function () {
   await new MemberPage(this.driver, this.apiUrl).selectMemberActions();
+  takeScreenshot(this);
 });
 
 When("I delete the member", async function () {
   await new MemberPage(this.driver, this.apiUrl).deleteMember();
   await this.driver.pause(1000);
+  takeScreenshot(this);
 });
 
 Then(

@@ -3,6 +3,7 @@ Feature: Create a Member Validations
   @user1 @web @requiresRegisterAndLogin
   Scenario: E014 - Intentar Crear un nuevo Miembro con correo repetido luego de logearse
     Given I navigate to page as loged admin
+    And I set the screenshot id to "e014"
     And I wait for 1 seconds
     And I have a member with name "<MEMBER_NAME>" and email "<MEMBER_EMAIL>"
     When I click on the create new member button
