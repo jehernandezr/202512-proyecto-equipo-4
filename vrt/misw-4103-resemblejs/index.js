@@ -14,11 +14,11 @@ async function generateReport() {
     let html = `
   <html>
     <head>
-      <title>Manual VRT Report</title>
+      <title>Resemble.js</title>
       <link href="index.css" type="text/css" rel="stylesheet">
     </head>
     <body>
-      <h1>Manual Visual Regression Report</h1>
+      <h1>Resemble.js VRT Report</h1>
   `;
 
     const comparisons = [];
@@ -46,7 +46,7 @@ async function generateReport() {
             const rcExists = fs.existsSync(rcImgPath);
 
             let stepHtml = `
-      <div class="step">
+      <div class="step-missing">
         <div class="side-by-side">
           <div><strong>Base</strong><br>${
                 baseExists ? `<img src="${path.relative(outputDir, baseImgPath)}" />` : 'Missing base image'
@@ -69,7 +69,7 @@ async function generateReport() {
                             fs.writeFileSync(diffImgPath, data.getBuffer());
 
                             stepHtml = `
-<div class="browser" id="${scenario}-${step}">
+<div class="step" id="${scenario}-${step}">
   <div class="btitle">
     <h2>Scenario: ${scenario} - ${step}</h2>
     <p class="data-line">Data: ${JSON.stringify({

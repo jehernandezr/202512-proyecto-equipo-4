@@ -1,4 +1,4 @@
-.browser {
+.step {
     position: relative;
     margin: 5px auto;
     padding: 10px 30px;
@@ -44,4 +44,18 @@
 }
 .imgfull{
     width:100%
+}
+
+body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.scenario {
+    text-align: center;
 }
