@@ -1,4 +1,4 @@
-# Proyecto Base: Pruebas End to End con Kraken
+# Proyecto: Pruebas End to End con Kraken Version Release Candidate (rc)
 
 ## ¿Qué es Kraken-Node?
 
@@ -85,7 +85,7 @@ npm install
 ## Luego navega al subdirectorio de Kraken:
 
 ```bash
-cd e2e/misw-4103-kraken
+cd e2e/misw-4103-kraken-rc
 ```
 
 
