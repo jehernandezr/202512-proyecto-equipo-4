@@ -102,7 +102,6 @@ Given("I am a registered admin", async function () {
 
   await new AdminRegisterPage(this.driver, this.apiUrl).logout();
   await new AdminRegisterPage(this.driver, this.apiUrl).goToAdminPage();
-  takeScreenshot(this);
 });
 
 When("I try to login with invalid credentials", async function () {
