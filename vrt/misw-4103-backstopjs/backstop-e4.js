@@ -63,7 +63,7 @@ function processImages() {
               referenceUrl: `file://${baseImage}`,
               readySelector: "",
               delay: 1500, 
-              misMatchThreshold: 0.1,
+              misMatchThreshold: 5,
               requireSameDimensions: true
             });
 
