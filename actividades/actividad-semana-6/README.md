@@ -87,7 +87,7 @@ Las diferencias identificadas no corresponden a errores ni regresiones, sino que
 - Ajustes de espaciado y comportamiento dinámico
 - Reducción del número de clics necesarios para completar tareas
 
-Sin embargo, en la sección ["Issues"](https://github.com/Uniandes-MISW4103/202512-proyecto-equipo-4/issues) de este repositorio, se registraron algunos de los cambios que a consideración del equipo de pruebas representaron una regresión del sistema.
+Sin embargo, en la sección ["Issues"](https://github.com/Uniandes-MISW4103/202512-proyecto-equipo-4/issues) de este repositorio, se registraron algunos de los cambios que a consideración del equipo de pruebas representaron un cambio visual representativo del sistema debido a la lejania entre las versiones (v4.5 y v5.115).
 
 Finalmente, cabe mencionar que el ejercicio **confirma la utilidad de las pruebas de regresión visual** como mecanismo de validación ante saltos grandes de versión.
 
