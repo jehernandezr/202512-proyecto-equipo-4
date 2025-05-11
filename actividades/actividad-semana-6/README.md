@@ -50,7 +50,7 @@
 
 ### Listado de Escenarios
 
-| ID   | ID Funcionalidad  | Descripción                                                                                        | base | rc  |
+| ID   | ID Funcionalidad  | Descripción                                                                                        | Base | RC  |
 |------|-------------------|----------------------------------------------------------------------------------------------------|:----:|:---:|
 | E001 | F001              | Crear un nuevo tag desde la vista de administración.                                               |  x   |  x  |
 | E002 | F001              | Editar el nombre, color y descripción de un tag previamente creado.                                |      |  x  |
