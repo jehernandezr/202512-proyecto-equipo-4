@@ -11,129 +11,57 @@
   "onReadyScript": "puppet/onReady.js",
   "scenarios": [
     {
-      "label": "e006 - Paso 1",
-      "url": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e006/e006-stp1.png",
-      "referenceUrl": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e006/e006-stp1.png",
+      "label": "e014 - Paso 1",
+      "url": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e014/e014-stp1.png",
+      "referenceUrl": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e014/e014-stp1.png",
       "readySelector": "",
       "delay": 1500,
-      "misMatchThreshold": 5,
+      "misMatchThreshold": 0.1,
       "requireSameDimensions": true
     },
     {
-      "label": "e006 - Paso 2",
-      "url": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e006/e006-stp2.png",
-      "referenceUrl": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e006/e006-stp2.png",
+      "label": "e014 - Paso 2",
+      "url": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e014/e014-stp2.png",
+      "referenceUrl": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e014/e014-stp2.png",
       "readySelector": "",
       "delay": 1500,
-      "misMatchThreshold": 5,
+      "misMatchThreshold": 0.1,
       "requireSameDimensions": true
     },
     {
-      "label": "e006 - Paso 3",
-      "url": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e006/e006-stp3.png",
-      "referenceUrl": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e006/e006-stp3.png",
+      "label": "e014 - Paso 3",
+      "url": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e014/e014-stp3.png",
+      "referenceUrl": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e014/e014-stp3.png",
       "readySelector": "",
       "delay": 1500,
-      "misMatchThreshold": 5,
+      "misMatchThreshold": 0.1,
       "requireSameDimensions": true
     },
     {
-      "label": "e006 - Paso 4",
-      "url": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e006/e006-stp4.png",
-      "referenceUrl": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e006/e006-stp4.png",
+      "label": "e014 - Paso 4",
+      "url": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e014/e014-stp4.png",
+      "referenceUrl": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e014/e014-stp4.png",
       "readySelector": "",
       "delay": 1500,
-      "misMatchThreshold": 5,
+      "misMatchThreshold": 0.1,
       "requireSameDimensions": true
     },
     {
-      "label": "e006 - Paso 5",
-      "url": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e006/e006-stp5.png",
-      "referenceUrl": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e006/e006-stp5.png",
+      "label": "e014 - Paso 5",
+      "url": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e014/e014-stp5.png",
+      "referenceUrl": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e014/e014-stp5.png",
       "readySelector": "",
       "delay": 1500,
-      "misMatchThreshold": 5,
+      "misMatchThreshold": 0.1,
       "requireSameDimensions": true
     },
     {
-      "label": "e007 - Paso 1",
-      "url": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e007/e007-stp1.png",
-      "referenceUrl": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e007/e007-stp1.png",
+      "label": "e014 - Paso 6",
+      "url": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e014/e014-stp6.png",
+      "referenceUrl": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e014/e014-stp6.png",
       "readySelector": "",
       "delay": 1500,
-      "misMatchThreshold": 5,
-      "requireSameDimensions": true
-    },
-    {
-      "label": "e007 - Paso 2",
-      "url": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e007/e007-stp2.png",
-      "referenceUrl": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e007/e007-stp2.png",
-      "readySelector": "",
-      "delay": 1500,
-      "misMatchThreshold": 5,
-      "requireSameDimensions": true
-    },
-    {
-      "label": "e007 - Paso 3",
-      "url": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e007/e007-stp3.png",
-      "referenceUrl": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e007/e007-stp3.png",
-      "readySelector": "",
-      "delay": 1500,
-      "misMatchThreshold": 5,
-      "requireSameDimensions": true
-    },
-    {
-      "label": "e007 - Paso 4",
-      "url": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e007/e007-stp4.png",
-      "referenceUrl": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e007/e007-stp4.png",
-      "readySelector": "",
-      "delay": 1500,
-      "misMatchThreshold": 5,
-      "requireSameDimensions": true
-    },
-    {
-      "label": "e007 - Paso 5",
-      "url": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e007/e007-stp5.png",
-      "referenceUrl": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e007/e007-stp5.png",
-      "readySelector": "",
-      "delay": 1500,
-      "misMatchThreshold": 5,
-      "requireSameDimensions": true
-    },
-    {
-      "label": "e007 - Paso 6",
-      "url": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e007/e007-stp6.png",
-      "referenceUrl": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e007/e007-stp6.png",
-      "readySelector": "",
-      "delay": 1500,
-      "misMatchThreshold": 5,
-      "requireSameDimensions": true
-    },
-    {
-      "label": "e007 - Paso 7",
-      "url": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e007/e007-stp7.png",
-      "referenceUrl": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e007/e007-stp7.png",
-      "readySelector": "",
-      "delay": 1500,
-      "misMatchThreshold": 5,
-      "requireSameDimensions": true
-    },
-    {
-      "label": "e007 - Paso 8",
-      "url": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e007/e007-stp8.png",
-      "referenceUrl": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e007/e007-stp8.png",
-      "readySelector": "",
-      "delay": 1500,
-      "misMatchThreshold": 5,
-      "requireSameDimensions": true
-    },
-    {
-      "label": "e007 - Paso 9",
-      "url": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e007/e007-stp9.png",
-      "referenceUrl": "file:///Users/ferparrav/Library/CloudStorage/OneDrive-Universidaddelosandes/Programming Projects/Ghost/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e007/e007-stp9.png",
-      "readySelector": "",
-      "delay": 1500,
-      "misMatchThreshold": 5,
+      "misMatchThreshold": 0.1,
       "requireSameDimensions": true
     }
   ],
