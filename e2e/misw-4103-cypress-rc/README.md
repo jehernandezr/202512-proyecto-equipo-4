@@ -41,13 +41,13 @@ Puedes ejecutar las pruebas en modo headless o con interfaz gráfica del navegad
 - Para ejecutar las pruebas en modo headless:
 
     ```bash
-    npm test
+    npx -w misw-4103-cypress-rc cypress run 
     ```
 
 - Para ejecutar las pruebas con interfaz gráfica:
 
     ```bash
-    npm run test:ui
+    npx -w misw-4103-cypress-rc cypress run --headed
     ```
 
 ## Configuración
@@ -176,4 +176,26 @@ Se implementaron dos funciones auxiliares en `cypress/support/screenshot.js` :
     tagPage.verifyTagExists(tagName);
     takeStepScreenshot("stp5");
   });
+  ```
+
+- Se agrega tambien un cambio en las rutas de las carpetas sobre el cypress.config.json ya que cuando este toma el screenshot lo guarda en una carpeta con nombre del spec
+  ```js
+    e2e: {
+        setupNodeEvents(on,config) {
+        ...
+        on("after:screenshot", (details) => {
+        const oldPath = details.path;
+        const newFilename = `${details.name}.png`;
+        // config.screenshotsFolder defaults to "cypress/screenshots"
+        const newPath = path.join(config.screenshotsFolder, newFilename);
+        fs.mkdirSync(path.dirname(newPath), { recursive: true });
+        return new Promise((resolve, reject) => {
+          fs.rename(oldPath, newPath, (err) => {
+            if (err) return reject(err);
+            resolve({ path: newPath });
+          });
+        });
+      });
+      },
+  }
   ```
