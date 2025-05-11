@@ -1,6 +1,7 @@
 class PostPage {
-    constructor(driver) {
+    constructor(driver,apiUrl) {
         this.driver = driver;
+        this.apiUrl = apiUrl;
     }
 
     async clickNewPostButton() {
@@ -64,8 +65,8 @@ class PostPage {
         await this.driver.pause(500);
     }
 
-    async goToPostsPage(apiUrl) {
-        await this.driver.url(`http://localhost:3000/ghost/#/posts`);
+    async goToPostsPage() {
+        await this.driver.url(`${this.apiUrl}/ghost/#/posts`);
         await this.driver.pause(500);
     }
 

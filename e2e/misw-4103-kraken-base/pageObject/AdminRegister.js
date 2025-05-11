@@ -36,7 +36,7 @@ class AdminRegisterPage {
     // Wait for the create account button to be clickable
 
     await this.clickCreateAccount();
-    await this.driver.pause(500);
+    await this.driver.pause(1500);
     await this.skipInvite();
     await this.driver.pause(500);
     await this.clickSkipOnboarding();

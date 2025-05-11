@@ -25,7 +25,7 @@ Before(async function () {
     },
   };
 
-  this.deviceClient = new WebClient("chrome", null, this.userId);
+  this.deviceClient = new WebClient("chrome", headless, this.userId);
   this.driver = await this.deviceClient.startKrakenForUserId(this.userId);
 });
 

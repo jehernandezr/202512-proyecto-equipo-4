@@ -3,10 +3,9 @@ Feature: Create and Publish a new Post
   I want to create and publish a post in Ghost
   So that it appears publicly on my site
 
-  @user1 @web
+  @user1 @web @requiresRegisterAndLogin
   Scenario: E006 - Como autor creo un nuevo post y lo publico
-    Given I navigate to page2 "<GHOST_URL>"
-    Given I login to Ghost with user2 "<USERNAME>" and password "<PASSWORD>"
+    Given I navigate to page as loged admin
     And I set the screenshot id to "e006"
     When I click on new post button
     And I enter post title "<TITLE_NEW_POST>"
