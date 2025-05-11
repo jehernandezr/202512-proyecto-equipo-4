@@ -36,7 +36,7 @@ class MemberPage {
   }
 
   async saveMember() {
-    const saveButton = await this.driver.$('button[data-test-button="save"]');
+    const saveButton = await this.driver.$('section[class="view-actions"]>button[type="button"');
     await saveButton.waitForDisplayed({ timeout: 1000 });
     await saveButton.click();
   }
@@ -55,7 +55,7 @@ class MemberPage {
 
   async assertMemberCreatedAfterSave() {
     const memberCreatedDate = await this.driver.$(
-      "section.gh-member-details .gh-member-details-attribution>p"
+      "section.gh-main-section p[class='nudge-bottom--2']"
     );
     await memberCreatedDate.waitForDisplayed({ timeout: 1000 });
     await this.driver.pause(1000);

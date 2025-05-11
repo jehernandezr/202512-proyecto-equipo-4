@@ -95,6 +95,7 @@ Then(
     await this.driver.pause(1000);
     await new MemberPage(this.driver, this.apiUrl).saveMember();
     await this.driver.pause(1000);
+    takeScreenshot(this);
     let error;
     await new MemberPage(this.driver, this.apiUrl)
       .assertMemberCreatedAfterSave()

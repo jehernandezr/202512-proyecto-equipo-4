@@ -40,6 +40,7 @@ Then("I should see the member created date", async function () {
     .catch((err) => {
       error = err;
     });
+  takeScreenshot(this);
   expect(error).to.be.undefined;
 });
 
@@ -54,7 +55,7 @@ Then(
       .catch((err) => {
         error = err;
       });
-
+    takeScreenshot(this);
     expect(error).to.be.undefined;
   }
 );
@@ -66,6 +67,7 @@ Given(
       name,
       email
     );
+    takeScreenshot(this);
   }
 );
 
@@ -73,9 +75,10 @@ Then(
   "I should see the error message for the email {kraken-string}",
   async function (errorMessage) {
     const errorElement = await this.driver.$(
-      '.gh-cp-member-email-name input[name="email"]+p'
+      'aside>article[class~="gh-alert-red"]>.gh-alert-content'
     );
     await errorElement.waitForDisplayed({ timeout: 1000 });
+    takeScreenshot(this);
     const errorText = await errorElement.getText();
     expect(errorText).include(errorMessage);
   }
@@ -89,6 +92,7 @@ Then(
     await this.driver.pause(1000);
     await new MemberPage(this.driver, this.apiUrl).saveMember();
     await this.driver.pause(1000);
+    takeScreenshot(this);
     let error;
     await new MemberPage(this.driver, this.apiUrl)
       .assertMemberCreatedAfterSave()
@@ -106,12 +110,11 @@ When(
       this.driver,
       this.apiUrl
     ).getMemberFromList(email);
+    takeScreenshot(this);
 
     if (!selectedMember) {
       throw new Error(`Member with email ${email} not found`);
     }
-
-    takeScreenshot(this);
 
     await selectedMember.click();
   }
@@ -144,6 +147,8 @@ Then(
       .catch((err) => {
         error = err;
       });
+
+    takeScreenshot(this);
 
     expect(error).to.not.be.undefined;
     expect(error.message).to.include(

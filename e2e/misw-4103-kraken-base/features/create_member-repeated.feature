@@ -10,7 +10,7 @@ Feature: Create a Member Validations
     And I Write the memer name "<MEMBER_NAME>" and email "<MEMBER_EMAIL>"
     And I click on the save button
     And I wait for 1 seconds
-    Then I should see the error message for the email "Member already exists."
+    Then I should see the error message for the email "Member already exists"
     And I should see be able to change the email and create a new member
     
 
