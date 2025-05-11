@@ -33,8 +33,19 @@ Este repositorio cuenta con la configuración base de Backstop para la automatiz
 
 ### Paso 1: Instala las dependencias necesarias utilizando npm (desde la raíz del proyecto):
 
+- Primero se deben correr las pruebase de kraken tanto para la version BASE como para la version RELEASE CANDIDATE (rc)
 ```bash
-npm install
+npx -w misw-4103-cypress-rc cypress run  
+```
+
+```bash
+npx -w misw-4103-cypress-base cypress run  
+```
+
+- Luego si generar el reporte
+  
+```bash
+npm -w misw-4103-backstopjs run generate
 ```
 
 ### Paso 2: Generar archivo backstop.js con los escenarios automáticamente
