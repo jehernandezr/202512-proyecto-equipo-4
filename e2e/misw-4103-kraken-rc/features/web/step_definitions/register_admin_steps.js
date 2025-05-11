@@ -11,7 +11,6 @@ Given(
   "I navigate to page Admin panel and is the first time i open the page",
   async function () {
     await new AdminRegisterPage(this.driver, this.apiUrl).goToAdminPage();
-    takeScreenshot(this);
   }
 );
 
