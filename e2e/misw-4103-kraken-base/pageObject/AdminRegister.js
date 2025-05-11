@@ -24,6 +24,7 @@ class AdminRegisterPage {
   async setupAdminAccount(fullName, blogName, email, password) {
     await this.goToAdminPage();
     await this.driver.pause(1000);
+    await this.clickSetupMyAccount();
     await this.enterBlogName(blogName);
     await this.driver.pause(500);
     await this.enterFullName(fullName);
@@ -36,9 +37,9 @@ class AdminRegisterPage {
 
     await this.clickCreateAccount();
     await this.driver.pause(500);
-    await this.clickSkipOnboarding();
+    await this.skipInvite();
     await this.driver.pause(500);
-    await this.hideNewsNotification();
+    await this.clickSkipOnboarding();
     await this.driver.pause(500);
   }
 
@@ -52,9 +53,16 @@ class AdminRegisterPage {
 
   async clickSkipOnboarding() {
     await this.driver.pause(1000);
-    const skipOnboardingButton = await this.driver.$("#ob-skip");
+    const optionButtonDiss = await this.driver.$(".gh-dashboard-dismiss>button[role='button']");
+    await optionButtonDiss.waitForDisplayed({ timeout: 1000 });
+    await optionButtonDiss.click();
+
+    const skipOnboardingButton = await this.driver.$('.gh-dashboard-dismiss>.dropdown>button');
     await skipOnboardingButton.waitForDisplayed({ timeout: 1000 });
     await skipOnboardingButton.click();
+    await this.driver.pause(1000);
+
+
   }
 
   async enterFullName(fullName) {
