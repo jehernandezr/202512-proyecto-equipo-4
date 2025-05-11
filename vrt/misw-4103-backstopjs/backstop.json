@@ -1,5 +1,5 @@
 {
-  "id": "backstop_default",
+  "id": "backstop",
   "viewports": [
     {
       "label": "desktop",
@@ -9,62 +9,7 @@
   ],
   "onBeforeScript": "puppet/onBefore.js",
   "onReadyScript": "puppet/onReady.js",
-  "scenarios": [
-    {
-      "label": "e014 - Paso 1",
-      "url": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e014/e014-stp1.png",
-      "referenceUrl": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e014/e014-stp1.png",
-      "readySelector": "",
-      "delay": 1500,
-      "misMatchThreshold": 0.1,
-      "requireSameDimensions": true
-    },
-    {
-      "label": "e014 - Paso 2",
-      "url": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e014/e014-stp2.png",
-      "referenceUrl": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e014/e014-stp2.png",
-      "readySelector": "",
-      "delay": 1500,
-      "misMatchThreshold": 0.1,
-      "requireSameDimensions": true
-    },
-    {
-      "label": "e014 - Paso 3",
-      "url": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e014/e014-stp3.png",
-      "referenceUrl": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e014/e014-stp3.png",
-      "readySelector": "",
-      "delay": 1500,
-      "misMatchThreshold": 0.1,
-      "requireSameDimensions": true
-    },
-    {
-      "label": "e014 - Paso 4",
-      "url": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e014/e014-stp4.png",
-      "referenceUrl": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e014/e014-stp4.png",
-      "readySelector": "",
-      "delay": 1500,
-      "misMatchThreshold": 0.1,
-      "requireSameDimensions": true
-    },
-    {
-      "label": "e014 - Paso 5",
-      "url": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e014/e014-stp5.png",
-      "referenceUrl": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e014/e014-stp5.png",
-      "readySelector": "",
-      "delay": 1500,
-      "misMatchThreshold": 0.1,
-      "requireSameDimensions": true
-    },
-    {
-      "label": "e014 - Paso 6",
-      "url": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-rc/cypress/screenshots/manual-screenshots/e014/e014-stp6.png",
-      "referenceUrl": "file:///Users/jonatan/Documents/uniandes/Maestria/pruebasAutomatizadas/202512-proyecto-equipo-4/e2e/misw-4103-cypress-base/cypress/screenshots/manual-screenshots/e014/e014-stp6.png",
-      "readySelector": "",
-      "delay": 1500,
-      "misMatchThreshold": 0.1,
-      "requireSameDimensions": true
-    }
-  ],
+  "scenarios": [],
   "paths": {
     "bitmaps_reference": "backstop_data/bitmaps_reference",
     "bitmaps_test": "backstop_data/bitmaps_test",
