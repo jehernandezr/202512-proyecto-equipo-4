@@ -68,12 +68,12 @@ class MemberPage {
 
   async getMembersList() {
     const elemetTable = await this.driver.$(
-      'section div[data-test-table="members"]>table>tbody'
+      'section[class="content-list"]>ol.members-list'
     );
 
     await elemetTable.waitForDisplayed({ timeout: 1000 });
 
-    const listMemembers = await elemetTable.$$("tr");
+    const listMemembers = await elemetTable.$$('li.gh-members-list-item');
 
     return listMemembers;
   }
@@ -83,7 +83,7 @@ class MemberPage {
 
     let selectedMember = null;
     for (const element of existingMembers) {
-      const memberDetail = await element.$('a[data-test-table-data="details"]');
+      const memberDetail = await element.$('a.gh-members-list-basic');
 
       const memberEmail = await memberDetail.$("p").getText();
 

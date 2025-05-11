@@ -89,22 +89,22 @@ export class MembersPage {
 
   getMembersList() {
     return cy
-      .get('section div[data-test-table="members"]>table>tbody')
+      .get('section[class="content-list"]>ol.members-list')
       .should("be.visible")
-      .find("tr");
+      .find("li.gh-members-list-item");
   }
 
   getMemberFromList(name, email) {
     return this.getMembersList().filter((_, row) => {
       const exitsByEmail =
         Cypress.$(row)
-          .find('a[data-test-table-data="details"] p')
+          .find('a.gh-members-list-basic p')
           .text()
           .trim() === email;
 
       const existsByName =
         Cypress.$(row)
-          .find('a[data-test-table-data="details"] h3')
+          .find('a.gh-members-list-basic h3')
           .text()
           .trim() === name;
 

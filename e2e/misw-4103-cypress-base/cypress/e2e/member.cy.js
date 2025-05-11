@@ -68,4 +68,42 @@ describe("Member", () => {
     mememberPage.saveMember();
     takeStepScreenshot("stp6");
   });
+
+  it("E015 - Editar la informacion de un Miembro luego de tener +1 miembro creado haciendo filtro por el nombre", function () {
+    propertiesEnv = Cypress.env("propertiesEnv");
+    setScenarioId("e015");
+
+    // Given I navigate to page as loged admin
+    // And I wait for 1 seconds
+    adminRegisterPage.setupAdminAccount(
+      propertiesEnv.ADMIN_NAME,
+      propertiesEnv.REGISTER_PAGE_SITE_NAME,
+      propertiesEnv.USERNAME,
+      propertiesEnv.PASSWORD
+    );
+
+    // And I have a member with name "<MEMBER_NAME>" and email "<MEMBER_EMAIL>"
+    mememberPage.createFullMember(
+      propertiesEnv.MEMBER_NAME,
+      propertiesEnv.MEMBER_EMAIL
+    );
+    takeStepScreenshot("stp1");
+    // When I want to edit the member with email "<MEMBER_EMAIL>"
+    mememberPage.getMemberFromList(null, propertiesEnv.MEMBER_EMAIL).click();
+    takeStepScreenshot("stp2");
+    // And I wait for 1 seconds
+    // And I change the member name to "<MEMBER_NAME_EDITED>"
+    mememberPage.enterMemberName(propertiesEnv.MEMBER_NAME_EDITED);
+    takeStepScreenshot("stp3");
+    // And I click on the save button
+    mememberPage.saveMember();
+    takeStepScreenshot("stp4");
+    // Then I should see name "<MEMBER_NAME_EDITED>" and email "<MEMBER_EMAIL>" in the members list
+    mememberPage.goToMemberPage();
+    mememberPage.assertMemberOnList(
+      propertiesEnv.MEMBER_NAME_EDITED,
+      propertiesEnv.MEMBER_EMAIL
+    );
+    takeStepScreenshot("stp5");
+  });
 });
