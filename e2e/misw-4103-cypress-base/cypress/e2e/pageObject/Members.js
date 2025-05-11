@@ -15,20 +15,55 @@ export class MembersPage {
   }
 
   enterMemberName(name) {
-    cy.get('.gh-cp-member-email-name input[name="name"]').clear();
-    cy.get('.gh-cp-member-email-name input[name="name"]').type(name);
+    cy.scrollTo("center", { ensureScrollable: false });
+
+    cy.get('.gh-cp-member-email-name input[name="name"]')
+      .scrollIntoView({
+        block: "start",
+        offset: { top: -300, left: 0 },
+        ensureScrollable: false,
+      })
+      .should("be.visible")
+      .clear({ force: true });
+
+    cy.get('.gh-cp-member-email-name input[name="name"]')
+      .scrollIntoView({
+        block: "start",
+        offset: { top: -300, left: 0 },
+        ensureScrollable: false,
+      })
+      .should("be.visible")
+      .type(name, { force: true });
+
     cy.wait(100);
   }
 
   enterMemberEmail(email) {
-    cy.get('.gh-cp-member-email-name input[name="email"]').clear();
+    cy.scrollTo("center", { ensureScrollable: false });
 
-    cy.get('.gh-cp-member-email-name input[name="email"]').type(email);
+    cy.get('.gh-cp-member-email-name input[name="email"]')
+      .scrollIntoView({
+        block: "start",
+        offset: { top: -300, left: 0 },
+        ensureScrollable: false,
+      })
+      .should("be.visible")
+      .clear({ force: true });
+
+    cy.get('.gh-cp-member-email-name input[name="email"]')
+      .scrollIntoView({
+        block: "start",
+        offset: { top: -300, left: 0 },
+        ensureScrollable: false,
+      })
+      .should("be.visible")
+      .type(email, { force: true });
+
     cy.wait(100);
   }
 
   saveMember() {
-    cy.get('button[data-test-button="save"]').click();
+    cy.get('section[class="view-actions"]>button[type="button"').click();
     cy.wait(1000);
   }
 
@@ -80,7 +115,6 @@ export class MembersPage {
   }
 
   selectMemberActions() {
-  
     cy.get('button[data-test-button="member-actions"]').click();
   }
 
@@ -98,12 +132,11 @@ export class MembersPage {
 
     const selectedMember = this.getMemberFromList(name, email);
 
-
     selectedMember.should("have.length", 1);
   }
 
   assertMemberRepeated(error) {
-    cy.get('.gh-cp-member-email-name input[name="email"]+p').should(
+    cy.get('aside>article[class~="gh-alert-red"]>.gh-alert-content').should(
       "contain",
       error
     );

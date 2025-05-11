@@ -11,6 +11,8 @@ export class AdminRegisterPage {
   setupAdminAccount(fullName, blogName, email, password) {
     this.goToAdminPage();
     cy.wait(1000);
+    this.clickSetupMyAccount();
+    cy.wait(1000);
     this.enterBlogName(blogName);
     cy.wait(500);
     this.enterFullName(fullName);
@@ -23,10 +25,18 @@ export class AdminRegisterPage {
 
     this.clickCreateAccount();
     cy.wait(500);
+    this.skipInvite();
     this.clickSkipOnboarding();
     cy.wait(500);
-    this.hideNewsNotification();
-    cy.wait(500);
+  }
+
+  clickSetupMyAccount() {
+    cy.get("section>a[href='#/setup/two/']").click();
+    cy.wait(1000);
+  }
+  skipInvite() {
+    cy.get("section>button[class='gh-flow-skip']").click();
+    cy.wait(1000);
   }
 
   clickCreateAccount() {
@@ -36,7 +46,10 @@ export class AdminRegisterPage {
 
   clickSkipOnboarding() {
     cy.wait(1000);
-    cy.get("#ob-skip").click();
+    cy.get(".gh-dashboard-dismiss>button[role='button']").click();
+    cy.wait(1000);
+    cy.get(".gh-dashboard-dismiss>.dropdown>button").click();
+    cy.wait(1000);
   }
 
   enterFullName(fullName) {
@@ -56,7 +69,7 @@ export class AdminRegisterPage {
     cy.wait(500);
   }
   obtaintWelcomeMessage() {
-    return cy.get(".gh-onboarding-header>p");
+    return cy.get(".gh-canvas-header-content>h2");
   }
 
   hideNewsNotification() {
@@ -84,8 +97,8 @@ export class AdminRegisterPage {
   }
 
   sigin(email, password) {
-    cy.get("#identification").type(email);
-    cy.get("#password").type(password);
+    cy.get('input[name="identification"]').type(email);
+    cy.get('input[name="password"').type(password);
 
     cy.get(".login.gh-btn").click();
 
@@ -93,13 +106,13 @@ export class AdminRegisterPage {
   }
 
   cleanSignIn() {
-    cy.get("#identification").clear();
-    cy.get("#password").clear();
+    cy.get('input[name="identification"]').clear();
+    cy.get('input[name="password"').clear();
   }
 
   assertIsLoggedIn() {
     cy.wait(1000);
-    cy.get("a[data-test-nav='dashboard']").should("exist");
+    cy.get(".gh-canvas-header-content>h2").should("exist");
   }
 
   assertInvalidLogin(error) {

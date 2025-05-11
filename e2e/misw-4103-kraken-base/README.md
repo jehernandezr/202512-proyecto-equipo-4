@@ -1,4 +1,4 @@
-# Proyecto Base: Pruebas End to End con Kraken
+# Proyecto: Pruebas End to End con Kraken Version Base
 
 ## ¿Qué es Kraken-Node?
 
@@ -40,7 +40,6 @@ El archivo `package.json` incluye la configuración básica para ejecutar prueba
     "fs-extra": "^11.3.0"
 }
 "devDependencies": {
-    "@cucumber/cucumber": "^11.2.0",
     "testcontainers": "^10.25.0"
   }
 ```
@@ -85,7 +84,7 @@ npm install
 ## Luego navega al subdirectorio de Kraken:
 
 ```bash
-cd e2e/misw-4103-kraken
+cd e2e/misw-4103-kraken-base
 ```
 
 
