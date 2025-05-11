@@ -6,31 +6,38 @@ Este repositorio cuenta con la configuración base de Backstop para la automatiz
 
 ## Requisitos Básicos
 
-- Node.js (versión 20 o superior). Recomendamos utilizar la versión `lts/iron`.
+- Node.js (versión 18 o superior). Recomendamos utilizar la versión `lts/iron`.
 - npm o yarn para la gestión de dependencias.
 
-## Instalación
+## Instalación y ejecución de pruebas
 
-Instala las dependencias necesarias utilizando npm:
+# Paso 1: Instala las dependencias necesarias utilizando npm (desde la raíz del proyecto):
 
 ```bash
 npm install
 ```
 
-## Ejecución de Pruebas
-
-Dado que se utiliza un archivo JavaScript para la configuración de la herramienta, en el archivo **package.json** se definieron los siguientes comandos
+# Paso 2: Generar archivo backstop.js con los escenarios automáticamente
 
 ```bash
-# Ejecución de las pruebas de regresión visual utilizando el archivo backstop.js
-npm run test
+npm -w misw-4103-backstopjs run generate
 ```
 
+# Paso 3: Generar imágenes base de referencia 
+
 ```bash
-# Aprobación de resultados (actualización de referencia) utilizando el archivo backstop.js
-npm run approve
+npm -w misw-4103-backstopjs run reference
 ```
-**Nota:** Para la primera ejecución del proyecto deben primero ejecutar modo **approve** para tener una imagen base de comparación y luego ejecutar modo **test**, de otro modo les fallará la prueba al ejecutarla. 
+
+# Paso 4: Ejecutar la prueba 
+```bash
+npm -w misw-4103-backstopjs run test
+```
+
+# Paso 5: Abrir el reporte visual con comparaciones
+```bash
+npm -w misw-4103-backstopjs run open-report
+```
 
 ## Configuración
 
@@ -42,8 +49,8 @@ npm run approve
     viewports: [
         {
         label: "browser",
-        width: 750,
-        height: 400,
+        width: 1920,
+        height: 1080,
         },
     ],
     scenarios: [],
@@ -52,7 +59,3 @@ npm run approve
 
 2. **`backstop_scenarios.json`**: Archivo con la lista de escenarios de comparación para la regresión visual. **Importante**: deben implementar un script que genere la lista de escenarios 
 
-> [!IMPORTANT]
-> **Importante:** Recuerden que la ejecución de pruebas de regresión visual debe ser automatizada! Es decir, se espera que implementen un script para configurar la lista de escenarios antes de ejecutar las pruebas (tanto para el _setup_ de imágenes base como referencia, como para las imágenes de prueba)
-
-Asegúrate de revisar y personalizar estas configuraciones según las necesidades de tu proyecto.
