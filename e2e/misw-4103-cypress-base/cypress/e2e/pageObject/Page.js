@@ -1,6 +1,10 @@
 export class Page {
 
-    navigateToUrl(url) {
+    constructor(apiUrl) {
+        this.apiUrl = apiUrl;
+    }
+    navigateToUrl(resource) {
+        const url = `${this.apiUrl}/${resource}`;
         cy.visit(url)
         cy.wait(1000);
     }
