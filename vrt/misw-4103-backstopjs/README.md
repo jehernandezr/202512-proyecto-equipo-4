@@ -11,6 +11,7 @@ Este repositorio cuenta con la configuración base de Backstop para la automatiz
 
 ## Estructura del proyecto
 
+```bash
 /e2e/
   misw-4103-cypress-base/
     manual-screenshots/      # Capturas base
@@ -21,6 +22,7 @@ Este repositorio cuenta con la configuración base de Backstop para la automatiz
     backstop-e4.js           # Script automatizado de generación
     backstop.json            # Archivo donde se generan los escenarios
     backstop_data/           # Carpeta generada con resultados y reportes
+```
 
 ## Instalación y ejecución de pruebas
 
