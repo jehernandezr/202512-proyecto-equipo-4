@@ -5,8 +5,8 @@ module.exports = {
   viewports: [
     {
       label: "browser",
-      width: 750,
-      height: 400,
+      width: 1920,
+      height: 1080,
     },
   ],
   onBeforeScript: "puppet/onBefore.js",
