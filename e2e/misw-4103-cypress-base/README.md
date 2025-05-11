@@ -135,3 +135,44 @@ e2e: {
       Cypress.env("propertiesEnv", propertiesEnv);
     });
     ```
+- Se sobreescribió la carpeta predeterminada donde Cypress guarda las capturas de pantalla, permitiendo organizarlas por escenarios.
+Se implementaron dos funciones auxiliares en `cypress/support/screenshot.js` :
+
+  ```js
+  let currentScenarioId = '';
+
+  export function setScenarioId(id) {
+    currentScenarioId = id;
+  }
+
+  export function takeStepScreenshot(stepName) {
+    if (!currentScenarioId) {
+      throw new Error('Scenario ID not set. Call setScenarioId("e001") before taking screenshots.');
+    }
+    const path = `manual-screenshots/${currentScenarioId}/${currentScenarioId}-${stepName}`;
+    cy.screenshot(path);
+  }
+  ```
+- Estas funciones permiten guardar capturas en rutas como manual-screenshots/e005/e005-stp1.png, facilitando el análisis paso a paso por escenario. Ejemplo de uso dentro de un it:
+
+  ```js
+  it("E001 - Crear un nuevo tag desde la vista de administración.", () => {
+    setScenarioId("e001");
+    initUser();
+    // GIVEN: I navigate to the Ghost admin page and click on the tags menu
+    tagPage.goToTags();
+    takeStepScreenshot("stp1");
+    // AND: I click on the new tag button
+    tagPage.clickNewTag();
+    takeStepScreenshot("stp2");
+    // AND: I fill in the tag form with the name, color, slug, and description
+    tagPage.fillTagForm(tagName, tagDesc);
+    takeStepScreenshot("stp3");
+    // AND: I click on the save button
+    tagPage.save();
+    takeStepScreenshot("stp4");
+    // THEN: I should see the tag "Tag Cypress" in the list of tags
+    tagPage.verifyTagExists(tagName);
+    takeStepScreenshot("stp5");
+  });
+  ```
