@@ -36,3 +36,26 @@ Este flujo descarga el módulo _base_ del framework que haya seleccionado en su 
 ### Instalación de Dependencias
 
 Antes de ejecutar las pruebas, deben instalar todas las dependencias necesarias. Para ello, dirígase al README de la raíz del repositorio y revise la sección "_Cómo Contribuir_".
+
+
+## Distribucion De carpetas
+
+- Se crean carpetas respectivas para tener separadas las pruebas de la version BASE de RELEASE CANDIDATE (rc):
+
+
+```bash
+ misw-4103-kraken-rc
+```
+
+```bash
+ misw-4103-cypress-rc
+```
+
+```bash
+ misw-4103-kraken-base
+```
+
+```bash
+ misw-4103-cypress-base
+```
+
