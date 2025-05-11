@@ -93,23 +93,24 @@ El ejercicio, sin embargo, **confirma la utilidad de las pruebas de regresión v
 ### El resumen de los pros y los contras de las herramientas para regresión visual utilizadas
 ### ResembleJS
 #### Pros:
-1.	Es flexible y personalizable, permitiendo controlar cómo se comparan las imágenes y qué hacer con el resultado.
+1. Es flexible y personalizable, permitiendo controlar cómo se comparan las imágenes y qué hacer con el resultado.
 2. Es ligero y no requiere dependencias complejas.
 3. Se integra fácilmente con cualquier stack, ya que es solo una librería de Node.js.
 
 #### Contras:
 1. No tiene interfaz gráfica integrada, por lo que requiere construir el HTML para visualizar las diferencias.
-2.	No automatiza flujos completos, solo compara imágenes ya generadas.
-3.	El umbral (threshold) no es declarativo y tocaría escribir la lógica de comparación.
+2. No automatiza flujos completos, solo compara imágenes ya generadas.
+3. El umbral (threshold) no es declarativo y tocaría escribir la lógica de comparación.
 
 
 ### BackstopJS
 #### Pros:
-1.	Incluye CLI y flujo completo de VRT, capturando, comparando, reportando y abriendo resultados con solo 3 comandos.
+1. Incluye CLI y flujo completo de VRT, capturando, comparando, reportando y abriendo resultados con solo 3 comandos.
 2. Ofrece una interfaz HTML visual que compara las capturas, porcentaje de cambio y permite la navegación por escenarios.
-3.	La configuración declarativa por escenario permite definir misMatchThreshold, viewport, URL, selectores, delays y más.
+3. La configuración declarativa por escenario permite definir misMatchThreshold, viewport, URL, selectores, delays y más.
+4. Permite definir múltiples escenarios y viewports fácilmente, lo que facilita probar visualmente diferentes estados de una app con una sola configuración.
 
 #### Contras:
-1.	Es más pesado y estructurado, requiriendo una estructura de carpetas y configuración más rígida.
+1. Es más pesado y estructurado, requiriendo una estructura de carpetas y configuración más rígida.
 2. Requiere mantener imágenes y rutas organizadas estrictamente para que los escenarios se ejecuten correctamente.
-
+3. Solo funciona con Puppeteer, por lo que está limitado a navegadores tipo Chromium, sin soporte directo para Firefox o Safari.
