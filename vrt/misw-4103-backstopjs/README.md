@@ -14,14 +14,19 @@ Este repositorio cuenta con la configuración base de Backstop para la automatiz
 ```bash
 /e2e/
   misw-4103-cypress-base/
-    manual-screenshots/      # Capturas base
+    cypress/
+      screenshots/
+        manual-screenshots/      # Capturas base
   misw-4103-cypress-rc/
-    manual-screenshots/      # Capturas de comparación (RC)
+    cypress/
+      screenshots/
+        manual-screenshots/      # Capturas de comparación (RC)
 /vrt/
   misw-4103-backstopjs/
-    backstop-e4.js           # Script automatizado de generación
-    backstop.json            # Archivo donde se generan los escenarios
-    backstop_data/           # Carpeta generada con resultados y reportes
+    backstop-e4.js               # Script automatizado de generación
+    backstop.json                # Archivo donde se generan los escenarios
+    backstop_data/               # Carpeta generada con resultados y reportes
+
 ```
 
 ## Instalación y ejecución de pruebas
@@ -53,24 +58,3 @@ npm -w misw-4103-backstopjs run test
 ```bash
 npm -w misw-4103-backstopjs run open-report
 ```
-
-## Configuración
-
-1. **`backstop.js`**: Este archivo contiene la configuración principal de Backstop. En este caso, se define el `id`, las dimensiones (`vierports`), y los escenarios de prueba (`scenarios`):
-
-    ```javascript
-    id: "backstop",
-    /** Actualice las dimensiones antes de ejecutar las pruebas de regresión */
-    viewports: [
-        {
-        label: "browser",
-        width: 1920,
-        height: 1080,
-        },
-    ],
-    scenarios: [],
-    ...
-    ```
-
-2. **`backstop_scenarios.json`**: Archivo con la lista de escenarios de comparación para la regresión visual. **Importante**: deben implementar un script que genere la lista de escenarios 
-
