@@ -1,4 +1,4 @@
-# Proyecto Base: Pruebas End to End con Cypress
+# Proyecto Base: Pruebas End to End con Cypress Version Base
 
 Cypress es un framework moderno y fácil de usar para realizar pruebas E2E. Ofrece una interfaz intuitiva y herramientas integradas para depuración. Es ideal para pruebas en aplicaciones web modernas.
 
@@ -31,7 +31,7 @@ npm install
 Luego, navega al subdirectorio de Cypress:
 
 ```bash
-cd e2e/misw-4103-cypress
+cd e2e/misw-4103-cypress-base
 ```
 
 ## Ejecución de Pruebas
