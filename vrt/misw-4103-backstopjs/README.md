@@ -44,10 +44,6 @@ npx -w misw-4103-cypress-base cypress run
 
 - Luego si generar el reporte
   
-```bash
-npm -w misw-4103-backstopjs run generate
-```
-
 ### Paso 2: Generar archivo backstop.js con los escenarios automáticamente
 
 ```bash
