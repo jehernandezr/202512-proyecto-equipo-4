@@ -41,13 +41,13 @@ Puedes ejecutar las pruebas en modo headless o con interfaz gráfica del navegad
 - Para ejecutar las pruebas en modo headless:
 
     ```bash
-    npm test
+    npx -w misw-4103-cypress-base cypress run 
     ```
 
 - Para ejecutar las pruebas con interfaz gráfica:
 
     ```bash
-    npm run test:ui
+    npx -w misw-4103-cypress-base cypress run --headed
     ```
 
 ## Configuración
