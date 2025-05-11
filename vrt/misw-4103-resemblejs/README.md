@@ -53,13 +53,12 @@ npm install
 
 
 - Para generar el reporte con la generación de imágenes
-
   ```bash
-  node index report
+  npm -w misw-4103-resemblejs run report
   ```
 
 - Para abrir el report `index.html`
-  ```
-  npm run openReport
+- ```bash
+  npm -w misw-4103-resemblejs run openReport
   ```
 
