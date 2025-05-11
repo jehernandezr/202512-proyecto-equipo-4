@@ -74,4 +74,20 @@
 | E020 | F003              | Quitar publicación a una página publicada y moverse al estado "Draft".                             |      |  x  |
 | E021 | F003              | Desagendar página y moverse al estado "Draft"                                                      |      |  x  |
 
+### Reporte de Incidencias
+
+Durante la ejecución de las pruebas de regresión visual, se compararon **10 escenarios funcionales**, cada uno con múltiples pasos capturados, entre las versiones **Ghost 4.5 (versión base)** y **Ghost 5.115 (versión rc)**.
+
+Los resultados mostraron que la mayoría de los pasos presentan **diferencias visuales significativas**, lo cual era **esperado y justificado**, dado que estas versiones están separadas por una amplia brecha temporal y representan **cambios sustanciales en la evolución de la interfaz de usuario** del sistema.
+
+Las diferencias identificadas no corresponden a errores ni regresiones, sino que son **mejoras en diseño visual, estructura y experiencia de usuario**, como:
+
+- Reorganización de elementos UI
+- Nuevos estilos y tipografías
+- Ajustes de espaciado y comportamiento dinámico
+- Reducción del número de clics necesarios para completar tareas
+
+Por esta razón, **todas las incidencias registradas fueron clasificadas como cambios esperados**, sin requerir corrección ni seguimiento adicional. 
+El ejercicio, sin embargo, **confirma la utilidad de las pruebas de regresión visual** como mecanismo de validación ante saltos grandes de versión.
+
 ### El resumen de los pros y los contras de las herramientas para regresión visual utilizadas
