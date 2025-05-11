@@ -123,5 +123,38 @@ Before({ tags: "@requiresRegisterAndLogin" }, async function () {
 });
 ```
 
+## Toma de capturas:
 
+Se implementó una funcionalidad para organizar las capturas de pantalla por escenario, similar a la usada en Cypress.
+Esto permite registrar paso a paso la ejecución de cada escenario de prueba en una estructura clara como `manual-screenshots/e001/e001-stp1.png`, `e001-stp2.png`, etc.
 
+Para ello, primero se debe establecer el ID del escenario. (Se agregó el paso en `step.js`):
+
+```js
+Given("I set the screenshot id to {string}", function (id) {
+  this.scenarioId = id.toLowerCase();
+});
+```
+
+En el archivo `support/screenshot.js` se implementó la lógica para numerar y guardar capturas por escenario.
+En los pasos definidos (por ejemplo, en tagSteps.js) se invoca takeScreenshot(this) para registrar la evidencia visual después de cada acción relevante:
+
+```js
+When("I click on the tags menu", async function () {
+  await new TagPage(this.driver).goToTagsMenu();
+  await takeScreenshot(this);
+});
+```
+
+Ejemplo en un escenario .feature
+
+```gherkin
+@user1 @web @requiresRegisterAndLogin
+Scenario: E001 - Crear un nuevo tag desde la vista de administración.
+  Given I navigate to page as loged admin
+
+  And I set the screenshot id to "e001"
+  
+  And I wait for 2 seconds
+  When I click on the tags menu
+```
