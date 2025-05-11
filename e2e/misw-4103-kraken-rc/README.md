@@ -40,7 +40,6 @@ El archivo `package.json` incluye la configuración básica para ejecutar prueba
     "fs-extra": "^11.3.0"
 }
 "devDependencies": {
-    "@cucumber/cucumber": "^11.2.0",
     "testcontainers": "^10.25.0"
   }
 ```
