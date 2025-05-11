@@ -6,13 +6,16 @@ Feature: Publish page
   Scenario: E018 - Publicar una pagina y verificar su estado en el listado de paginas como Published
     Given I navigate to page as loged admin
     And I wait for 1 seconds
-    And I navigate to page "<PAGES_URL>"
+    And I set the screenshot id to "e018"
+    When I go to pages module
     And I wait for 1 seconds
     And I click new page button
     And I wait for 1 seconds
-    And I write "<PUBLISHED_PAGE_TITLE>" in the title field
+    And I write "PUBLISHED_PAGE_TITLE" in the title field
     And I wait for 1 seconds
     And I click the publish button
+    And I wait for 1 seconds
+    And I take a screenshot
     And I wait for 1 seconds
     And I click the continue final review button
     And I wait for 1 seconds
@@ -20,4 +23,4 @@ Feature: Publish page
     And I wait for 1 seconds
     And I click the close publish flow button
     And I wait for 1 seconds
-    Then I should see on the page titled "<PUBLISHED_PAGE_TITLE>" with "Published" status
+    Then I should see the page titled "PUBLISHED_PAGE_TITLE" with "Published" status

@@ -1,98 +1,100 @@
 const { When, Then } = require('@cucumber/cucumber');
 
-const assert = require('assert');
+
+const { takeScreenshot } = require("../support/screenshot");
+const PagesObject = require("../../../pageObject/Page");
 
 When('I click new page button', async function() {
-    const element = await this.driver.$('a.gh-btn.gh-btn-primary');
-    return await element.click();
+    const pageObject = new PagesObject(this.driver, this.apiUrl);
+    await pageObject.clickNewPageButton();    
+    await takeScreenshot(this);
 });
+
+When('I go to pages module', async function() {
+    await this.driver.url(`${this.apiUrl}/ghost/#/pages`);
+    await takeScreenshot(this);
+});
+
+
 When('I write {string} in the title field', async function(title) {
-    const input = await this.driver.$('[data-test-editor-title-input]');
-    await input.setValue(title);
-    await input.keys(['Tab']);
+    const pageObject = new PagesObject(this.driver, this.apiUrl);
+    await pageObject.enterTitle(title);
+    await takeScreenshot(this);
 });
 
 When('I go back to the pages list', async function() {
-    const backButton = await this.driver.$('[data-test-link="pages"]');
-    await backButton.waitForDisplayed({ timeout: 5000 });
-    return await backButton.click();
+    const pageObject = new PagesObject(this.driver, this.apiUrl);
+    await pageObject.goBackButton();
+});
+
+When('I take a screenshot', async function() {
+    await takeScreenshot(this);
 });
 
 Then('I should see the page titled {string} with {string} status', async function(title, status) {
-    const pageLink = await this.driver.$(`//a[.//h3[contains(text(),"${title}")] and .//span[contains(text(),"${status}")]]`);
-    const isDisplayed = await pageLink.isDisplayed();
-    assert.strictEqual(isDisplayed, true, `Expected to see page titled "${title}" with "${status}" status, but it was not visible.`);
+    const pageObject = new PagesObject(this.driver, this.apiUrl);
+    await pageObject.checkPageStatus(title, status);
+    await takeScreenshot(this);
 });
 
 When('I click the publish button', async function() {
-    const publishButton = await this.driver.$('[data-test-button="publish-flow"]');
-    await publishButton.waitForDisplayed({ timeout: 5000 });
-    return await publishButton.click();
+    const pageObject = new PagesObject(this.driver, this.apiUrl);
+    await pageObject.clickPublishButton();
+    await takeScreenshot(this);
 });
 When('I click the continue final review button', async function() {
-    const continueButton = await this.driver.$('[data-test-button="continue"]');
-    await continueButton.waitForDisplayed({ timeout: 5000 });
-    return await continueButton.click();
+    const pageObject = new PagesObject(this.driver, this.apiUrl);
+    await pageObject.clickContinueToReview();
+    await takeScreenshot(this);
 });
 When('I click the confirm publish button', async function() {
-    const confirmPublishButton = await this.driver.$('[data-test-button="confirm-publish"]');
-    await confirmPublishButton.waitForDisplayed({ timeout: 5000 });
-    return await confirmPublishButton.click();
+    const pageObject = new PagesObject(this.driver, this.apiUrl);
+    await pageObject.confirmPublish();
+    await takeScreenshot(this);
+});
+When('I click the confirm schedule button', async function() {
+    const pageObject = new PagesObject(this.driver, this.apiUrl);
+    await pageObject.confirmPublish();
+    await takeScreenshot(this);
 });
 
 When('I click the close publish flow button', async function() {
-    const closeButton = await this.driver.$('[data-test-button="close-publish-flow"]');
-    await closeButton.waitForDisplayed({ timeout: 5000 });
-    return await closeButton.click();
+    const pageObject = new PagesObject(this.driver, this.apiUrl);
+    await pageObject.clickClosePublishFlowButton();
+    await takeScreenshot(this);
 });
 
 When('I click the publish setting button', async function() {
-    const publishSettingButton = await this.driver.$('.gh-publish-setting.last .gh-publish-setting-title');
-    await publishSettingButton.waitForDisplayed({ timeout: 5000 });
-    return await publishSettingButton.click();
+    const pageObject = new PagesObject(this.driver, this.apiUrl);
+    await pageObject.clickPublishSettingsButton();
 });
 
-When('I click the schedule for later label', async function() {
-    const scheduleLabel = await this.driver.$('label=Schedule for later');
-    await scheduleLabel.waitForDisplayed({ timeout: 5000 });
-    return await scheduleLabel.click();
+When('I click the schedule for later option', async function() {
+    const pageObject = new PagesObject(this.driver, this.apiUrl);
+    await pageObject.clickScheduleForLaterLabel();
+    await takeScreenshot(this);
 });
 
 When('I click on the page titled {string}', async function (title) {
-    const titleSelector = `//h3[normalize-space()="${title}"]/ancestor::a[1]`;
-    const element = await this.driver.$(titleSelector);
-    await element.waitForDisplayed();
-    await element.click();
+    const pageObject = new PagesObject(this.driver, this.apiUrl);
+    await pageObject.clickOnThePage(title);
+    await takeScreenshot(this);
 });
 
 When('I click the Unpublish button', async function () {
-    const buttons = await this.driver.$$('button[data-test-button="update-flow"]');
-    for (const button of buttons) {
-        const text = await button.getText();
-        if (text.trim() === 'Unpublish') {
-            await button.waitForDisplayed();
-            await button.click();
-            return;
-        }
-    }
-    throw new Error('Unschedule button not found');
+    const pageObject = new PagesObject(this.driver, this.apiUrl);
+    await pageObject.clickUnpublishButton();
+    await takeScreenshot(this);
 });
 
 When('I click the Revert to Draft button', async function () {
-    const button = await this.driver.$('button[data-test-button="revert-to-draft"]');
-    await button.waitForDisplayed();
-    await button.click();
+    const pageObject = new PagesObject(this.driver, this.apiUrl);
+    await pageObject.clickRevertToDraftButton();
+    await takeScreenshot(this);
 });
 
 When('I click the Unschedule button', async function () {
-    const buttons = await this.driver.$$('button[data-test-button="update-flow"]');
-    for (const button of buttons) {
-        const text = await button.getText();
-        if (text.trim() === 'Unschedule') {
-            await button.waitForDisplayed();
-            await button.click();
-            return;
-        }
-    }
-    throw new Error('Unschedule button not found');
+    const pageObject = new PagesObject(this.driver, this.apiUrl);
+    await pageObject.clickUnscheduleButton();
+    await takeScreenshot(this);
 });
