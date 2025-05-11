@@ -119,47 +119,63 @@ afterEach(function () {
 
   //E020: Quitar publicación a una página publicada y moverse al estado "Draft".
   it("Debería quitar una página publicada", () => {
+    setScenarioId('e020');
     const title = "Unpublish page";
     const status = "Draft";
 
     initUser();
     pageObject.navigateToUrl("ghost/#/pages");
+    takeStepScreenshot('stp1');
 
     pageObject.createNewPage();
-    
+    takeStepScreenshot('stp2');
+
     pageObject.writePageTitle(title);
+    takeStepScreenshot('stp3');
 
     pageObject.publish();
+    takeStepScreenshot('stp4');
+
     pageObject.confirmPublish();
+    takeStepScreenshot('stp5');
+
     pageObject.closePublishFlow();
-
     pageObject.unpublishByTitle(title);
+    takeStepScreenshot('stp6');
 
-    pageObject.navigateToUrl("ghost/#/pages?type=draft");
-
+    pageObject.navigateToUrl("ghost/#/pages");    
     pageObject.validateTitleAndStatus(title, status);
+    takeStepScreenshot('stp7');
   });
 
   //E021: Desagendar página y moverse al estado "Draft"
   it("Debería quitar una página publicada", () => {
+    setScenarioId('e021');
     const title = "Unschedule page";
     const status = "Draft";
 
     initUser();
     pageObject.navigateToUrl("ghost/#/pages");
+    takeStepScreenshot('stp1');
 
     pageObject.createNewPage();
+    takeStepScreenshot('stp2');
 
     pageObject.writePageTitle(title);
+    takeStepScreenshot('stp3');
 
     pageObject.schedule();
+    takeStepScreenshot('stp4');
+
     pageObject.confirmSchedule();
+    takeStepScreenshot('stp5');
+
     pageObject.closeScheduleFlow();
-
     pageObject.unscheduleByTitle(title);
+    takeStepScreenshot('stp6');
 
-    pageObject.navigateToUrl("ghost/#/pages?type=draft");
-
+    pageObject.navigateToUrl("ghost/#/pages");    
     pageObject.validateTitleAndStatus(title, status);
+    takeStepScreenshot('stp7');
   });
 });

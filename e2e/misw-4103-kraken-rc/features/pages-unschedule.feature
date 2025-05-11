@@ -6,7 +6,8 @@ Feature: Unschedule Page
   @user1 @web @requiresRegisterAndLogin
   Scenario: E021 - Desagendar pagina y moverse al estado Draft
     Given I navigate to page as loged admin
-    And I wait for 1 seconds    
+    And I wait for 1 seconds 
+    And I set the screenshot id to "e021"   
     When I go to pages module
     And I wait for 1 seconds
     And I click new page button

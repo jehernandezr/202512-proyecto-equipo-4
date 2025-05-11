@@ -22,8 +22,11 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "test": "backstop test --config=backstop.js",
-    "approve": "backstop approve --config=backstop.js"
+    "test": "backstop test",
+    "approve": "backstop approve --config=backstop.js",
+    "generate": "node backstop-e4.js",
+    "reference": "backstop reference",
+    "open-report": "backstop openReport"
   },
   "dependencies": {
     "backstopjs": "^6.3.25"
