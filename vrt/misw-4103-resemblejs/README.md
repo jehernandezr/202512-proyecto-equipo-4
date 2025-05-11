@@ -42,6 +42,19 @@ Instala las dependencias necesarias utilizando npm desde la raiz:
 npm install
 ```
 
+## Estructura del proyecto
+
+```bash
+/e2e/
+  misw-4103-kraken-base/
+        manual-screenshots/      # Capturas base
+  misw-4103-kraken-rc/
+        manual-screenshots/      # Capturas de comparación (RC)
+/vrt/
+  misw-4103-ressemblejs/
+    index.js               	 # Script automatizado de generación
+```
+
 
 ## Configuracion
 
