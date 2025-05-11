@@ -1,4 +1,7 @@
 export class PostPage {
+    constructor(apiUrl) {
+        this.apiUrl = apiUrl;
+    }
     clickNewPost() {
         cy.get('[title="New post"]').click();
     }
@@ -30,7 +33,7 @@ export class PostPage {
     }
 
     goToPosts() {
-        cy.visit('http://localhost:3000/ghost/#/posts');
+        cy.visit(`${this.apiUrl}/ghost/#/posts`);
         cy.wait(1000);
     }
 
@@ -70,7 +73,7 @@ export class PostPage {
     }
 
     verifyPostExists(title, status) {
-        cy.visit('http://localhost:3000/ghost/#/posts');
+        cy.visit(`${this.apiUrl}/ghost/#/posts`);
         cy.wait(500);
         cy.get('h3.gh-content-entry-title').each(($el) => {
             const titleText = $el.find(title).text().trim();
