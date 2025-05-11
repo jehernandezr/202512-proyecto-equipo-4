@@ -1,10 +1,13 @@
-const { Given, When, Then } = require("@cucumber/cucumber");
+const { Given,
+    When,
+    Then } = require("@cucumber/cucumber");
 let expect;
 import("chai").then((chai) => {
   expect = chai.expect;
 });
 const { takeScreenshot } = require("../support/screenshot");
 const PostPage = require("../../../pageObject/Posts");
+const AdminRegisterPage = require("../../../pageObject/AdminRegister");
 
 Given(
   "I create and publish a post with title {kraken-string} and body {kraken-string}",

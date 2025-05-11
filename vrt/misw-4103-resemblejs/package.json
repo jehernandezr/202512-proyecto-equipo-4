@@ -29,7 +29,8 @@
   "scripts": {
     "prepare": "npx playwright install",
     "test": "npx playwright test",
-    "report": "node index.js"
+    "report": "node index.js",
+    "openReport": "open ./test-results/manual-report/index.html"
   },
   "dependencies": {
     "@playwright/test": "^1.52.0",
