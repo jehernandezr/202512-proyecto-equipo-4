@@ -68,9 +68,9 @@
 | E014 | F005              | Intentar Crear un nuevo Miembro con correo repetido luego de logearse                              |  x   |  x  |
 | E015 | F005              | Editar la informacion de un Miembro luego de tener +1 miembro creado haciendo filtro por el nombre |      |  x  |
 | E016 | F005              | Editar la informacion de un Miembro luego de tener +1 miembro creado y eliminarlo finalmente       |      |  x  |
-| E017 | F003              | Crear una página en draft y verificar su estado en el listado de páginas como "Draft".             |      |  x  |
-| E018 | F003              | Publicar una página y verificar su estado en el listado de páginas como "Published"                |      |  x  |
-| E019 | F003              | Agendar publicación de una página y verificar su estado en el listado de páginas como "Scheduled"  |      |  x  |
+| E017 | F003              | Crear una página en draft y verificar su estado en el listado de páginas como "Draft".             |   x  |  x  |
+| E018 | F003              | Publicar una página y verificar su estado en el listado de páginas como "Published"                |   x  |  x  |
+| E019 | F003              | Agendar publicación de una página y verificar su estado en el listado de páginas como "Scheduled"  |   x  |  x  |
 | E020 | F003              | Quitar publicación a una página publicada y moverse al estado "Draft".                             |      |  x  |
 | E021 | F003              | Desagendar página y moverse al estado "Draft"                                                      |      |  x  |
 

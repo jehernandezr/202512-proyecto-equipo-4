@@ -7,6 +7,7 @@ Feature: Unpublish page
   Scenario: E020 - Quitar publicacion a una pagina publicada y moverse al estado Draft
     Given I navigate to page as loged admin
     And I wait for 1 seconds
+    And I set the screenshot id to "e020"
     When I go to pages module
     And I wait for 1 seconds
     And I click new page button
