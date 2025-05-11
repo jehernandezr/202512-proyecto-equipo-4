@@ -22,8 +22,20 @@
 
 ## Informe Actividades
 
-> [!NOTE]
-> Describa brevemente las actividades realizadas durante la semana, los logros alcanzados y cualquier desafío encontrado.
+
+| ID    | Actividad                                                       | Descripción                                                                                                   |
+|-------|-----------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
+| A001  | Aprendizaje Backstop                                            | Estudio y configuración de BackstopJS para pruebas de regresión visual.                                       |
+| A002  | Aprendizaje Resemble                                            | Estudio y configuración de Resemble.js para comparación y análisis de diferencias en imágenes.                |
+| A003  | Selección de Features a probar                                  | Identificación y priorización de las funcionalidades críticas a cubrir en las pruebas automatizadas.         |
+| A004  | Distribución de Features a probar                               | Asignación de features entre miembros del equipo y definición de responsables para cada conjunto de pruebas.  |
+| A005  | Ajuste de escenarios para pruebas sobre la versión Base         | Adaptación y refinamiento de escenarios de prueba para alinearse con la versión base de la aplicación.       |
+| A006  | Generación de script Backstop para pruebas con Cypress          | Creación de script de BackstopJS que compara capturas de pantalla generadas por Cypress con referencias.      |
+| A007  | Generación de script Resemble para pruebas con Kraken           | Creación de script de Resemble.js que compara imágenes de pruebas generadas por Kraken con imágenes de referencia. |
+| A008  | Análisis de pros y contras                                      | Evaluación de ventajas y desventajas de las herramientas y enfoques utilizados durante el proceso.            |
+| A009  | Recolección de evidencias de las pruebas                        | Captura de pantalla y videos generados durante la ejecución de pruebas.                                       |
+| A010  | Documentación de la actividad                                   | Creación de documentación interna y actualización del repositorio con guías de uso y resultados obtenidos.    |
+
 
 ### Listado de Funcionalidades
 
@@ -50,10 +62,10 @@
 | E008 | F002              | Crear un post sin publicar, dejandolo como draft y verificar que es creado.                        |      |  x  |
 | E009 | F002              | Eliminar un draft post y verificar que es borrado.                                                 |      |  x  |
 | E010 | F002              | Editar un post publicado y verificar que es editado.                                               |      |  x  |
-| E011 | F004              | Crear una cuenta admin nueva en el setup y hacer logout y login nuevamente                         |      |  x  |
+| E011 | F004              | Crear una cuenta admin nueva en el setup y hacer logout y login nuevamente                         |  x   |  x  |
 | E012 | F004              | Intento de Login con credenciales incorrectas y correcion de credenciales para un login exitoso    |      |  x  |
 | E013 | F005              | Intentar Crear un nuevo Miembro por primera vez luego de logearse                                  |      |  x  |
-| E014 | F005              | Intentar Crear un nuevo Miembro con correo repetido luego de logearse                              |      |  x  |
+| E014 | F005              | Intentar Crear un nuevo Miembro con correo repetido luego de logearse                              |  x   |  x  |
 | E015 | F005              | Editar la informacion de un Miembro luego de tener +1 miembro creado haciendo filtro por el nombre |      |  x  |
 | E016 | F005              | Editar la informacion de un Miembro luego de tener +1 miembro creado y eliminarlo finalmente       |      |  x  |
 | E017 | F003              | Crear una página en draft y verificar su estado en el listado de páginas como "Draft".             |      |  x  |
