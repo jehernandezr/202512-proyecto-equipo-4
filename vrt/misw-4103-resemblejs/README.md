@@ -52,8 +52,14 @@ npm install
 ## Ejecución de Reporte
 
 
-- Para generar el reporte básico con la generación de imágenes
+- Para generar el reporte con la generación de imágenes
 
   ```bash
-  npm run report
+  node index report
   ```
+
+- Para abrir el report `index.html`
+  ```
+  npm run openReport
+  ```
+
