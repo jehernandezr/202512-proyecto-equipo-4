@@ -46,8 +46,14 @@ npm install
 ## Configuracion
 
 
+- Primero se deben correr las pruebase de kraken tanto para la version BASE como para la version RELEASE CANDIDATE (rc)
+```bash
+npx -w misw-4103-kraken-rc  kraken-node run  
+```
 
-
+```bash
+npx -w misw-4103-kraken-base  kraken-node run  
+```
 
 ## Ejecución de Reporte
 
