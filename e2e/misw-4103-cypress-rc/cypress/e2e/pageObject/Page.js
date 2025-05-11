@@ -1,3 +1,4 @@
+import { takeStepScreenshot } from "../../support/screenshot";
 export class Page {
   constructor(apiUrl) {
     this.apiUrl = apiUrl;
@@ -8,9 +9,12 @@ export class Page {
     cy.wait(1000);
   }
 
-  writePageTitle(title) {
+  createNewPage() {
     cy.get("a.gh-btn.gh-btn-primary").click();
     cy.wait(1000);
+  }
+
+  writePageTitle(title) {    
     cy.get("[data-test-editor-title-input]").type(title);
     cy.get("[data-test-editor-title-input]").blur();
     cy.wait(1000);
@@ -25,27 +29,33 @@ export class Page {
       .should("exist"); // Verifica que el estado existe
   }
 
-  publishFlow() {
+  publish() {
     cy.contains("button", "Publish").click();
     cy.wait(1000);
 
     cy.get('button[data-test-button="continue"]').click();
     cy.wait(1000);
+  }
 
+  confirmPublish() {
     cy.get('button[data-test-button="confirm-publish"]').click();
-    cy.wait(1000);
-
-    cy.get('button[data-test-button="close-publish-flow"]').click();
     cy.wait(1000);
   }
 
-  scheduleFlow() {
+  closePublishFlow() {
+    cy.get('button[data-test-button="close-publish-flow"]').click();
+    cy.wait(1000);
+  }
+  
+  schedule() {
     cy.contains("button", "Publish").click();
     cy.wait(1000);
 
     cy.get('button[data-test-setting-title=""]').click();
     cy.wait(1000);
+  }
 
+  confirmSchedule() {
     cy.contains("label", "Schedule for later").click();
     cy.wait(1000);
 
@@ -54,6 +64,9 @@ export class Page {
 
     cy.get('button[data-test-button="confirm-publish"]').click();
     cy.wait(1000);
+  }
+
+  closeScheduleFlow() {
 
     cy.get("button.gh-btn.gh-btn-primary.dismiss").click();
     cy.wait(1000);

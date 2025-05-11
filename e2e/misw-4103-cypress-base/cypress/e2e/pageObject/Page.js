@@ -8,56 +8,60 @@ export class Page {
         cy.visit(url)
         cy.wait(1000);
     }
-
-    writePageTitle(title) {
+    createNewPage() {
         cy.get('a.gh-btn.gh-btn-primary').click()
         cy.wait(1000)    
-        cy.get('[data-test-editor-title-input]').type(title)
-        cy.get('[data-test-editor-title-input]').blur();
+    }
+
+    writePageTitle(title) {
+        cy.get('textarea.gh-editor-title').type(title)
+        
         cy.wait(1000)
     }
+
+    blurTitle() {
+        cy.get('textarea.gh-editor-title').blur()
+        cy.wait(1000)
+    }
+
 
     validateTitleAndStatus(title, status) {
         cy.wait(3000)
-        cy.contains('h3', title) // Verifica que el título está presente
-        .parents('a') // Subir al <a> contenedor
-        .find('.gh-content-entry-status') // Verifica que el estado esté presente
-        .contains(`${status}`) // Verifica que contiene "Draft"
-        .should('exist') // Verifica que el estado existe
+
+        cy.get('li.gh-list-row.gh-posts-list-item')
+        .contains('h3.gh-content-entry-title', title)
+        .should('exist') // valida que el título esté presente
+        .parents('li') // sube al <li> que contiene ambos <a>
+        .within(() => {
+            cy.get(`span.gh-content-status-${status.toLowerCase()}`) 
+            .should('contain.text', status); // valida el estado
+        });
+
     }
 
-    publishFlow() {
-        cy.contains('button', 'Publish').click();
+    publish() {
+        cy.contains('div.gh-publishmenu-trigger', 'Publish').click();
         cy.wait(1000)
-        
-        cy.get('button[data-test-button="continue"]').click();
-        cy.wait(1000)
-        
-        cy.get('button[data-test-button="confirm-publish"]').click();
-        cy.wait(1000)
-
-        cy.get('button[data-test-button="close-publish-flow"]').click();
+    }
+     
+    confirmPublish() {
+        cy.get('.gh-publishmenu-button').click();
         cy.wait(1000)
     }
 
-    scheduleFlow() {
-        cy.contains('button', 'Publish').click();
+    schedule() {
+        cy.contains('div.gh-publishmenu-trigger', 'Publish').click();
+        cy.wait(1000)
+    }
+     
+    confirmSchedule() {
+        cy.contains('.gh-publishmenu-radio-label', 'Schedule it for later')
+        .click();
         cy.wait(1000)
         
-        cy.get('button[data-test-setting-title=""]').click();
-        cy.wait(1000)
-        
-        cy.contains('label', 'Schedule for later').click();
-        cy.wait(1000)
-        
-        cy.get('button[data-test-button="continue"]').click();
-        cy.wait(1000)
-        
-        cy.get('button[data-test-button="confirm-publish"]').click();
+        cy.get('.gh-publishmenu-button').click();
         cy.wait(1000)
 
-        cy.get('button.gh-btn.gh-btn-primary.dismiss').click();
-        cy.wait(1000)
     }
 
     unpublishByTitle(title) {

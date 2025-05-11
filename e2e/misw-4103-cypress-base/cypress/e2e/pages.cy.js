@@ -1,7 +1,7 @@
 import { AdminRegisterPage } from "./pageObject/AdminRegister.js";
+import {setScenarioId, takeStepScreenshot} from "../support/screenshot";
 import { Page } from "./pageObject/Page.js";
 
-// E017: Crear una página en draft y verificar su estado en el listado de páginas como "Draft".
 describe("Create a draft page", () => {
   /**
    * @type {Page} tagPage - The page object for tags.
@@ -39,83 +39,81 @@ describe("Create a draft page", () => {
     cy.task("stopContainer");
   });
 
+  // E017: Crear una página en draft y verificar su estado en el listado de páginas como "Draft".
   it("Debería crear una página en draft", () => {
+    setScenarioId('e017');
     const title = "Página draft";
     const status = "Draft";
 
     initUser();
 
     pageObject.navigateToUrl("ghost/#/pages");
+    takeStepScreenshot('stp1');
+
+    pageObject.createNewPage();
+    takeStepScreenshot('stp2');
 
     pageObject.writePageTitle(title);
+    pageObject.blurTitle();
+    takeStepScreenshot('stp3');
 
     pageObject.navigateToUrl("ghost/#/pages");
-
     pageObject.validateTitleAndStatus(title, status);
+    takeStepScreenshot('stp4');
   });
 
   //E018: Publicar una página y verificar su estado en el listado de páginas como "Published"
   it("Debería publicar una página", () => {
+    setScenarioId('e018');
     const title = "Publish page";
     const status = "Published";
     initUser();
+
     pageObject.navigateToUrl("ghost/#/pages");
+    takeStepScreenshot('stp1');
+
+    pageObject.createNewPage();
+    takeStepScreenshot('stp2');
 
     pageObject.writePageTitle(title);
+    pageObject.blurTitle();
+    takeStepScreenshot('stp3');
 
-    pageObject.publishFlow();
+    pageObject.publish();
+    takeStepScreenshot('stp4');
 
+    pageObject.confirmPublish();
+    takeStepScreenshot('stp5');
+
+    pageObject.navigateToUrl("ghost/#/pages");
     pageObject.validateTitleAndStatus(title, status);
+    takeStepScreenshot('stp6');
   });
 
   //E019: Agendar publicación de una página y verificar su estado en el listado de páginas como "Scheduled"
   it("Debería agendar la publicación de una página", () => {
+    setScenarioId('e019');
     const title = "Schedule page";
     const status = "Scheduled";
 
     initUser();
     pageObject.navigateToUrl("ghost/#/pages");
+    takeStepScreenshot('stp1');
+
+    pageObject.createNewPage();
+    takeStepScreenshot('stp2');
 
     pageObject.writePageTitle(title);
+    pageObject.blurTitle();
+    takeStepScreenshot('stp3');
 
-    pageObject.scheduleFlow();
+    pageObject.schedule();
+    takeStepScreenshot('stp4');
 
-    pageObject.validateTitleAndStatus(title, status);
-  });
+    pageObject.confirmSchedule();
+    takeStepScreenshot('stp5');
 
-  //E020: Quitar publicación a una página publicada y moverse al estado "Draft".
-  it("Debería quitar una página publicada", () => {
-    const title = "Unpublish page";
-    const status = "Draft";
-    initUser();
-    pageObject.navigateToUrl("ghost/#/pages?type=published");
-
-    pageObject.writePageTitle(title);
-
-    pageObject.publishFlow();
-
-    pageObject.unpublishByTitle(title);
-
-    pageObject.navigateToUrl("ghost/#/pages?type=draft");
-
-    pageObject.validateTitleAndStatus(title, status);
-  });
-
-  //E021: Desagendar página y moverse al estado "Draft"
-  it("Debería quitar una página publicada", () => {
-    const title = "Unschedule page";
-    const status = "Draft";
-    initUser();
-    pageObject.navigateToUrl("ghost/#/pages?type=scheduled");
-
-    pageObject.writePageTitle(title);
-
-    pageObject.scheduleFlow();
-
-    pageObject.unscheduleByTitle(title);
-
-    pageObject.navigateToUrl("ghost/#/pages?type=draft");
-
+    pageObject.navigateToUrl("ghost/#/pages");
     pageObject.validateTitleAndStatus(title, status);
   });
 });

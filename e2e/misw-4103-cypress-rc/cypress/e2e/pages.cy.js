@@ -1,86 +1,120 @@
 import { AdminRegisterPage } from "./pageObject/AdminRegister.js";
+import {setScenarioId, takeStepScreenshot} from "../support/screenshot";
 import { Page } from "./pageObject/Page.js";
 
-// E017: Crear una página en draft y verificar su estado en el listado de páginas como "Draft".
 describe("Create a draft page", () => {
   /**
    * @type {Page} tagPage - The page object for tags.
-   */
-  let pageObject;
-  /**
-   * @type {AdminRegisterPage} adminRegisterPage - The page object for admin registration.
-   */
-  let adminRegisterPage;
-  let propertiesEnv;
+  */
+ let pageObject;
+ /**
+  * @type {AdminRegisterPage} adminRegisterPage - The page object for admin registration.
+ */
+let adminRegisterPage;
+let propertiesEnv;
 
-  const initUser = () => {
-    propertiesEnv = Cypress.env("propertiesEnv");
-    adminRegisterPage.setupAdminAccount(
-      propertiesEnv.ADMIN_NAME,
-      propertiesEnv.REGISTER_PAGE_SITE_NAME,
-      propertiesEnv.USERNAME,
-      propertiesEnv.PASSWORD
-    );
-    cy.wait(1300);
-  };
-  beforeEach(function () {
-    cy.task("initContainer").then((url) => {
-      cy.log(`Container started with URL: ${url}`);
-      Cypress.env("ghostUrl", url);
-      adminRegisterPage = new AdminRegisterPage(url);
-      pageObject = new Page(url);
-    });
-    cy.fixture("example.json").then((propertiesEnv) => {
-      Cypress.env("propertiesEnv", propertiesEnv);
-    });
+const initUser = () => {
+  propertiesEnv = Cypress.env("propertiesEnv");
+  adminRegisterPage.setupAdminAccount(
+    propertiesEnv.ADMIN_NAME,
+    propertiesEnv.REGISTER_PAGE_SITE_NAME,
+    propertiesEnv.USERNAME,
+    propertiesEnv.PASSWORD
+  );
+  cy.wait(1300);
+};
+beforeEach(function () {
+  cy.task("initContainer").then((url) => {
+    cy.log(`Container started with URL: ${url}`);
+    Cypress.env("ghostUrl", url);
+    adminRegisterPage = new AdminRegisterPage(url);
+    pageObject = new Page(url);
   });
-
-  afterEach(function () {
-    cy.task("stopContainer");
+  cy.fixture("example.json").then((propertiesEnv) => {
+    Cypress.env("propertiesEnv", propertiesEnv);
   });
+});
 
+afterEach(function () {
+  cy.task("stopContainer");
+});
+
+  // E017: Crear una página en draft y verificar su estado en el listado de páginas como "Draft".
   it("Debería crear una página en draft", () => {
+
+    setScenarioId('e017');    
     const title = "Página draft";
     const status = "Draft";
 
     initUser();
     pageObject.navigateToUrl("ghost/#/pages");
-
-    pageObject.writePageTitle(title);
-
+    takeStepScreenshot('stp1');
+    
+    pageObject.createNewPage();
+    takeStepScreenshot('stp2');
+    
+    pageObject.writePageTitle(title);  
+    takeStepScreenshot('stp3');
+    
     pageObject.navigateToUrl("ghost/#/pages");
-
     pageObject.validateTitleAndStatus(title, status);
+    takeStepScreenshot('stp4');
   });
 
   //E018: Publicar una página y verificar su estado en el listado de páginas como "Published"
   it("Debería publicar una página", () => {
+    setScenarioId('e018');
     const title = "Publish page";
     const status = "Published";
 
     initUser();
     pageObject.navigateToUrl("ghost/#/pages");
+    takeStepScreenshot('stp1');
+
+    pageObject.createNewPage();
+    takeStepScreenshot('stp2');
 
     pageObject.writePageTitle(title);
+    takeStepScreenshot('stp3');
+    
+    pageObject.publish();
+    takeStepScreenshot('stp4');
 
-    pageObject.publishFlow();
+    pageObject.confirmPublish();
+    takeStepScreenshot('stp5');
+
+    pageObject.closePublishFlow();
 
     pageObject.validateTitleAndStatus(title, status);
+    takeStepScreenshot('stp6');
   });
 
   //E019: Agendar publicación de una página y verificar su estado en el listado de páginas como "Scheduled"
   it("Debería agendar la publicación de una página", () => {
+    setScenarioId('e019');
     const title = "Schedule page";
     const status = "Scheduled";
 
     initUser();
     pageObject.navigateToUrl("ghost/#/pages");
+    takeStepScreenshot('stp1');
+
+    pageObject.createNewPage();
+    takeStepScreenshot('stp2');
 
     pageObject.writePageTitle(title);
+    takeStepScreenshot('stp3');
 
-    pageObject.scheduleFlow();
+    pageObject.schedule();
+    takeStepScreenshot('stp4');
+
+    pageObject.confirmSchedule();
+    takeStepScreenshot('stp5');
+
+    pageObject.closeScheduleFlow();
 
     pageObject.validateTitleAndStatus(title, status);
+    takeStepScreenshot('stp6');
   });
 
   //E020: Quitar publicación a una página publicada y moverse al estado "Draft".
@@ -89,11 +123,15 @@ describe("Create a draft page", () => {
     const status = "Draft";
 
     initUser();
-    pageObject.navigateToUrl("ghost/#/pages?type=published");
+    pageObject.navigateToUrl("ghost/#/pages");
 
+    pageObject.createNewPage();
+    
     pageObject.writePageTitle(title);
 
-    pageObject.publishFlow();
+    pageObject.publish();
+    pageObject.confirmPublish();
+    pageObject.closePublishFlow();
 
     pageObject.unpublishByTitle(title);
 
@@ -108,11 +146,15 @@ describe("Create a draft page", () => {
     const status = "Draft";
 
     initUser();
-    pageObject.navigateToUrl("ghost/#/pages?type=scheduled");
+    pageObject.navigateToUrl("ghost/#/pages");
+
+    pageObject.createNewPage();
 
     pageObject.writePageTitle(title);
 
-    pageObject.scheduleFlow();
+    pageObject.schedule();
+    pageObject.confirmSchedule();
+    pageObject.closeScheduleFlow();
 
     pageObject.unscheduleByTitle(title);
 
