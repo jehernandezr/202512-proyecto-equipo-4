@@ -33,7 +33,7 @@ export class Page {
         .should('exist') // valida que el título esté presente
         .parents('li') // sube al <li> que contiene ambos <a>
         .within(() => {
-            cy.get(`span.gh-content-status-${status.toLowerCase()}`) 
+            cy.get(`span[class*="gh-content-status-"]`)
             .should('contain.text', status); // valida el estado
         });
 
