@@ -14,8 +14,9 @@
 
 
 ## Enlaces y Referencias
-> [!NOTE]
-> Liste todos los enlaces que consideren relevantes o necesarios para el informe.
+> Video explicativo de la actividad: Enlace
+> Documento Estrategia de Pruebas: Enlace
+> Carpeta de evidencias: Enlace
 
 
 ---
