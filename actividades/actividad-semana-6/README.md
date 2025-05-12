@@ -14,9 +14,9 @@
 
 
 ## Enlaces y Referencias
-> Video explicativo de la actividad: Enlace
-> Documento Estrategia de Pruebas: Enlace
-> Carpeta de evidencias: Enlace
+> Video explicativo de la actividad: [Enlace](https://uniandes-my.sharepoint.com/:v:/g/personal/d_rojasb_uniandes_edu_co/EYXAjXEpgGJJhqC8DG3pflcBlBdTWhjPPXIAU5PJMXdeng?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=rTHzH1)
+> Documento Estrategia de Pruebas: [Enlace]
+> Carpeta de evidencias: [Enlace](https://uniandes-my.sharepoint.com/:f:/g/personal/d_rojasb_uniandes_edu_co/EmzbUQxjxiRBtrPGH1EOm5sBfW2C2seb7DJybVvVnFqNJQ)
 
 
 ---
