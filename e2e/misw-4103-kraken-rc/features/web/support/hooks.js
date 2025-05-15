@@ -21,7 +21,7 @@ Before(async function () {
 
   const headless = {
     "goog:chromeOptions": {
-      args: ["headless"],
+      args: [],
     },
   };
 

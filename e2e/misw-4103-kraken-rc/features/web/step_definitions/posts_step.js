@@ -1,4 +1,5 @@
-const {Given,
+const {
+    Given,
     When,
     Then} = require("@cucumber/cucumber");
 let expect;
@@ -13,17 +14,12 @@ Given("I create and publish a post with title {kraken-string} and body {kraken-s
     async function (title, bodyText) {
         const postPage = new PostPage(this.driver);
         await postPage.clickNewPostButton();
-        await takeScreenshot(this);
         await postPage.enterTitle(title);
         await postPage.enterBody(bodyText);
-        await takeScreenshot(this);
         await postPage.clickPublishButton();
-        await takeScreenshot(this);
         await postPage.clickContinueToReview();
         await postPage.confirmPublish();
-        await takeScreenshot(this);
         await postPage.closePublishPanel();
-        await takeScreenshot(this);
     }
 );
 
@@ -32,32 +28,26 @@ Given(
     async function (title, bodyText) {
         const postPage = new PostPage(this.driver);
         await postPage.clickNewPostButton();
-        await takeScreenshot(this);
         await postPage.enterTitle(title);
         await postPage.enterBody(bodyText);
-        await takeScreenshot(this);
         await postPage.clickBackToPosts();
-        await takeScreenshot(this);
     }
 );
 
 When("I click on new post button", async function () {
     await new PostPage(this.driver).clickNewPostButton();
-    await takeScreenshot(this);
 });
 
-When("I enter post title {kraken-string}", async function (title) {
-    await new PostPage(this.driver).enterTitle(title);
+When("I enter post title {kraken-string}", async function (text) {
+    await new PostPage(this.driver).enterTitle(text);
 });
 
 When("I enter post body {kraken-string}", async function (bodyText) {
     await new PostPage(this.driver).enterBody(bodyText);
-    await takeScreenshot(this);
 });
 
 When("I click on publish button", async function () {
     await new PostPage(this.driver).clickPublishButton();
-    await takeScreenshot(this);
 });
 
 When("I click on continue to review", async function () {
@@ -66,7 +56,6 @@ When("I click on continue to review", async function () {
 
 When("I confirm publish post", async function () {
     await new PostPage(this.driver).confirmPublish();
-    await takeScreenshot(this);
 });
 
 When("I close publish panel", async function () {
@@ -75,134 +64,116 @@ When("I close publish panel", async function () {
 
 When("I click on posts menu", async function () {
     await new PostPage(this.driver).clickPostsMenu();
-    await takeScreenshot(this);
 });
 
 When("I click on edit button of the first post", async function () {
     await new PostPage(this.driver).clickEditFirstPost();
-    await takeScreenshot(this);
 });
 
 When("I edit post title {kraken-string}", async function (title) {
     await new PostPage(this.driver).editTitle(title);
-    await takeScreenshot(this);
 });
 
 When("I edit post body {kraken-string}", async function (bodyText) {
     await new PostPage(this.driver).editBody(bodyText);
-    await takeScreenshot(this);
 });
 
 When("I click on analytics button of the first post", async function () {
     await new PostPage(this.driver).clickAnalyticsButton();
-    await takeScreenshot(this);
 });
 
 When("I click on actions button", async function () {
     await new PostPage(this.driver).clickActionsButton();
-    await takeScreenshot(this);
 });
 
 When("I click on edit post option from actions button", async function () {
     await new PostPage(this.driver).clickEditPostOption();
-    await takeScreenshot(this);
 });
 
 When("I click on leave button", async function () {
     await new PostPage(this.driver).clickLeaveButton();
-    await takeScreenshot(this);
 });
 
 When("I click on update button", async function () {
     await new PostPage(this.driver).clickUpdateButton();
-    await takeScreenshot(this);
 });
 
 When("I go to posts page", async function () {
     await new PostPage(this.driver).goToPostsPage(this.apiUrl);
-    await takeScreenshot(this);
 });
 
 When("I click on back to posts", async function () {
     await new PostPage(this.driver).clickBackToPosts();
-    await takeScreenshot(this);
 });
 
 When("I click on delete post option from actions button", async function () {
     await new PostPage(this.driver).clickDeletePostOption();
-    await takeScreenshot(this);
 });
 
 When("I click on delete button", async function () {
     await new PostPage(this.driver).clickDeleteButton();
-    await takeScreenshot(this);
 });
 
 When("I click on the published post with title {kraken-string}",
     async function (title) {
         await new PostPage(this.driver).ClickOnPublishedPostByTitle(title);
-        await takeScreenshot(this);
     }
 );
 
 When("I open the post settings sidebar", async function () {
     await new PostPage(this.driver).openPostSettingsSidebar();
-    await takeScreenshot(this);
 });
 
 When("I click on delete post button", async function () {
     const page = new PostPage(this.driver);
     await page.clickOnDeleteButton();
-    await takeScreenshot(this);
 });
 
 When("I click on delete post to confirm", async function () {
     await new PostPage(this.driver).clickOnDeleteToConfirm();
-    await takeScreenshot(this);
 });
 
 When("I right click on the draft post with title {kraken-string}",
     async function (title) {
         await new PostPage(this.driver).rightClickOnDraftPostByTitle(title);
-        await takeScreenshot(this);
     }
 );
 
 When("I click on delete option button", async function () {
     await new PostPage(this.driver).clickDeleteOptionButton();
-    await takeScreenshot(this);
 });
 
 When("I click on delete to confirm", async function () {
     await new PostPage(this.driver).clickDeleteToConfirm();
-    await takeScreenshot(this);
 });
 
 Then(
     "I should see that the post title is {kraken-string} and status is Published",
     async function (title) {
         await new PostPage(this.driver).assertPublishedPostExists(title);
-        await takeScreenshot(this);
     }
 );
 
 Then("I should not see the published post with title {kraken-string}",
     async function (title) {
         await new PostPage(this.driver).assertPublishedPostNotExists(title);
-        await takeScreenshot(this);
     }
 );
 
 Then("I should see that the post title is {kraken-string} and status is Draft",
     async function (title) {
         await new PostPage(this.driver).assertDraftPostExists(title);
-        await takeScreenshot(this);
     }
 );
 
 Then("I should not see the draft post with title {kraken-string}",
     async function (title) {
         await new PostPage(this.driver).assertDraftPostNotExists(title);
-        await takeScreenshot(this);
+    }
+);
+
+Then("I should not see the publish button",
+    async function () {
+        await new PostPage(this.driver).assertPublishButtonNotExists();
     }
 );
