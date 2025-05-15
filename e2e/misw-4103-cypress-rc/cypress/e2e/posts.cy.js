@@ -30,8 +30,7 @@ describe('Posts', () => {
         cy.task("stopContainer");
     });
 
-    it('E006 - Como autor creo un nuevo post y lo publico', () => {
-        setScenarioId('e006');
+    it('E006.1 - Como autor creo un nuevo post con titulos naughty y lo publico', () => {
         propertiesEnv = Cypress.env("propertiesEnv");
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
@@ -41,31 +40,74 @@ describe('Posts', () => {
             propertiesEnv.USERNAME,
             propertiesEnv.PASSWORD
         );
-        // WHEN: I click on new post button
-        postsPage.clickNewPost();
-        takeStepScreenshot('stp1');
-        // AND: I enter post title
-        // AND: I enter post body
-        postsPage.enterTitlePost(titleNewPost);
-        postsPage.enterBodyPost(bodyTextPost);
-        takeStepScreenshot('stp2');
-        // AND: I click on publish button
-        // AND: I click on continue to review
-        // AND: I confirm publish post
-        // AND: I close publish panel
-        postsPage.clickOnPublishButton();
-        postsPage.reviewNewPost();
-        postsPage.publishNewPost();
-        takeStepScreenshot('stp3');
-        postsPage.closePublishPanel();
-        takeStepScreenshot('stp4');
-        // THEN: I should see that the post title and status is Published
-        postsPage.verifyPostExists(titleNewPost, 'Published');
-        takeStepScreenshot('stp5');
+        postsPage.getMockaroo('post_title_naughty').then((response) => {
+            const titles = response.body;
+            cy.log("🦘 Mockaroo Titles:", JSON.stringify(titles));
+
+            // AND: Creo y publico un post para cada título
+            for (const titleObj of titles) {
+                const title = titleObj.title;
+                // WHEN: I click on new post button
+                postsPage.clickNewPost();
+                // AND: I enter post title
+                // AND: I enter post body
+                postsPage.enterTitlePost(title);
+                postsPage.enterBodyPost(bodyTextPost);
+                // AND: I click on publish button
+                // AND: I click on continue to review
+                // AND: I confirm publish post
+                // AND: I close publish panel
+                postsPage.clickOnPublishButton();
+                postsPage.reviewNewPost();
+                postsPage.publishNewPost();
+                postsPage.closePublishPanel();
+                // THEN: I should see that the post title and status is Published
+                postsPage.verifyPostExists(title, 'Published');
+            }
+        });
+    });
+
+    it('E006.2 - Como autor creo un nuevo post con body text naughty y lo publico', () => {
+        propertiesEnv = Cypress.env("propertiesEnv");
+        // GIVEN: I navigate to the Ghost admin page
+        // AND: I login to Ghost with user and password
+        adminRegisterPage.setupAdminAccount(
+            propertiesEnv.ADMIN_NAME,
+            propertiesEnv.REGISTER_PAGE_SITE_NAME,
+            propertiesEnv.USERNAME,
+            propertiesEnv.PASSWORD
+        );
+        postsPage.getMockaroo('body_text_naughty').then((response) => {
+            const bodyTexts = response.body;
+            cy.log("🦘 Mockaroo Body Text:", JSON.stringify(bodyTexts));
+
+            // AND: Creo y publico un post para cada título
+            for (const bodyTextObj of bodyTexts) {
+                const bodyText = bodyTextObj.body_text;
+                // WHEN: I click on new post button
+                postsPage.clickNewPost();
+                // AND: I enter post title
+                // AND: I enter post body
+                postsPage.enterTitlePost(titleNewPost);
+                postsPage.enterBodyPost(bodyText);
+                // AND: I click on publish button
+                // AND: I click on continue to review
+                // AND: I confirm publish post
+                // AND: I close publish panel
+                postsPage.clickOnPublishButton();
+                postsPage.reviewNewPost();
+                postsPage.publishNewPost();
+                postsPage.closePublishPanel();
+                // THEN: I should see that the post title and status is Published
+                postsPage.goToPosts();
+                postsPage.ClickOnListedPost(titleNewPost, 'Published')
+                postsPage.verifyPostBodyContent(bodyText);
+                postsPage.goToPosts();
+            }
+        });
     });
 
     it('E007 - Como autor elimino un published post', () => {
-        setScenarioId('e007');
         propertiesEnv = Cypress.env("propertiesEnv");
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
@@ -77,37 +119,27 @@ describe('Posts', () => {
         );
         // AND: I create and publish a post
         postsPage.clickNewPost();
-        takeStepScreenshot('stp1');
         postsPage.enterTitlePost(titleDeletePublishedPost);
         postsPage.enterBodyPost(bodyTextPost);
-        takeStepScreenshot('stp2');
         postsPage.clickOnPublishButton();
         postsPage.reviewNewPost();
         postsPage.publishNewPost();
-        takeStepScreenshot('stp3');
         postsPage.closePublishPanel();
-        takeStepScreenshot('stp4');
         // AND: I go to Post page
         postsPage.goToPosts();
-        takeStepScreenshot('stp5');
         // WHEN: I click on the published post with title
         postsPage.ClickOnListedPost(titleDeletePublishedPost, 'Published')
-        takeStepScreenshot('stp6');
         // AND: I click to the sidebar button
         postsPage.openPostSettingsSidebar()
-        takeStepScreenshot('stp7');
         // AND: I delete the published post
         postsPage.clickOnDeleteButton()
         postsPage.clickOnDeleteToConfirm()
-        takeStepScreenshot('stp8');
         // THEN: I should not see the draft post with title
         postsPage.verifyPostNotExists(titleDeletePublishedPost, 'Published')
         postsPage.goToPosts();
-        takeStepScreenshot('stp9');
     })
 
     it('E008 - Como autor creo un draft post', () => {
-        setScenarioId('e008');
         propertiesEnv = Cypress.env("propertiesEnv");
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
@@ -119,21 +151,17 @@ describe('Posts', () => {
         );
         // WHEN: I click on new post button
         postsPage.clickNewPost();
-        takeStepScreenshot('stp1');
         // AND: I enter post title
         // AND: I enter post body
         postsPage.enterTitlePost(titleDraftPost);
         postsPage.enterBodyPost(bodyTextPost);
-        takeStepScreenshot('stp2');
         // AND: I click on back to posts
         postsPage.goToPosts()
         // THEN: I should see that the post title and status is Draft
         postsPage.verifyPostExists(titleDraftPost, 'Draft')
-        takeStepScreenshot('stp3');
     });
 
     it('E009 - Como autor elimino un draft post', () => {
-        setScenarioId('e009');
         propertiesEnv = Cypress.env("propertiesEnv");
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
@@ -145,27 +173,20 @@ describe('Posts', () => {
         );
         // AND: I create and publish a post
         postsPage.clickNewPost();
-        takeStepScreenshot('stp1');
         postsPage.enterTitlePost(titleDeleteDraftPost);
         postsPage.enterBodyPost(bodyTextPost);
-        takeStepScreenshot('stp2');
         // AND: I go to Post page
         postsPage.goToPosts();
-        takeStepScreenshot('stp3');
         // WHEN: I right click on the published post with title
         postsPage.rightClickOnListedPost(titleDeleteDraftPost, 'Draft')
-        takeStepScreenshot('stp4');
         // AND: I click and confirm to delete the post
         postsPage.deletePost()
-        takeStepScreenshot('stp5');
         // THEN: I should not see the draft post with title
         postsPage.verifyPostNotExists(titleDeleteDraftPost, 'Draft')
         postsPage.goToPosts();
-        takeStepScreenshot('stp6');
     })
 
     it('E010 - Como autor edito y republico un published post', () => {
-        setScenarioId('e010');
         propertiesEnv = Cypress.env("propertiesEnv");
         // GIVEN: I navigate to the Ghost admin page
         // AND: I login to Ghost with user and password
@@ -177,37 +198,26 @@ describe('Posts', () => {
         );
         // AND: I create and publish a post
         postsPage.clickNewPost();
-        takeStepScreenshot('stp1');
         postsPage.enterTitlePost(titleNewPost);
         postsPage.enterBodyPost(bodyTextPost);
-        takeStepScreenshot('stp2');
         postsPage.clickOnPublishButton();
         postsPage.reviewNewPost();
         postsPage.publishNewPost();
-        takeStepScreenshot('stp3');
         postsPage.closePublishPanel();
-        takeStepScreenshot('stp4');
         // AND: I go to Post page
         postsPage.goToPosts();
-        takeStepScreenshot('stp5');
         // WHEN: I click on analytics button of the first post
         postsPage.clickAnalyticsButton()
-        takeStepScreenshot('stp6');
         // AND: I click on edit post option from actions button
         postsPage.clickEditPostFromActions();
-        takeStepScreenshot('stp7');
         // AND: I edit post title and body
         postsPage.enterTitlePost(titleEditPublishedPost);
         postsPage.enterBodyPost(bodyEditTextPost);
-        takeStepScreenshot('stp8');
         // AND: I click on update button
         postsPage.clickUpdatePost();
-        takeStepScreenshot('stp09');
         // AND: I go to Post page
         postsPage.goToPosts();
-        takeStepScreenshot('stp10');
         // THEN: I should see that the post title and status is Published
         postsPage.verifyPostExists(titleEditPublishedPost, 'Published')
-        takeStepScreenshot('stp11');
     })
 })

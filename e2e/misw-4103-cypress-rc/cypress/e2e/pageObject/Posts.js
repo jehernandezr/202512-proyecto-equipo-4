@@ -8,12 +8,12 @@ export class PostPage {
     }
 
     enterTitlePost(title) {
-        cy.get('.gh-editor-title').clear().type(title);
+        cy.get('.gh-editor-title').clear().type(title, {parseSpecialCharSequences: false});
     }
 
     enterBodyPost(description) {
         cy.get('[data-lexical-editor="true"]').then(($editors) => {
-            cy.wrap($editors[0]).clear().type(description);
+            cy.wrap($editors[0]).clear().type(description, {parseSpecialCharSequences: false});
         });
     }
 
@@ -73,12 +73,12 @@ export class PostPage {
     verifyPostExists(title, status) {
         cy.visit(`${this.apiUrl}/ghost/#/posts`);
         cy.wait(500);
-        cy.get('.gh-posts-list-item').each(($el) => {
-            const titleText = $el.find(title).text().trim();
-            const statusText = $el.find(status).text().trim();
-            if (titleText === title && statusText === status) {
+        cy.get('.gh-posts-list-item-group').each(($el) => {
+            const titleText = $el.find('.gh-content-entry-title').text().trim();
+            const statusText = $el.find('.gh-content-status span').text().trim().toLowerCase();
+            if (titleText === title && statusText === status.toLowerCase()) {
                 expect(titleText).to.eq(title);
-                expect(statusText).to.eq(status);
+                expect(statusText).to.eq(status.toLowerCase());
                 return false;
             }
         });
@@ -92,6 +92,13 @@ export class PostPage {
             if (titleEl === title && statusEl.toLowerCase() === status.toLowerCase()) {
                 throw new Error(`Found a ${status.toLowerCase()} post with title "${title}", but it should not exist.`);
             }
+        });
+    }
+
+    verifyPostBodyContent(description) {
+        cy.get('[data-lexical-editor="true"]').then(($editors) => {
+            const actualText = $editors[0].innerText.trim();
+            expect(actualText).to.eq(description);
         });
     }
 
@@ -128,5 +135,11 @@ export class PostPage {
             .scrollIntoView()
             .should('be.visible')
             .click({force: true});
+    }
+
+    getMockaroo(schemaName) {
+        const apiKey = 'ce5db0d0';
+        const url = `https://my.api.mockaroo.com/${schemaName}.json?key=${apiKey}`;
+        return cy.request('GET', url);
     }
 }
