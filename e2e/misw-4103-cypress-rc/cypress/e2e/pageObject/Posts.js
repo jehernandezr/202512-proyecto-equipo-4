@@ -1,5 +1,6 @@
 import {faker} from '@faker-js/faker'
 
+
 export class PostPage {
     constructor(apiUrl) {
         this.apiUrl = apiUrl;
@@ -108,15 +109,6 @@ export class PostPage {
         cy.get('.gh-post-list-cta.stats').first().click({force: true});
     }
 
-    clickEditPostFromActions() {
-        cy.get('[data-test-button="analytics-actions"]').first().click({force: true});
-        cy.get('.edit-post').first().click({force: true});
-    }
-
-    clickUpdatePost() {
-        cy.get('[data-test-button="publish-save"]').first().click({force: true});
-    }
-
     openPostSettingsSidebar() {
         cy.get('[data-test-psm-trigger]')
             .should('be.visible')
@@ -162,7 +154,6 @@ export class PostPage {
             faker.internet.emoji + faker.internet.emoji + faker.internet.emoji,
             faker.image.avatar(),
             faker.image.urlPicsumPhotos(),
-            faker.date.anytime(),
             faker.location.nearbyGPSCoordinate(),
             faker.system.networkInterface({interfaceSchema: 'mac'}),
         ];
@@ -184,10 +175,6 @@ export class PostPage {
             .type(text, {parseSpecialCharSequences: false, force: true});
     }
 
-    viewPost() {
-        cy.get('.modal-body').first().click({force: true});
-    }
-
     verifyExcerptText(expected) {
         cy.get('textarea[name="post-setting-custom-excerpt"]')
             .should('be.visible')
@@ -195,5 +182,11 @@ export class PostPage {
             .then((actualText) => {
                 expect(actualText.trim()).to.eq(expected);
             });
+    }
+
+    verifyExcerptLimitError() {
+        cy.get('.gh-alert-content')
+            .should('be.visible')
+            .and('contain.text', 'Validation failed: Excerpt cannot be longer than 300 characters.');
     }
 }

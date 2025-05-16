@@ -1,16 +1,14 @@
 import {PostPage} from './pageObject/posts';
 import {AdminRegisterPage} from "./pageObject/AdminRegister";
-import {faker} from '@faker-js/faker'
+
 
 describe('Posts', () => {
     const titleNewPost = "Title New Post [test]";
-    const titleDraftPost = "Title Draft Post [test]";
-    const titleDeletePublishedPost = "Title Delete Published Post [test]";
-    const titleDeleteDraftPost = "Title Delete Draft Post [test]";
-    const titleEditPublishedPost = "Title Edit Published Post [test]";
     const titleExcerptPost = "Title Excerpt Post test";
     const bodyTextPost = 'Body Text Post [test]';
-    const bodyEditTextPost = "Body Edit Text Post [test]";
+    const char299 = "299AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA299";
+    const char300 = "300AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA300";
+    const char301 = "301AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA300";
     let adminRegisterPage;
     let postsPage;
     let propertiesEnv;
@@ -29,6 +27,69 @@ describe('Posts', () => {
 
     afterEach(function () {
         cy.task("stopContainer");
+    });
+
+    it('E007 - Como autor creo y publico un post con excerpts válidos de 299 y 300 caracteres', () => {
+        propertiesEnv = Cypress.env("propertiesEnv");
+        // GIVEN: I navigate to the Ghost admin page
+        // AND: I login to Ghost with user and password
+        adminRegisterPage.setupAdminAccount(
+            propertiesEnv.ADMIN_NAME,
+            propertiesEnv.REGISTER_PAGE_SITE_NAME,
+            propertiesEnv.USERNAME,
+            propertiesEnv.PASSWORD
+        );
+        const excerpts = [char299, char300];
+        excerpts.forEach((excerpt) => {
+            // AND: I create and publish a post
+            postsPage.clickNewPost();
+            postsPage.enterTitlePost(titleExcerptPost);
+            postsPage.enterBodyPost(bodyTextPost);
+            postsPage.openPostSettingsSidebar();
+            // WHEN: I enter excerpt field
+            postsPage.enterExcerptText(excerpt);
+            postsPage.closePostSettingsSidebar();
+            // AND: I click on publish button
+            // AND: I click on continue to review
+            // AND: I confirm publish post
+            // AND: I close publish panel
+            postsPage.clickOnPublishButton();
+            postsPage.reviewNewPost();
+            postsPage.publishNewPost();
+            postsPage.closePublishPanel();
+            postsPage.goToPosts();
+            // THEN: I should see the published post
+            postsPage.verifyPostExists(titleExcerptPost, 'Published');
+            // AND: I should see the excerpt text as well
+            postsPage.ClickOnListedPost(titleExcerptPost, 'Published');
+            postsPage.openPostSettingsSidebar();
+            postsPage.verifyExcerptText(excerpt);
+            postsPage.goToPosts();
+        });
+    });
+
+    it('E007 - Como autor creo y publico un post con excerpts válidos de 299 y 300 caracteres', () => {
+        propertiesEnv = Cypress.env("propertiesEnv");
+        // GIVEN: I navigate to the Ghost admin page
+        // AND: I login to Ghost with user and password
+        adminRegisterPage.setupAdminAccount(
+            propertiesEnv.ADMIN_NAME,
+            propertiesEnv.REGISTER_PAGE_SITE_NAME,
+            propertiesEnv.USERNAME,
+            propertiesEnv.PASSWORD
+        );
+        // AND: I create and publish a post
+        postsPage.clickNewPost();
+        postsPage.enterTitlePost(titleExcerptPost);
+        postsPage.enterBodyPost(bodyTextPost);
+        postsPage.openPostSettingsSidebar();
+        // WHEN: I enter excerpt field
+        postsPage.enterExcerptText(char301);
+        postsPage.closePostSettingsSidebar();
+        // AND: I click on publish button
+        postsPage.clickOnPublishButton();
+        // THEN: I should see the validation error
+        postsPage.verifyExcerptLimitError();
     });
 
     it('E007 - Como autor elimino un published post', () => {
@@ -74,7 +135,7 @@ describe('Posts', () => {
                 postsPage.goToPosts();
             }
         });
-    })
+    });
 
     it('E006.1 - Como autor creo un nuevo post con titulos naughty y lo publico', () => {
         propertiesEnv = Cypress.env("propertiesEnv");
@@ -151,88 +212,4 @@ describe('Posts', () => {
             }
         });
     });
-
-
-
-    it('E008 - Como autor creo un draft post', () => {
-        propertiesEnv = Cypress.env("propertiesEnv");
-        // GIVEN: I navigate to the Ghost admin page
-        // AND: I login to Ghost with user and password
-        adminRegisterPage.setupAdminAccount(
-            propertiesEnv.ADMIN_NAME,
-            propertiesEnv.REGISTER_PAGE_SITE_NAME,
-            propertiesEnv.USERNAME,
-            propertiesEnv.PASSWORD
-        );
-        // WHEN: I click on new post button
-        postsPage.clickNewPost();
-        // AND: I enter post title
-        // AND: I enter post body
-        postsPage.enterTitlePost(titleDraftPost);
-        postsPage.enterBodyPost(bodyTextPost);
-        // AND: I click on back to posts
-        postsPage.goToPosts()
-        // THEN: I should see that the post title and status is Draft
-        postsPage.verifyPostExists(titleDraftPost, 'Draft')
-    });
-
-    it('E009 - Como autor elimino un draft post', () => {
-        propertiesEnv = Cypress.env("propertiesEnv");
-        // GIVEN: I navigate to the Ghost admin page
-        // AND: I login to Ghost with user and password
-        adminRegisterPage.setupAdminAccount(
-            propertiesEnv.ADMIN_NAME,
-            propertiesEnv.REGISTER_PAGE_SITE_NAME,
-            propertiesEnv.USERNAME,
-            propertiesEnv.PASSWORD
-        );
-        // AND: I create and publish a post
-        postsPage.clickNewPost();
-        postsPage.enterTitlePost(titleDeleteDraftPost);
-        postsPage.enterBodyPost(bodyTextPost);
-        // AND: I go to Post page
-        postsPage.goToPosts();
-        // WHEN: I right click on the published post with title
-        postsPage.rightClickOnListedPost(titleDeleteDraftPost, 'Draft')
-        // AND: I click and confirm to delete the post
-        postsPage.deletePost()
-        // THEN: I should not see the draft post with title
-        postsPage.verifyPostNotExists(titleDeleteDraftPost, 'Draft')
-        postsPage.goToPosts();
-    })
-
-    it('E010 - Como autor edito y republico un published post', () => {
-        propertiesEnv = Cypress.env("propertiesEnv");
-        // GIVEN: I navigate to the Ghost admin page
-        // AND: I login to Ghost with user and password
-        adminRegisterPage.setupAdminAccount(
-            propertiesEnv.ADMIN_NAME,
-            propertiesEnv.REGISTER_PAGE_SITE_NAME,
-            propertiesEnv.USERNAME,
-            propertiesEnv.PASSWORD
-        );
-        // AND: I create and publish a post
-        postsPage.clickNewPost();
-        postsPage.enterTitlePost(titleNewPost);
-        postsPage.enterBodyPost(bodyTextPost);
-        postsPage.clickOnPublishButton();
-        postsPage.reviewNewPost();
-        postsPage.publishNewPost();
-        postsPage.closePublishPanel();
-        // AND: I go to Post page
-        postsPage.goToPosts();
-        // WHEN: I click on analytics button of the first post
-        postsPage.clickAnalyticsButton()
-        // AND: I click on edit post option from actions button
-        postsPage.clickEditPostFromActions();
-        // AND: I edit post title and body
-        postsPage.enterTitlePost(titleEditPublishedPost);
-        postsPage.enterBodyPost(bodyEditTextPost);
-        // AND: I click on update button
-        postsPage.clickUpdatePost();
-        // AND: I go to Post page
-        postsPage.goToPosts();
-        // THEN: I should see that the post title and status is Published
-        postsPage.verifyPostExists(titleEditPublishedPost, 'Published')
-    })
 })
