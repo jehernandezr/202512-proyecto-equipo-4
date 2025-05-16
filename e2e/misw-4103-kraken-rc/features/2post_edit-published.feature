@@ -6,13 +6,12 @@ Feature: Edit a published Post
   @user1 @web @requiresRegisterAndLogin
   Scenario: E010 - Como autor edito y republico un published post
     Given I navigate to page as loged admin
-    And I set the screenshot id to "e010"
     And I create and publish a post with title "<TITLE_NEW_POST>" and body "<BODY_TEXT_POST>"
     And I click on analytics button of the first post
     And I click on actions button
     When I click on edit post option from actions button
-    And I edit post title "<TITLE_EDIT_PUBLISHED_POST>"
+    And I edit post title "$string_1"
     And I edit post body "<BODY_EDIT_TEXT_POST>"
     And I click on update button
     And I go to posts page
-    Then I should see that the post title is "<TITLE_EDIT_PUBLISHED_POST>" and status is Published
+    Then I should see that the post title is "$$string_1" and status is Published
