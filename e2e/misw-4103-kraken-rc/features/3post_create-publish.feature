@@ -4,7 +4,7 @@ Feature: Create and Publish a new Post
   So that it appears publicly on my site
 
   @user1 @web @requiresRegisterAndLogin
-  Scenario Outline: E006 - Prueba de borde con títulos de post cercanos al límite de 255 caracteres
+  Scenario Outline: E0066.2 - Prueba de borde con títulos de post cercanos al límite de 255+1 caracteres
     Given I navigate to page as loged admin
     When I click on new post button
     And I enter post title "<title>"

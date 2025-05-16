@@ -4,7 +4,7 @@ Feature: Create and Publish a new Post
   So that it appears publicly on my site
 
   @user1 @web @requiresRegisterAndLogin
-  Scenario Outline: E006 - Prueba de borde con títulos de post cercanos al límite de 255 caracteres
+  Scenario Outline: E006.1 - Prueba de borde con títulos de post cercanos al límite de 255-1 y 255 caracteres
     Given I navigate to page as loged admin
     When I click on new post button
     And I enter post title "<title>"
@@ -14,7 +14,7 @@ Feature: Create and Publish a new Post
     And I confirm publish post
     And I close publish panel
     Then I should see that the post title is "<title>" and status is Published
-    And I wait
+    And I wait for 1 seconds
 
     Examples:
       | title       |
