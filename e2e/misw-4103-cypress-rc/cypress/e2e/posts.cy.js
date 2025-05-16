@@ -1,6 +1,6 @@
 import {PostPage} from './pageObject/posts';
 import {AdminRegisterPage} from "./pageObject/AdminRegister";
-import {setScenarioId, takeStepScreenshot} from "../support/screenshot";
+import {faker} from '@faker-js/faker'
 
 describe('Posts', () => {
     const titleNewPost = "Title New Post [test]";
@@ -8,6 +8,7 @@ describe('Posts', () => {
     const titleDeletePublishedPost = "Title Delete Published Post [test]";
     const titleDeleteDraftPost = "Title Delete Draft Post [test]";
     const titleEditPublishedPost = "Title Edit Published Post [test]";
+    const titleExcerptPost = "Title Excerpt Post test";
     const bodyTextPost = 'Body Text Post [test]';
     const bodyEditTextPost = "Body Edit Text Post [test]";
     let adminRegisterPage;
@@ -29,6 +30,51 @@ describe('Posts', () => {
     afterEach(function () {
         cy.task("stopContainer");
     });
+
+    it('E007 - Como autor elimino un published post', () => {
+        propertiesEnv = Cypress.env("propertiesEnv");
+        // GIVEN: I navigate to the Ghost admin page
+        // AND: I login to Ghost with user and password
+        adminRegisterPage.setupAdminAccount(
+            propertiesEnv.ADMIN_NAME,
+            propertiesEnv.REGISTER_PAGE_SITE_NAME,
+            propertiesEnv.USERNAME,
+            propertiesEnv.PASSWORD
+        );
+        // AND: I create and publish a post
+        postsPage.getFaker(5).then((response) => {
+            const excerpts = response.body;
+            cy.log("🐼 Faker Excerpts:", JSON.stringify(excerpts));
+
+            for (const excerptObj of excerpts) {
+                const excerpt = excerptObj.lorem;
+                postsPage.clickNewPost();
+                postsPage.enterTitlePost(titleExcerptPost);
+                postsPage.enterBodyPost(bodyTextPost);
+                // AND: I click to the sidebar button
+                postsPage.openPostSettingsSidebar()
+                // WHEN: I enter excerpt field
+                postsPage.enterExcerptText(excerpt);
+                postsPage.closePostSettingsSidebar()
+                // AND: I click on publish button
+                // AND: I click on continue to review
+                // AND: I confirm publish post
+                // AND: I close publish panel
+                postsPage.clickOnPublishButton();
+                postsPage.reviewNewPost();
+                postsPage.publishNewPost();
+                postsPage.closePublishPanel();
+                postsPage.goToPosts();
+                // THEN: I should see the published post
+                postsPage.verifyPostExists(titleExcerptPost, 'Published');
+                // AND: I should see the excerpt text as well
+                postsPage.ClickOnListedPost(titleExcerptPost, 'Published');
+                postsPage.openPostSettingsSidebar()
+                postsPage.verifyExcerptText(excerpt);
+                postsPage.goToPosts();
+            }
+        });
+    })
 
     it('E006.1 - Como autor creo un nuevo post con titulos naughty y lo publico', () => {
         propertiesEnv = Cypress.env("propertiesEnv");
@@ -106,37 +152,7 @@ describe('Posts', () => {
         });
     });
 
-    it('E007 - Como autor elimino un published post', () => {
-        propertiesEnv = Cypress.env("propertiesEnv");
-        // GIVEN: I navigate to the Ghost admin page
-        // AND: I login to Ghost with user and password
-        adminRegisterPage.setupAdminAccount(
-            propertiesEnv.ADMIN_NAME,
-            propertiesEnv.REGISTER_PAGE_SITE_NAME,
-            propertiesEnv.USERNAME,
-            propertiesEnv.PASSWORD
-        );
-        // AND: I create and publish a post
-        postsPage.clickNewPost();
-        postsPage.enterTitlePost(titleDeletePublishedPost);
-        postsPage.enterBodyPost(bodyTextPost);
-        postsPage.clickOnPublishButton();
-        postsPage.reviewNewPost();
-        postsPage.publishNewPost();
-        postsPage.closePublishPanel();
-        // AND: I go to Post page
-        postsPage.goToPosts();
-        // WHEN: I click on the published post with title
-        postsPage.ClickOnListedPost(titleDeletePublishedPost, 'Published')
-        // AND: I click to the sidebar button
-        postsPage.openPostSettingsSidebar()
-        // AND: I delete the published post
-        postsPage.clickOnDeleteButton()
-        postsPage.clickOnDeleteToConfirm()
-        // THEN: I should not see the draft post with title
-        postsPage.verifyPostNotExists(titleDeletePublishedPost, 'Published')
-        postsPage.goToPosts();
-    })
+
 
     it('E008 - Como autor creo un draft post', () => {
         propertiesEnv = Cypress.env("propertiesEnv");

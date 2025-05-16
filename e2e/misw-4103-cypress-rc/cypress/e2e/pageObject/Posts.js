@@ -1,3 +1,5 @@
+import {faker} from '@faker-js/faker'
+
 export class PostPage {
     constructor(apiUrl) {
         this.apiUrl = apiUrl;
@@ -122,6 +124,13 @@ export class PostPage {
         cy.wait(500);
     }
 
+    closePostSettingsSidebar() {
+        cy.get('[data-test-psm-trigger]')
+            .should('be.visible')
+            .click();
+        cy.wait(500);
+    }
+
     clickOnDeleteButton() {
         cy.get('[data-test-button="delete-post"]')
             .scrollIntoView()
@@ -141,5 +150,50 @@ export class PostPage {
         const apiKey = 'ce5db0d0';
         const url = `https://my.api.mockaroo.com/${schemaName}.json?key=${apiKey}`;
         return cy.request('GET', url);
+    }
+
+    getFaker(size) {
+        const types = [
+            faker.lorem.paragraphs,
+            faker.lorem.sentences,
+            faker.lorem.words,
+            faker.string.uuid,
+            faker.string.symbol({min: 10, max: 100}),
+            faker.internet.emoji + faker.internet.emoji + faker.internet.emoji,
+            faker.image.avatar(),
+            faker.image.urlPicsumPhotos(),
+            faker.date.anytime(),
+            faker.location.nearbyGPSCoordinate(),
+            faker.system.networkInterface({interfaceSchema: 'mac'}),
+        ];
+        const pool = [];
+        for (let i = 0; i < size; i++) {
+            const randomType = faker.helpers.arrayElement(types);
+            const value = typeof randomType === 'function' ? randomType() : randomType;
+            pool.push({lorem: value});
+        }
+        return new Cypress.Promise((resolve) => {
+            resolve({body: pool});
+        });
+    }
+
+    enterExcerptText(text) {
+        cy.get('textarea[name="post-setting-custom-excerpt"]')
+            .scrollIntoView()
+            .click({force: true})
+            .type(text, {parseSpecialCharSequences: false, force: true});
+    }
+
+    viewPost() {
+        cy.get('.modal-body').first().click({force: true});
+    }
+
+    verifyExcerptText(expected) {
+        cy.get('textarea[name="post-setting-custom-excerpt"]')
+            .should('be.visible')
+            .invoke('val')
+            .then((actualText) => {
+                expect(actualText.trim()).to.eq(expected);
+            });
     }
 }
