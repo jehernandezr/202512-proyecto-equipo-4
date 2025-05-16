@@ -77,8 +77,7 @@ describe('Posts', () => {
             propertiesEnv.USERNAME,
             propertiesEnv.PASSWORD
         );
-        postsPage.getMockaroo('body_text_naughty').then((response) => {
-            const bodyTexts = response.body;
+        cy.fixture('body_text_naughty.json').then((bodyTexts) => {
             cy.log("🦘 Mockaroo Body Text:", JSON.stringify(bodyTexts));
 
             // AND: Creo y publico un post para cada título
