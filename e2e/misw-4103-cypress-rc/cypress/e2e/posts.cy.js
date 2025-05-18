@@ -29,51 +29,6 @@ describe('Posts', () => {
         cy.task("stopContainer");
     });
 
-    it('E0022.3 - Ingresar un extracto de post naughty y publicarlo', () => {
-        propertiesEnv = Cypress.env("propertiesEnv");
-        // GIVEN: I navigate to the Ghost admin page
-        // AND: I login to Ghost with user and password
-        adminRegisterPage.setupAdminAccount(
-            propertiesEnv.ADMIN_NAME,
-            propertiesEnv.REGISTER_PAGE_SITE_NAME,
-            propertiesEnv.USERNAME,
-            propertiesEnv.PASSWORD
-        );
-        // AND: I get the Faker datappol using pseudorandom data
-        postsPage.getFaker(5).then((response) => {
-            const excerpts = response.body;
-            cy.log("🐼 Faker Excerpts:", JSON.stringify(excerpts));
-            // AND: I create and publish a post
-            for (const excerptObj of excerpts) {
-                const excerpt = excerptObj.lorem;
-                postsPage.clickNewPost();
-                postsPage.enterTitlePost(titleExcerptPost);
-                postsPage.enterBodyPost(bodyTextPost);
-                // AND: I click to the sidebar button
-                postsPage.openPostSettingsSidebar()
-                // WHEN: I enter excerpt field
-                postsPage.enterExcerptText(excerpt);
-                postsPage.closePostSettingsSidebar()
-                // AND: I click on publish button
-                // AND: I click on continue to review
-                // AND: I confirm publish post
-                // AND: I close publish panel
-                postsPage.clickOnPublishButton();
-                postsPage.reviewNewPost();
-                postsPage.publishNewPost();
-                postsPage.closePublishPanel();
-                postsPage.goToPosts();
-                // THEN: I should see the published post
-                postsPage.verifyPostExists(titleExcerptPost, 'Published');
-                // AND: I should see the excerpt text as well
-                postsPage.ClickOnListedPost(titleExcerptPost, 'Published');
-                postsPage.openPostSettingsSidebar()
-                postsPage.verifyExcerptText(excerpt);
-                postsPage.goToPosts();
-            }
-        });
-    });
-
     it('E006.1 - Crear un post con titulos naughty y publicarlo', () => {
         propertiesEnv = Cypress.env("propertiesEnv");
         // GIVEN: I navigate to the Ghost admin page
@@ -248,5 +203,48 @@ describe('Posts', () => {
         postsPage.verifyExcerptLimitError();
     });
 
-
+    it('E0022.3 - Ingresar un extracto de post naughty y publicarlo', () => {
+        propertiesEnv = Cypress.env("propertiesEnv");
+        // GIVEN: I navigate to the Ghost admin page
+        // AND: I login to Ghost with user and password
+        adminRegisterPage.setupAdminAccount(
+            propertiesEnv.ADMIN_NAME,
+            propertiesEnv.REGISTER_PAGE_SITE_NAME,
+            propertiesEnv.USERNAME,
+            propertiesEnv.PASSWORD
+        );
+        // AND: I get the Faker datappol using pseudorandom data
+        postsPage.getFaker(5).then((response) => {
+            const excerpts = response.body;
+            cy.log("🐼 Faker Excerpts:", JSON.stringify(excerpts));
+            // AND: I create and publish a post
+            for (const excerptObj of excerpts) {
+                const excerpt = excerptObj.lorem;
+                postsPage.clickNewPost();
+                postsPage.enterTitlePost(titleExcerptPost);
+                postsPage.enterBodyPost(bodyTextPost);
+                // AND: I click to the sidebar button
+                postsPage.openPostSettingsSidebar()
+                // WHEN: I enter excerpt field
+                postsPage.enterExcerptText(excerpt);
+                postsPage.closePostSettingsSidebar()
+                // AND: I click on publish button
+                // AND: I click on continue to review
+                // AND: I confirm publish post
+                // AND: I close publish panel
+                postsPage.clickOnPublishButton();
+                postsPage.reviewNewPost();
+                postsPage.publishNewPost();
+                postsPage.closePublishPanel();
+                postsPage.goToPosts();
+                // THEN: I should see the published post
+                postsPage.verifyPostExists(titleExcerptPost, 'Published');
+                // AND: I should see the excerpt text as well
+                postsPage.ClickOnListedPost(titleExcerptPost, 'Published');
+                postsPage.openPostSettingsSidebar()
+                postsPage.verifyExcerptText(excerpt);
+                postsPage.goToPosts();
+            }
+        });
+    });
 })
