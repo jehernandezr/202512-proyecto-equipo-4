@@ -2,6 +2,8 @@ const { defineConfig } = require("cypress");
 const { initializeContainer, sleep } = require("./cypress/support/utils");
 const fs = require('fs')
 const path = require('path')
+const https = require('https')
+const faker = require('faker')
 
 let SingletonConfig = null;
 
@@ -25,7 +27,7 @@ module.exports = defineConfig({
             SingletonConfig.containerRunning.getId()
           );
           return SingletonConfig.apiUrl;
-        },
+        },        
         async stopContainer() {
           if (SingletonConfig) {
             console.log("Stopping container...");
@@ -42,6 +44,29 @@ module.exports = defineConfig({
 
           return null;
         },
+
+        downloadImage({ url, path }) {
+          return new Promise((resolve, reject) => {
+            const file = fs.createWriteStream(path);
+            https.get(url, (res) => {
+              res.pipe(file);
+              file.on('finish', () => {
+                file.close();
+                resolve(true);
+              });
+            }).on('error', (err) => {
+              fs.unlinkSync(path);
+              reject(err.message);
+            });
+          });
+        },
+
+        createTextFile() {
+          const fakeText = faker.lorem.paragraphs(2);
+          const filePath = 'cypress/fixtures/fake-file.txt';
+          fs.writeFileSync(filePath, fakeText);
+          return null; 
+        }
       });
       on("after:screenshot", (details) => {
         const oldPath = details.path;

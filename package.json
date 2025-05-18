@@ -39,5 +39,9 @@
     "backstopjs:prepare": "npm run prepare -w misw-4103-backstopjs",
     "backstopjs:test": "npm run test -w misw-4103-backstopjs",
     "backstopjs:ui": "npm run test:ui -w misw-4103-backstopjs"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^9.8.0",
+    "cypress-file-upload": "^5.0.8"
   }
 }
