@@ -22,8 +22,17 @@
 
 ## Informe Actividades
 
-> [!NOTE]
-> Describa brevemente las actividades realizadas durante la semana, los logros alcanzados y cualquier desafío encontrado.
+Durante la ejecución de los 120 escenarios de prueba E2E, distribuidos entre las estrategias de generación de datos requeridas: Data pool a-priori, Data pool dinámico (online) y Pseudo-aleatoria (independiente). Se reutilizaron funcionalidades existentes y se adaptaron para soportar entradas usando las herramientas de Kraken y Cypress.
+
+Actividades:
+- Integrar Mockaroo para consumir datos desde un API (data pool dinámico).
+- Crear archivos .json con Mockaroo para escenarios a-priori.
+- Usar la librería Faker.js para generar datos pseudo-aleatorios en pruebas automatizadas de Kraken y Cypress.
+- Se ejecutarón pruebas de borde para multiples campos en el sistema.
+- Se continuó con buenas prácticas: Page Object Model y Given-When-Then.
+- Verificar el correcto funcionamiento de inputs complejos como títulos, extractos y cuerpos con caracteres especiales, emojis, scripts, idiomas no latinos, etc.
+
+En general, se alcanzó el objetivo de ejecutar los 120 escenarios que nos llevaron a encontrar **2** issues.
 
 ### Descripción de Estrategias Utilizadas
 
@@ -72,6 +81,8 @@
 | E022.2 | F002 |Ingresar un extracto (resumen) de post con caracteres mayores a 300 chars y obtener error de limite. |Data a-priori. Extracto de 301 definidos manualmente. |Cypress| Negativo | 1 |
 | E022.3 | F002 |Ingresar un extracto (resumen) de post naughty y publicarlo. |Data pool pseudo-aleatoria usando Faker.js. Función getFaker() en pageObject| Cypress|Positivo | 5 |
 | |  | | | | **Total**   | **120** |
+
+### Reporte de Issues
 
 
 ### El resumen de los pros y los contras de las herramientas para regresión visual utilizadas
