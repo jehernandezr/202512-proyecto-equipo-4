@@ -37,13 +37,17 @@ En general, se alcanzó el objetivo de ejecutar los 120 escenarios que nos lleva
 ### Descripción de Estrategias Utilizadas
 
 Durante el desarrollo de los escenarios de prueba automatizados, se aplicaron las tres estrategias requeridas para la generación de datos, cada una respaldada por herramientas específicas como Mockaroo, Faker.js, data y/o archivos definidos manualmente.
+
 **Data Pool A-priori**
+
 Se utilizaron datos generados previamente y guardados directamente en la prueba, como outlines y/o como archivos .json en la carpeta fixtures.
 
 **Data Pool Dinámico (online)**
+
 Se consumieron datos desde la API pública de Mockaroo mediante schemas en funciones definidos en pageObject.
 
 **Pseudo-aleatoria (independiente)**
+
 Se generaron datos de forma dinámica con Faker.js usando funciones definidos en pageObject.
 
 
@@ -90,6 +94,9 @@ Se generaron datos de forma dinámica con Faker.js usando funciones definidos en
 | |  | | | | **Total**   | **120** |
 
 ### Reporte de Issues
+
+|[BUG001](https://github.com/Uniandes-MISW4103/202512-proyecto-equipo-4/issues/16#issue-3072049611)| Creación de títulos con emojis en Post |
+|[BUG002](https://github.com/Uniandes-MISW4103/202512-proyecto-equipo-4/issues/17)|Creación de títulos con caracteres especiales en Post|
 
 
 ### El resumen de los pros y los contras de las herramientas para regresión visual utilizadas
