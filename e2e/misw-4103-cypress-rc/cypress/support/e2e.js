@@ -14,11 +14,13 @@
 // ***********************************************************
 
 // Import commands.js using ES2015 syntax:
-import './commands'
+import "./commands";
 
-Cypress.on('uncaught:exception', (err, runnable) => {
-    if (err.message.includes('TransitionAborted')) {
-      return false; 
-    }
+Cypress.on("uncaught:exception", (err, runnable) => {
+  if (err.message.includes("TransitionAborted")) {
+    return false;
+  }
+  if (err.message.includes("The play() request was interrupted")) {
+    return false; 
+  }
 });
-  
