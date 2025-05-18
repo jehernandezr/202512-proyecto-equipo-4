@@ -24,7 +24,7 @@
 
 Durante la ejecución de los 120 escenarios de prueba E2E, distribuidos entre las estrategias de generación de datos requeridas: Data pool a-priori, Data pool dinámico (online) y Pseudo-aleatoria (independiente). Se reutilizaron funcionalidades existentes y se adaptaron para soportar entradas usando las herramientas de Kraken y Cypress.
 
-Actividades:
+Actividades a destacar:
 - Integrar Mockaroo para consumir datos desde un API (data pool dinámico).
 - Crear archivos .json con Mockaroo para escenarios a-priori.
 - Usar la librería Faker.js para generar datos pseudo-aleatorios en pruebas automatizadas de Kraken y Cypress.
@@ -36,8 +36,15 @@ En general, se alcanzó el objetivo de ejecutar los 120 escenarios que nos lleva
 
 ### Descripción de Estrategias Utilizadas
 
-> [!IMPORTANT]
-> Se debe evidenciar en la descripción que se usan las tres estrategias solicitada para generación de datos.
+Durante el desarrollo de los escenarios de prueba automatizados, se aplicaron las tres estrategias requeridas para la generación de datos, cada una respaldada por herramientas específicas como Mockaroo, Faker.js, data y/o archivos definidos manualmente.
+**Data Pool A-priori**
+Se utilizaron datos generados previamente y guardados directamente en la prueba, como outlines y/o como archivos .json en la carpeta fixtures.
+
+**Data Pool Dinámico (online)**
+Se consumieron datos desde la API pública de Mockaroo mediante schemas en funciones definidos en pageObject.
+
+**Pseudo-aleatoria (independiente)**
+Se generaron datos de forma dinámica con Faker.js usando funciones definidos en pageObject.
 
 
 ### Listado de Funcionalidades
