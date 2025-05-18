@@ -8,7 +8,7 @@ export class Page {
   navigateToUrl(resource) {
     const url = `${this.apiUrl}/${resource}`;
     cy.visit(url);
-    cy.wait(1000);
+    cy.wait(500);
   }
 
   createNewPage() {
@@ -17,7 +17,7 @@ export class Page {
   }
 
   writePageTitle(title) {
-    cy.get("[data-test-editor-title-input]").type(title);
+    cy.get("[data-test-editor-title-input]").clear().type(title);
     cy.get("[data-test-editor-title-input]").blur();
     cy.wait(1000);
   }
@@ -30,7 +30,7 @@ export class Page {
   }
 
   validateTitleAndStatus(title, status) {
-    cy.wait(3000);
+    cy.wait(1000);
     cy.contains("h3", title) // Verifica que el título está presente
       .parents("a") // Subir al <a> contenedor
       .find(".gh-content-entry-status") // Verifica que el estado esté presente
@@ -66,13 +66,29 @@ export class Page {
     cy.wait(1000);
   }
 
-  confirmSchedule() {
+  scheduleContinue() {
     cy.contains("label", "Schedule for later").click();
     cy.wait(1000);
+  }
 
-    cy.get('button[data-test-button="continue"]').click();
+  configSchedule(date, time) {
+    cy.get('input[placeholder="YYYY-MM-DD"]').clear().type(date);
     cy.wait(1000);
 
+    cy.get("input[data-test-date-time-picker-time-input]").clear().type(time);
+    cy.wait(1000);
+  }
+
+  confirmSchedule() {
+    cy.get('button[data-test-button="continue"]').click();
+    cy.wait(1000);
+  }
+
+  checkScheduleDate(date) {
+    cy.get('[data-test-text="confirm-details"]').should("contain.text", date);
+  }
+
+  confirmSchedulePublish() {
     cy.get('button[data-test-button="confirm-publish"]').click();
     cy.wait(1000);
   }
@@ -145,6 +161,7 @@ export class Page {
   writeBodyText(text) {
     cy.get('div[data-secondary-instance="false"]')
       .find('div.kg-prose[contenteditable="true"]')
+      .clear()
       .click()
       .type(text);
     cy.wait(1000);
@@ -161,8 +178,8 @@ export class Page {
     cy.wait(1000);
   }
 
-  writeCustomSlug(slug)  {
-    cy.get('input#url').clear().type(slug, { force: true });
+  writeCustomSlug(slug) {
+    cy.get("input#url").clear().type(slug, { force: true });
     cy.get("input#url").blur();
     cy.wait(1000);
   }
@@ -173,9 +190,126 @@ export class Page {
   }
 
   checkIfResourceAlertExists() {
-    cy.get('article.gh-alert.gh-alert-red')
-    .contains('Resource not found')
-    .should('exist');
+    cy.get("article.gh-alert.gh-alert-red")
+      .contains("Resource not found")
+      .should("exist");
+    cy.wait(1000);
+  }
+
+  clickPublishedPage(title, status) {
+    cy.wait(1000);
+    cy.contains("h3", title) // Verifica que el título está presente
+      .parents("a") // Subir al <a> contenedor
+      .find(".gh-content-entry-status") // Verifica que el estado esté presente
+      .contains(`${status}`) // Verifica que contiene "Draft"
+      .click();
+  }
+
+  updatePage() {
+    cy.get('[data-test-button="publish-save"]')
+      .contains("button", "Update")
+      .click();
+    cy.wait(1000);
+  }
+
+  checkScheduleError() {
+    cy.get("[data-test-date-time-picker-error]").should("exist");
+    cy.wait(1000);
+  }
+
+  selectPageContent(type) {
+    cy.get('div[data-secondary-instance="false"]')
+      .find('div.kg-prose[contenteditable="true"]')
+      .click();
+    cy.wait(1000);
+
+    cy.get('button[aria-label="Add a card"]').click();
+    cy.wait(1000);
+    if (type === "HTML") {
+      cy.get('button[data-kg-card-menu-item="HTML"]').click();
+      cy.wait(1000);
+    }
+    if (type === "MD") {
+      cy.get('button[data-kg-card-menu-item="Markdown"]').click();
+      cy.wait(1000);
+    }
+    if (type === "BTN") {
+      cy.get('button[data-kg-card-menu-item="Button"]').click();
+      cy.wait(1000);
+    }
+  }
+
+  insertHTMLContent(content) {
+    cy.get('div[contenteditable="true"][data-language="html"]')
+      .click() // hace foco
+      .type(content, { parseSpecialCharSequences: false })
+      .blur(); // hace blur
+    cy.wait(1000);
+  }
+
+  clearHTMLContent() {
+    cy.get('div[contenteditable="true"][data-language="html"]')
+      .click({ force: true }) // Para enfocar el editor
+      .type("{selectall}{backspace}", { force: true });
+
+    cy.wait(1000);
+  }
+
+  checkHTMLContent(title) {
+    cy.get("section.gh-content.gh-canvas.is-body").within(() => {
+      cy.contains("h1", title).should("exist");
+    });
+  }
+
+  clickEditInnerContent(type) {
+    cy.get("div.relative.border-transparent.caret-grey-800.z-10")
+      .first()
+      .click({ force: true });
+
+    cy.wait(1000);
+    if (type === "HTML") {
+      cy.get('button[data-testid="edit-html"]').click();
+      cy.wait(1000);
+    }
+    if (type === "MD") {
+      cy.get('button[aria-label="Edit"]').click();
+      cy.wait(1000);
+    }
+  }
+
+  insertMDContent(content) {
+    cy.get('div[data-kg-card="markdown"][data-kg-card-editing="true"]')
+      .click() // hace foco
+      .type(content, { parseSpecialCharSequences: false }); // hace blur
+    cy.wait(500);
+    cy.get(
+      'textarea[autocorrect="off"][autocapitalize="off"][spellcheck="false"]'
+    )
+      .first()
+      .blur({ force: true });
+
+    cy.wait(500);
+  }
+
+  checkMDContent(title, enphasis) {
+    cy.get("section.gh-content.gh-canvas.is-body").within(() => {
+      cy.contains("h1", title).should("exist");
+      cy.get("p em").should("contain.text", enphasis);
+    });
+  }
+
+  insertButtonContent(text, url) {
+    cy.get('input[data-testid="button-input-text"]').type(text);
+    cy.wait(500);
+    cy.get('input[data-testid="button-input-url"]').type(url);
+    cy.wait(500);
+  }
+
+  checkButtonContent(text, url) {
+    cy.get(".kg-card.kg-button-card.kg-align-center a.kg-btn.kg-btn-accent")
+      .should("have.text", text)
+      .should("have.attr", "href")
+      .and("include", url);
     cy.wait(1000);
   }
 }
