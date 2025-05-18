@@ -68,9 +68,9 @@
 | E019 | F003 |Agendar publicación de una página y verificar su estado en el listado de páginas como "Scheduled"  |        ||||
 | E020 |F003 | Quitar publicación a una página publicada y moverse al estado "Draft".                             |        ||||
 | E021 | F003| Desagendar página y moverse al estado "Draft"                                                      |        ||||
-| E022.1 | F002 |Ingresar un extracto de post con caracteres menores o iguales a 300 chars y publicarlo. | Data pool a-priori. Extractos de 299 y 300 caracteres definidos manualmente. |Cypress|Positivo|2|
-| E022.2 | F002 |Ingresar un extracto de post con caracteres mayores a 300 chars y obtener error de limite. |Data a-priori. Extracto de 301 definidos manualmente. |Cypress| Negativo | 1 |
-| E022.3 | F002 |Ingresar un extracto de post naughty y publicarlo. |Data pool pseudo-aleatoria usando Faker.js. Función getFaker() en pageObject| Cypress|Positivo | 5 |
+| E022.1 | F002 |Ingresar un extracto (resumen) de post con caracteres menores o iguales a 300 chars y publicarlo. | Data pool a-priori. Extractos de 299 y 300 caracteres definidos manualmente. |Cypress|Positivo|2|
+| E022.2 | F002 |Ingresar un extracto (resumen) de post con caracteres mayores a 300 chars y obtener error de limite. |Data a-priori. Extracto de 301 definidos manualmente. |Cypress| Negativo | 1 |
+| E022.3 | F002 |Ingresar un extracto (resumen) de post naughty y publicarlo. |Data pool pseudo-aleatoria usando Faker.js. Función getFaker() en pageObject| Cypress|Positivo | 5 |
 | |  | | | | **Total**   | **120** |
 
 
