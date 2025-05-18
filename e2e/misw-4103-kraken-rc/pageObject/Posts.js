@@ -214,7 +214,8 @@ class PostPage {
 
     async editTitle(title) {
         const element = await this.driver.$(".gh-editor-title");
-        await element.setValue(title);
+        await element.clearValue();
+        await element.addValue(title);
         await this.driver.pause(500);
     }
 

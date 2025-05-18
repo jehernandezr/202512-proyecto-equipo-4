@@ -24,6 +24,10 @@ export class PostPage {
         cy.get('[data-test-button="publish-flow"]').first().click();
     }
 
+    clickOnUpdatePost() {
+        cy.get('[data-test-button="publish-save"]').first().click({force: true});
+    }
+
     reviewNewPost() {
         cy.get('[data-test-button="continue"]').first().click();
     }
@@ -146,15 +150,15 @@ export class PostPage {
 
     getFaker(size) {
         const types = [
-            faker.lorem.paragraphs,
-            faker.lorem.sentences,
+            faker.lorem.sentence,
             faker.lorem.words,
             faker.string.uuid,
             faker.string.symbol({min: 10, max: 100}),
-            faker.internet.emoji + faker.internet.emoji + faker.internet.emoji,
+            faker.internet.emoji,
             faker.image.avatar(),
+            faker.lorem.slug(10),
             faker.image.urlPicsumPhotos(),
-            faker.location.nearbyGPSCoordinate(),
+            faker.location.streetAddress(),
             faker.system.networkInterface({interfaceSchema: 'mac'}),
         ];
         const pool = [];
@@ -169,10 +173,10 @@ export class PostPage {
     }
 
     enterExcerptText(text) {
+        const data = String(text);
         cy.get('textarea[name="post-setting-custom-excerpt"]')
-            .scrollIntoView()
             .click({force: true})
-            .type(text, {parseSpecialCharSequences: false, force: true});
+            .type(data, {parseSpecialCharSequences: false, force: true});
     }
 
     verifyExcerptText(expected) {
