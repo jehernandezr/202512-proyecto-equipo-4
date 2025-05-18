@@ -45,30 +45,30 @@
 ### Listado de Escenarios
 
 | ID   | ID Funcionalidad                                                    | Estrategias de Generación de Datos    |  Oráculo | Número de Escenarios |
-|------|----------------------------------------------------------------------------------------------------|--------|
-| E001 | Crear un nuevo tag desde la vista de administración.                                               |        |
-| E002 | Editar el nombre, color y descripción de un tag previamente creado.                                |        |
-| E003 | Eliminar un tag existente y verificar que desaparece del listado.                                  |        |
-| E004 | Crear un tag interno (nombre inicia con `#`) y verificar que se guarde.                            |        |
-| E005 | Crear un tag con color inválido (no hex) y verificar mensaje de error.                             |        |
+|------|----------------------------------------------------------------------------------------------------|--------|---|---|
+| E001 | Crear un nuevo tag desde la vista de administración.                                               |        |||
+| E002 | Editar el nombre, color y descripción de un tag previamente creado.                                |        |||
+| E003 | Eliminar un tag existente y verificar que desaparece del listado.                                  |        |||
+| E004 | Crear un tag interno (nombre inicia con `#`) y verificar que se guarde.                            |        |||
+| E005 | Crear un tag con color inválido (no hex) y verificar mensaje de error.                             |        |||
 | E006.1 | Crear un post con titulos naughty y publicarlo. | Data pool dinámico usando la API Mockaroo con el schema post_title_naughty.json. | Positivo | 5 |
 | E006.2 | Crear un post con body text naughty y publicarlo. | Data pool a-priori usando Mockaroo usando body_text_naughty.json guardado en la carpeta fixtures. | Positivo |5 |
 | E006.3 | Crear y publicar un Post con caracteres igual o menores al limite de 255. |Data pool a-priori. Los títulos de 254 y 255 caracteres fueron creados manualmente | Positivo |2 |
 | E006.4 | Crear y publicar un Post con caracteres mayor al limite de 255. | Data pool a-priori. Título de 256 caracteres incluido manualmentee.| Negativo | 1 |
 | E008.1 | Crear un draft post y verificar que es guardado. | Pseudo-aleatoria usando Faker.js. Títulos para draft generados aleatoriamente. | Positivo | 4 |
-| E010.1 | Editar un post publicado con títulos naughty y re-publicarlo. | Data pool a-priori usando Mockaroo usando edit_title_naughty.json guardado en la carpeta fixtures. | Positivo | 5 | 
-| E011 | Crear una cuenta admin nueva en el setup y hacer logout y login nuevamente                         |        |
-| E012 | Intento de Login con credenciales incorrectas y correcion de credenciales para un login exitoso    |        |
-| E013 | Intentar Crear un nuevo Miembro por primera vez luego de logearse                                  |        |
-| E014 | Intentar Crear un nuevo Miembro con correo repetido luego de logearse                              |        |
-| E015 | Editar la informacion de un Miembro luego de tener +1 miembro creado haciendo filtro por el nombre |        |
-| E016 | Editar la informacion de un Miembro luego de tener +1 miembro creado y eliminarlo finalmente       |        |
-| E017 | Crear una página en draft y verificar su estado en el listado de páginas como "Draft".             |        |
-| E018 | Publicar una página y verificar su estado en el listado de páginas como "Published"                |        |
-| E019 | Agendar publicación de una página y verificar su estado en el listado de páginas como "Scheduled"  |        |
-| E020 | Quitar publicación a una página publicada y moverse al estado "Draft".                             |        |
-| E021 | Desagendar página y moverse al estado "Draft"                                                      |        |
-| E022.1 | Ingresar un extracto de post con caracteres menores o iguales a 300 chars y publicarlo. |Data pool a-priori. Extractos de 299 y 300 caracteres definidos manualmente. | Positivo | 2 |
+| E010.1 | Editar un post publicado con títulos naughty y re-publicarlo. | Data pool a-priori usando Mockaroo usando edit_title_naughty.json guardado en la carpeta fixtures. | Positivo | 5| 
+| E011 | Crear una cuenta admin nueva en el setup y hacer logout y login nuevamente                         |        |||
+| E012 | Intento de Login con credenciales incorrectas y correcion de credenciales para un login exitoso    |        |||
+| E013 | Intentar Crear un nuevo Miembro por primera vez luego de logearse                                  |        |||
+| E014 | Intentar Crear un nuevo Miembro con correo repetido luego de logearse                              |        |||
+| E015 | Editar la informacion de un Miembro luego de tener +1 miembro creado haciendo filtro por el nombre |        |||
+| E016 | Editar la informacion de un Miembro luego de tener +1 miembro creado y eliminarlo finalmente       |        |||
+| E017 | Crear una página en draft y verificar su estado en el listado de páginas como "Draft".             |        |||
+| E018 | Publicar una página y verificar su estado en el listado de páginas como "Published"                |        |||
+| E019 | Agendar publicación de una página y verificar su estado en el listado de páginas como "Scheduled"  |        |||
+| E020 | Quitar publicación a una página publicada y moverse al estado "Draft".                             |        |||
+| E021 | Desagendar página y moverse al estado "Draft"                                                      |        |||
+| E022.1 | Ingresar un extracto de post con caracteres menores o iguales a 300 chars y publicarlo. | Data pool a-priori. Extractos de 299 y 300 caracteres definidos manualmente. |Positivo|2|
 | E022.2 | Ingresar un extracto de post con caracteres mayores a 300 chars y obtener error de limite. |Data a-priori. Extracto de 301 definidos manualmente. | Negativo | 1 |
 | E022.3 | Ingresar un extracto de post naughty y publicarlo. |Data pool Pseudo-aleatoria usando Faker.js. Función getFaker() en pageObject| Positivo | 5 |
 
