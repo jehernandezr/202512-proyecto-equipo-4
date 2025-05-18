@@ -95,7 +95,9 @@ Se generaron datos de forma dinámica con Faker.js usando funciones definidos en
 
 ### Reporte de Issues
 
-|[BUG001](https://github.com/Uniandes-MISW4103/202512-proyecto-equipo-4/issues/16#issue-3072049611)| Creación de títulos con emojis en Post |
+| ID      | Descripción                                              |
+|---------|----------------------------------------------------------|
+|[BUG001](https://github.com/Uniandes-MISW4103/202512-proyecto-equipo-4/issues/16)| Creación de títulos con emojis en Post |
 |[BUG002](https://github.com/Uniandes-MISW4103/202512-proyecto-equipo-4/issues/17)|Creación de títulos con caracteres especiales en Post|
 
 
