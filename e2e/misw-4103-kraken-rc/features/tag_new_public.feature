@@ -10,4 +10,5 @@ Feature: Tag Public New
     And I enter random tag slug
     And I enter random tag description
     And I click save tag button
+    And I wait for 2 seconds
     Then I should see the tag name required error

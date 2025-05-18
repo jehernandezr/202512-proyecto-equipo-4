@@ -5,12 +5,12 @@
 
 ## Participantes
 
-| Nombre Completo       | Correo Electrónico         |
-|-----------------------|----------------------------|
-|                       |                            |
-|                       |                            |
-|                       |                            |
-|                       |                            |
+| Nombre Completo            | Correo Electrónico            |
+|----------------------------|-------------------------------|
+| Daniela Rojas Bedoya       | d.rojasb@uniandes.edu.co      |
+| Daniel Serna Osorio        | d.sernao@uniandes.edu.co      |
+| Fernando Parra Villarreal  | f.parrav@uniandes.edu.co      |
+| Jonatan Hernandez Rubio    | je.hernandezr@uniandes.edu.co |
 
 
 ## Enlaces y Referencias
@@ -33,16 +33,45 @@
 
 ### Listado de Funcionalidades
 
-| ID    | Funcionalidad                 | Descripción                                           |
-|-------|-------------------------------|-------------------------------------------------------|
-| F001  |                               |                                                       |
+| ID    | Funcionalidad       | Descripción                                                     |
+|-------|---------------------|-----------------------------------------------------------------|
+| F001  | Gestión de Tags     | Permite al administrador crear, editar y eliminar tags en Ghost.|
+| F002  | Gestión de Posts    | Permite al administrador crear, editar, eliminar posts, entre otras acciones, en Ghost.|
+| F003  | Gestion Pages       | Permite al administrador crear páginas en borrador, publicarlas, agendarlas, editarlas, entre otras.|
+| F004  | Register/Login      | Permite al administrador crear una cuenta cuando se setea desdede cero el sitio y logearse |
+| F005  | Gestion Members     | Permite al administrador crear miembros, editartlos, buscarlos por nombre, entre otras.|
 
 
 ### Listado de Escenarios
 
-| ID    | ID Funcionalidad  | Estrategias de Generación de Datos    |
-|-------|-------------------|---------------------------------------|
-| E001  |                   |                                       |
+| ID   | ID Funcionalidad | Descripción | Estrategias de Generación de Datos    | Herramienta |  Oráculo | Cantidad |
+|:---:|:---:|----|------|:---:|:---:|:---:|
+| E001 |F001 |Crear un nuevo tag desde la vista de administración.                                               |        ||||
+| E002 | F001|Editar el nombre, color y descripción de un tag previamente creado.                                |        ||||
+| E003 |F001 | Eliminar un tag existente y verificar que desaparece del listado.                                  |        ||||
+| E004 |F001 | Crear un tag interno (nombre inicia con `#`) y verificar que se guarde.                            |        ||||
+| E005 |F001 | Crear un tag con color inválido (no hex) y verificar mensaje de error.                             |        ||||
+| E006.1 | F002 | Crear un post con titulos naughty y publicarlo. | Data pool dinámico usando la API Mockaroo usando getMockaroo() en pageObject con el schema post_title_naughty. | Cypress|Positivo | 5 |
+| E006.2 |F002 | Crear un post con body text naughty y publicarlo. | Data pool a-priori usando Mockaroo usando usando getMockaroo() en pageObject con body_text_naughty.json guardado en la carpeta fixtures. |Cypress| Positivo |5 |
+| E006.3 | F002| Crear y publicar un Post con caracteres igual o menores al limite de 255. |Data pool a-priori usando outlines. Los títulos de 254 y 255 caracteres fueron creados manualmente |Kraken| Positivo |2 |
+| E006.4 | F002 |Crear y publicar un Post con caracteres mayor al limite de 255. | Data pool a-priori. Título de 256 caracteres incluido manualmentee.|Kraken| Negativo | 1 |
+| E008.1 |F002 | Crear un draft post y verificar que es guardado. | Pseudo-aleatoria usando Faker.js. Títulos para draft generados aleatoriamente. |Kraken| Positivo | 4 |
+| E010.1 |F002 | Editar un post publicado con títulos naughty y re-publicarlo. | Data pool a-priori usando Mockaroo usando edit_title_naughty.json guardado en la carpeta fixtures. |Cypress| Positivo | 5| 
+| E011 | F004 |Crear una cuenta admin nueva en el setup y hacer logout y login nuevamente                         |        ||||
+| E012 | F004 |Intento de Login con credenciales incorrectas y correcion de credenciales para un login exitoso    |        ||||
+| E013 | F005 |Intentar Crear un nuevo Miembro por primera vez luego de logearse                                  |        ||||
+| E014 | F005 |Intentar Crear un nuevo Miembro con correo repetido luego de logearse                              |        ||||
+| E015 | F005| Editar la informacion de un Miembro luego de tener +1 miembro creado haciendo filtro por el nombre |        ||||
+| E016 | F005| Editar la informacion de un Miembro luego de tener +1 miembro creado y eliminarlo finalmente       |        ||||
+| E017 | F003 |Crear una página en draft y verificar su estado en el listado de páginas como "Draft".             |        ||||
+| E018 | F003 |Publicar una página y verificar su estado en el listado de páginas como "Published"                |        ||||
+| E019 | F003 |Agendar publicación de una página y verificar su estado en el listado de páginas como "Scheduled"  |        ||||
+| E020 |F003 | Quitar publicación a una página publicada y moverse al estado "Draft".                             |        ||||
+| E021 | F003| Desagendar página y moverse al estado "Draft"                                                      |        ||||
+| E022.1 | F002 |Ingresar un extracto (resumen) de post con caracteres menores o iguales a 300 chars y publicarlo. | Data pool a-priori. Extractos de 299 y 300 caracteres definidos manualmente. |Cypress|Positivo|2|
+| E022.2 | F002 |Ingresar un extracto (resumen) de post con caracteres mayores a 300 chars y obtener error de limite. |Data a-priori. Extracto de 301 definidos manualmente. |Cypress| Negativo | 1 |
+| E022.3 | F002 |Ingresar un extracto (resumen) de post naughty y publicarlo. |Data pool pseudo-aleatoria usando Faker.js. Función getFaker() en pageObject| Cypress|Positivo | 5 |
+| |  | | | | **Total**   | **120** |
 
 
 ### El resumen de los pros y los contras de las herramientas para regresión visual utilizadas

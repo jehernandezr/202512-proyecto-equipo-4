@@ -132,7 +132,8 @@ Then("I should see the invalid tag color error", async function () {
 });
 
 Then("I should see the tag name required error", async function () {
-  await new TagPage(this.driver).assertNameRequiredError();
+  const text = await new TagPage(this.driver).assertNameRequiredError();
+  expect(text).to.include("You must specify a name for the tag");
 });
 
 When("I enter random tag slug", async function () {
