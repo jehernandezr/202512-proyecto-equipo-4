@@ -29,7 +29,7 @@ const randomString = (length) => {
   return result;
 }
 
-const initializeContainerOld = async function () {
+const initializeContainer = async function () {
   let container;
   let apiUrl;
   try {
@@ -57,7 +57,7 @@ const initializeContainerOld = async function () {
 };
 
 // Used in scenarios where Ghost did not initialize correctly (possibly stuck in maintenance mode).
-const initializeContainer = async function () {
+const initializeContainerv2 = async function () {
   let container;
   let apiUrl;
 
