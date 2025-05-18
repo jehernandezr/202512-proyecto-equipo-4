@@ -51,9 +51,9 @@
 | E003 |F001 | Eliminar un tag existente y verificar que desaparece del listado.                                  |        ||||
 | E004 |F001 | Crear un tag interno (nombre inicia con `#`) y verificar que se guarde.                            |        ||||
 | E005 |F001 | Crear un tag con color inválido (no hex) y verificar mensaje de error.                             |        ||||
-| E006.1 | F002 | Crear un post con titulos naughty y publicarlo. | Data pool dinámico usando la API Mockaroo con el schema post_title_naughty.json. | Cypress|Positivo | 5 |
-| E006.2 |F002 | Crear un post con body text naughty y publicarlo. | Data pool a-priori usando Mockaroo usando body_text_naughty.json guardado en la carpeta fixtures. |Cypress| Positivo |5 |
-| E006.3 | F002| Crear y publicar un Post con caracteres igual o menores al limite de 255. |Data pool a-priori. Los títulos de 254 y 255 caracteres fueron creados manualmente |Kraken| Positivo |2 |
+| E006.1 | F002 | Crear un post con titulos naughty y publicarlo. | Data pool dinámico usando la API Mockaroo usando getMockaroo() en pageObject con el schema post_title_naughty. | Cypress|Positivo | 5 |
+| E006.2 |F002 | Crear un post con body text naughty y publicarlo. | Data pool a-priori usando Mockaroo usando usando getMockaroo() en pageObject con body_text_naughty.json guardado en la carpeta fixtures. |Cypress| Positivo |5 |
+| E006.3 | F002| Crear y publicar un Post con caracteres igual o menores al limite de 255. |Data pool a-priori usando outlines. Los títulos de 254 y 255 caracteres fueron creados manualmente |Kraken| Positivo |2 |
 | E006.4 | F002 |Crear y publicar un Post con caracteres mayor al limite de 255. | Data pool a-priori. Título de 256 caracteres incluido manualmentee.|Kraken| Negativo | 1 |
 | E008.1 |F002 | Crear un draft post y verificar que es guardado. | Pseudo-aleatoria usando Faker.js. Títulos para draft generados aleatoriamente. |Kraken| Positivo | 4 |
 | E010.1 |F002 | Editar un post publicado con títulos naughty y re-publicarlo. | Data pool a-priori usando Mockaroo usando edit_title_naughty.json guardado en la carpeta fixtures. |Cypress| Positivo | 5| 
@@ -70,7 +70,7 @@
 | E021 | F003| Desagendar página y moverse al estado "Draft"                                                      |        ||||
 | E022.1 | F002 |Ingresar un extracto de post con caracteres menores o iguales a 300 chars y publicarlo. | Data pool a-priori. Extractos de 299 y 300 caracteres definidos manualmente. |Cypress|Positivo|2|
 | E022.2 | F002 |Ingresar un extracto de post con caracteres mayores a 300 chars y obtener error de limite. |Data a-priori. Extracto de 301 definidos manualmente. |Cypress| Negativo | 1 |
-| E022.3 | F002 |Ingresar un extracto de post naughty y publicarlo. |Data pool Pseudo-aleatoria usando Faker.js. Función getFaker() en pageObject| Cypress|Positivo | 5 |
+| E022.3 | F002 |Ingresar un extracto de post naughty y publicarlo. |Data pool pseudo-aleatoria usando Faker.js. Función getFaker() en pageObject| Cypress|Positivo | 5 |
 | |  | | | | **Total**   | **120** |
 
 
