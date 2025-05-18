@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Tag desde Mockaroo 1",
+    "slug": "mockaroo-tag-1",
+    "description": "Descripcion generada para tag 1",
+    "color": "ff6600"
+  },
+  {
+    "name": "Tag desde Mockaroo 2",
+    "slug": "mockaroo-tag-2",
+    "description": "Descripcion generada para tag 2",
+    "color": "00cc66"
+  },
+  {
+    "name": "Tag desde Mockaroo 3",
+    "slug": "mockaroo-tag-3",
+    "description": "Descripcion generada para tag 3",
+    "color": "0033ff"
+  }
+]

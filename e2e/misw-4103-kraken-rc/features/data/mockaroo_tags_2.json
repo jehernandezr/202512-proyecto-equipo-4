@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Tag mockaroo E003.3 - 1",
+    "slug": "tag-e003-3-1",
+    "description": "Mockaroo tag para E003.3 uno",
+    "color": "ff6600"
+  },
+  {
+    "name": "Tag mockaroo E003.3 - 2",
+    "slug": "tag-e003-3-2",
+    "description": "Mockaroo tag para E003.3 dos",
+    "color": "336699"
+  }
+]

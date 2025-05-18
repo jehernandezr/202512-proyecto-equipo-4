@@ -1,0 +1,20 @@
+[
+  {
+    "name": "#Tag Interno A",
+    "slug": "interno-tag-a",
+    "description": "Primer tag interno desde Mockaroo",
+    "color": "ff6600"
+  },
+  {
+    "name": "#Tag Interno B",
+    "slug": "interno-tag-b",
+    "description": "Segundo tag interno desde Mockaroo",
+    "color": "00cc66"
+  },
+  {
+    "name": "#Tag Interno C",
+    "slug": "interno-tag-c",
+    "description": "Tercer tag interno desde Mockaroo",
+    "color": "0033ff"
+  }
+]
