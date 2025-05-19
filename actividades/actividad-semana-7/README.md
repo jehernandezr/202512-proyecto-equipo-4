@@ -108,35 +108,35 @@ Se generaron datos de forma dinámica con Faker.js usando funciones definidos en
 | E014 | F005 |Intentar Crear un nuevo Miembro con correo repetido luego de logearse                              |        ||||
 | E015 | F005| Editar la informacion de un Miembro luego de tener +1 miembro creado haciendo filtro por el nombre |        ||||
 | E016 | F005| Editar la informacion de un Miembro luego de tener +1 miembro creado y eliminarlo finalmente       |        ||||
-| E017.1 | F003 |Crear una página en draft con título menor o igual a 255.                                        |        | Cypress | Positivo |1|
-| E017.2 | F003 | Intentar publicar una página con título mayor a 255 caracteres.                                 |        | Cypress | Negativo |1|
-| E017.3 | F003 | Publicar una página con título cadena vacía                                                     |        | Cypress | Negativo |1|
-| E017.4 | F003 | Editar título de una página publicada.                                                          |        | Cypress | Positivo |1|
-| E018.1 | F003 |Publicar una página con imagen válida.                                                           |        | Cypress | Positivo |1|
-| E018.2 | F003 |Intentar cargar un archivo de tipo texto en entrada para imágenes.                               |        | Cypress | Negativo |1|
-| E019.1 | F003 |Publicar una página con párrafos de caracteres normales.                                         |        | Cypress | Positivo |1|
-| E019.2 | F003 |Publicar una página con párrafos de caracteres especiales.                                       |        | Cypress | Negativo |1|
-| E019.3 | F003 |Editar el contenido de una página publicada.                                                     |        | Cypress | Positivo |1|
-| E020.1 |F003 | Publicar una página con URL personalizado válido.                                                |        | Cypress | Positivo |1|
-| E020.2 |F003 | Intentar crear una página con URL no válido.                                                     |        | Cypress | Negativo |1|
-| E020.3 |F003 | Editar la url de una página publicada.                                                           |        | Cypress | Positivo |1|
-| E021.1 | F003| Agendar una página y verificar su estado en el listado de páginas como "Scheduled".              |        | Cypress | Positivo |1|
-| E021.2 | F003| Tratar de agendar una página sin fecha válida.                                                   |        | Cypress | Negativo |1|
-| E021.3 | F003| Intentar agendar una página con una fecha pasada.                                                |        | Cypress | Negativo |1|
+| E017.1 | F003 |Crear una página en draft con título menor o igual a 255.       | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
+| E017.2 | F003 | Intentar publicar una página con título mayor a 255 caracteres.| Pseudo-aleatoria Faker.js | Cypress | Negativo |1|
+| E017.3 | F003 | Publicar una página con título cadena vacía.                   | A-priori                  | Cypress | Negativo |1|
+| E017.4 | F003 | Editar título de una página publicada.                         | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
+| E018.1 | F003 |Publicar una página con imagen válida.                          | Data pool Faker.js | Cypress | Positivo |1|
+| E018.2 | F003 |Intentar cargar un archivo de tipo texto en entrada para imágenes. | Pseudo-aleatoria Faker.js | Cypress | Negativo |1|
+| E019.1 | F003 |Publicar una página con párrafos de caracteres normales.           | Pseudo-aleatoria Faker.js  | Cypress | Positivo |1|
+| E019.2 | F003 |Publicar una página con párrafos de caracteres especiales.         | Data pool y Pseudo-aleatoria Faker.js | Cypress | Negativo |1|
+| E019.3 | F003 |Editar el contenido de una página publicada.                       | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
+| E020.1 |F003 | Publicar una página con URL personalizado válido.                  | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
+| E020.2 |F003 | Intentar crear una página con URL no válido.                       | A-priori | Cypress | Negativo |1|
+| E020.3 |F003 | Editar la url de una página publicada.                             | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
+| E021.1 | F003| Agendar una página y verificar su estado en el listado de páginas como "Scheduled". | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
+| E021.2 | F003| Tratar de agendar una página sin fecha válida.                                      | A-priori | Cypress | Negativo |1|
+| E021.3 | F003| Intentar agendar una página con una fecha pasada.                                   | Pseudo-aleatoria Faker.js | Cypress | Negativo |1|
 | E022.1 | F002 |Ingresar un extracto (resumen) de post con caracteres menores o iguales a 300 chars y publicarlo. | Data pool a-priori. Extractos de 299 y 300 caracteres definidos manualmente. |Cypress|Positivo|2|
 | E022.2 | F002 |Ingresar un extracto (resumen) de post con caracteres mayores a 300 chars y obtener error de limite. |Data a-priori. Extracto de 301 definidos manualmente. |Cypress| Negativo | 1 |
 | E022.3 | F002 |Ingresar un extracto (resumen) de post naughty y publicarlo. |Data pool pseudo-aleatoria usando Faker.js. Función getFaker() en pageObject| Cypress|Positivo | 5 |
-| E023.1 | F003| Publicar una página con cuerpo tipo HTML.                                                         |        | Cypress | Positivo |1|
-| E023.2 | F003| Editar una página con cuerpo tipo HTML.                                                           |        | Cypress | Positivo |1|
-| E024.1 | F003| Publicar una página con cuerpo tipo MARKDOWN.                                                     |        | Cypress | Positivo |1|
-| E024.2 | F003| Editar una página con cuerpo tipo MARKDOWN.                                                       |        | Cypress | Positivo |1|
-| E025.1 | F003| Publicar una página con botón.                                                                    |        | Cypress | Positivo |1|
-| E025.2 | F003| Publicar botón con caracteres especiales.                                                         |        | Cypress | Negativo |1|
-| E025.3 | F003| Publicar botón con texto largo.                                                                   |        | Cypress | Negativo |1|
-| E026.1 | F003| Actualizar fecha de publicación.                                                                  |        | Cypress | Positivo |1|
-| E026.2 | F003| Ingresar fecha errónea en publicación de página.                                                  |        | Cypress | Negativo |1|
-| E026.3 | F003| Actualizar hora de publicación.                                                                   |        | Cypress | Positivo |1|
-| E026.4 | F003| Ingresar hora errónea en publicacion de página.                                                   |        | Cypress | Negativo |1|
+| E023.1 | F003| Publicar una página con cuerpo tipo HTML. | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
+| E023.2 | F003| Editar una página con cuerpo tipo HTML.   | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
+| E024.1 | F003| Publicar una página con cuerpo tipo MARKDOWN. | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
+| E024.2 | F003| Editar una página con cuerpo tipo MARKDOWN.   | Pseudo-aleatoria Faker.j  | Cypress | Positivo |1|
+| E025.1 | F003| Publicar una página con botón.                | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
+| E025.2 | F003| Publicar botón con caracteres especiales.     | Data pool y Pseudo-aleatoria Faker.js | Cypress | Negativo |1|
+| E025.3 | F003| Publicar botón con texto largo.               | Pseudo-aleatoria Faker.js | Cypress | Negativo |1|
+| E026.1 | F003| Actualizar fecha de publicación.              | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
+| E026.2 | F003| Ingresar fecha errónea en publicación de página. | A-priori | Cypress | Negativo |1|
+| E026.3 | F003| Actualizar hora de publicación.                  | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
+| E026.4 | F003| Ingresar hora errónea en publicacion de página.  | A-priori | Cypress | Negativo |1|
 | |  | | | | **Total**   | **120** |
 
 ### Reporte de Issues
