@@ -66,11 +66,36 @@ Se generaron datos de forma dinámica con Faker.js usando funciones definidos en
 
 | ID   | ID Funcionalidad | Descripción | Estrategias de Generación de Datos    | Herramienta |  Oráculo | Cantidad |
 |:---:|:---:|----|------|:---:|:---:|:---:|
-| E001 |F001 |Crear un nuevo tag desde la vista de administración.                                               |        ||||
-| E002 | F001|Editar el nombre, color y descripción de un tag previamente creado.                                |        ||||
-| E003 |F001 | Eliminar un tag existente y verificar que desaparece del listado.                                  |        ||||
-| E004 |F001 | Crear un tag interno (nombre inicia con `#`) y verificar que se guarde.                            |        ||||
-| E005 |F001 | Crear un tag con color inválido (no hex) y verificar mensaje de error.                             |        ||||
+| E001.1 | F001             | Crear tag con datos válidos                                                      | a-priori                          | Cypress     | Positivo | 1        |
+| E001.2 | F001             | Crear tag sin nombre                                                             | pseudo-aleatoria                  | Kraken      | Negativo | 1        |
+| E001.3 | F001             | Crear tag con slug con caracteres no permitidos                                  | pseudo-aleatoria                  | Cypress     | Positivo | 1        |
+| E001.4 | F001             | Crear tag con Naughty String en nombre                                           | dinámica                          | Kraken      | Positivo | 1        |
+| E001.5 | F001             | Crear tag con descripción de 512 caracteres (límite excedido)                    | a-priori                          | Cypress     | Negativo | 1        |
+| E001.6 | F001             | Crear 3 tags válidos en lote desde Mockaroo                                      | dinámica                          | Kraken      | Positivo | 1        |
+| E002.1 | F001             | Editar nombre, color y descripción                                               | a-priori                          | Cypress     | Positivo | 1        |
+| E002.2 | F001             | Editar y agregar emoji al nombre del tag                                         | a-priori                          | Kraken      | Positivo | 1        |
+| E002.3 | F001             | Cambiar color por string con caracteres especiales                               | pseudo-aleatoria                  | Cypress     | Negativo | 1        |
+| E002.4 | F001             | Editar tag con datos generados random                                            | pseudo-aleatoria                  | Kraken      | Positivo | 1        |
+| E002.5 | F001             | Editar con texto naughty en descripción                                          | dinámica                          | Cypress     | Positivo | 1        |
+| E002.6 | F001             | Editar tag y cambiar slug a uno que ya existe                                    | a-priori                          | Kraken      | Negativo | 1        |
+| E002.7 | F001             | Editar la descripción del tag a más de 500 caracteres                            | dinámica                          | Cypress     | Negativo | 1        |
+| E003.1 | F001             | Eliminar tag existente                                                           | a-priori                          | Kraken      | Positivo | 1        |
+| E003.2 | F001             | Crear y eliminar tag con nombre de 1 carácter                                    | pseudo-aleatoria                  | Cypress     | Positivo | 1        |
+| E003.3 | F001             | Crear y eliminar 2 tags con Mockaroo                                             | dinámica                          | Kraken      | Positivo | 1        |
+| E003.4 | F001             | Crear y eliminar tag con emoji en el nombre                                      | pseudo-aleatoria                  | Cypress     | Positivo | 1        |
+| E003.6 | F001             | Eliminar tag con nombre largo (191 caracteres, el maximo permitido)              | dinámica                          | Kraken      | Positivo | 1        |
+| E004.1 | F001             | Crear tag que inicia con # y verificar que aparece en Internal                   | a-priori                          | Cypress     | Positivo | 1        |
+| E004.2 | F001             | Crear tag con slug pseudoaleatorio con símbolos y verificar sanitización         | pseudo-aleatoria                  | Kraken      | Positivo | 1        |
+| E004.3 | F001             | Crear tag interno con datos de Mockaroo                                          | dinámica                          | Cypress     | Positivo | 1        |
+| E004.4 | F001             | Crear tag interno con emoji en el nombre                                         | dinámica                          | Kraken      | Positivo | 1        |
+| E004.5 | F001             | Crear tag interno con slug duplicado                                             | a-priori                          | Cypress     | Positivo | 1        |
+| E004.6 | F001             | Crear lote de 3 tags internos válidos desde Mockaroo                             | dinámica                          | Kraken      | Positivo | 1        |
+| E005.1 | F001             | Crear tag con color no hexadecimal (string)                                      | a-priori                          | Cypress     | Negativo | 1        |
+| E005.2 | F001             | Crear tag con color inválido (5 caracteres)                                      | a-priori                          | Kraken      | Negativo | 1        |
+| E005.3 | F001             | Usar color rgb(255,0,0) como valor inválido                                      | pseudo-aleatoria                  | Cypress     | Negativo | 1        |
+| E005.4 | F001             | Crear tag con color no hexadecimal (nombre de color)                             | dinámica                          | Kraken      | Negativo | 1        |
+| E005.5 | F001             | Crear tag con color numérico tipo hex                                            | pseudo-aleatoria                  | Cypress     | Positivo | 1        |
+| E005.6 | F001             | Crear tag con color malformado                                                   | dinámica                          | Kraken      | Negativo | 1        |
 | E006.1 | F002 | Crear un post con titulos naughty y publicarlo. | Data pool dinámico usando la API Mockaroo usando getMockaroo() en pageObject con el schema post_title_naughty. | Cypress|Positivo | 5 |
 | E006.2 |F002 | Crear un post con body text naughty y publicarlo. | Data pool a-priori usando Mockaroo usando usando getMockaroo() en pageObject con body_text_naughty.json guardado en la carpeta fixtures. |Cypress| Positivo |5 |
 | E006.3 | F002| Crear y publicar un Post con caracteres igual o menores al limite de 255. |Data pool a-priori usando outlines. Los títulos de 254 y 255 caracteres fueron creados manualmente |Kraken| Positivo |2 |
