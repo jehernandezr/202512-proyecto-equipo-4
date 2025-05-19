@@ -83,14 +83,35 @@ Se generaron datos de forma dinámica con Faker.js usando funciones definidos en
 | E014 | F005 |Intentar Crear un nuevo Miembro con correo repetido luego de logearse                              |        ||||
 | E015 | F005| Editar la informacion de un Miembro luego de tener +1 miembro creado haciendo filtro por el nombre |        ||||
 | E016 | F005| Editar la informacion de un Miembro luego de tener +1 miembro creado y eliminarlo finalmente       |        ||||
-| E017 | F003 |Crear una página en draft y verificar su estado en el listado de páginas como "Draft".             |        ||||
-| E018 | F003 |Publicar una página y verificar su estado en el listado de páginas como "Published"                |        ||||
-| E019 | F003 |Agendar publicación de una página y verificar su estado en el listado de páginas como "Scheduled"  |        ||||
-| E020 |F003 | Quitar publicación a una página publicada y moverse al estado "Draft".                             |        ||||
-| E021 | F003| Desagendar página y moverse al estado "Draft"                                                      |        ||||
+| E017.1 | F003 |Crear una página en draft con título menor o igual a 255.                                        |        ||||
+| E017.2 | F003 | Intentar publicar una página con título mayor a 255 caracteres.                                 |        ||||
+| E017.3 | F003 | Publicar una página con título cadena vacía                                                     |        ||||
+| E017.4 | F003 | Editar título de una página publicada.                                                          |        ||||
+| E018.1 | F003 |Publicar una página con imagen válida.                                                           |        ||||
+| E018.2 | F003 |Intentar cargar un archivo de tipo texto en entrada para imágenes.                               |        ||||
+| E019.1 | F003 |Publicar una página con párrafos de caracteres normales.                                         |        ||||
+| E019.2 | F003 |Publicar una página con párrafos de caracteres especiales.                                       |        ||||
+| E019.3 | F003 |Editar el contenido de una página publicada.                                                     |        ||||
+| E020.1 |F003 | Publicar una página con URL personalizado válido.                                                |        ||||
+| E020.2 |F003 | Intentar crear una página con URL no válido.                                                     |        ||||
+| E020.3 |F003 | Editar la url de una página publicada.                                                           |        ||||
+| E021.1 | F003| Agendar una página y verificar su estado en el listado de páginas como "Scheduled".              |        ||||
+| E021.2 | F003| Tratar de agendar una página sin fecha válida.                                                   |        ||||
+| E021.3 | F003| Intentar agendar una página con una fecha pasada.                                                |        ||||
 | E022.1 | F002 |Ingresar un extracto (resumen) de post con caracteres menores o iguales a 300 chars y publicarlo. | Data pool a-priori. Extractos de 299 y 300 caracteres definidos manualmente. |Cypress|Positivo|2|
 | E022.2 | F002 |Ingresar un extracto (resumen) de post con caracteres mayores a 300 chars y obtener error de limite. |Data a-priori. Extracto de 301 definidos manualmente. |Cypress| Negativo | 1 |
 | E022.3 | F002 |Ingresar un extracto (resumen) de post naughty y publicarlo. |Data pool pseudo-aleatoria usando Faker.js. Función getFaker() en pageObject| Cypress|Positivo | 5 |
+| E023.1 | F003| Publicar una página con cuerpo tipo HTML.                                                         |        ||||
+| E023.2 | F003| Editar una página con cuerpo tipo HTML.                                                           |        ||||
+| E024.1 | F003| Publicar una página con cuerpo tipo MARKDOWN.                                                     |        ||||
+| E024.2 | F003| Editar una página con cuerpo tipo MARKDOWN.                                                       |        ||||
+| E025.1 | F003| Publicar una página con BOTÓN.                                                                    |        ||||
+| E025.2 | F003| Publicar botón con caracteres especiales.                                                         |        ||||
+| E025.3 | F003| Publicar botón con texto largo.                                                                   |        ||||
+| E026.1 | F003| Actualizar fecha de publicación.                                                                  |        ||||
+| E026.2 | F003| Ingresar fecha errónea en publicacion de página.                                                  |        ||||
+| E026.3 | F003| Actualizar hora de publicación.                                                                   |        ||||
+| E026.4 | F003| Ingresar hora errónea en publicacion de página.                                                   |        ||||
 | |  | | | | **Total**   | **120** |
 
 ### Reporte de Issues
