@@ -3,7 +3,7 @@ const { initializeContainer, sleep } = require("./cypress/support/utils");
 const fs = require('fs')
 const path = require('path')
 const https = require('https')
-const faker = require('faker')
+const { faker } = require('@faker-js/faker');
 
 let SingletonConfig = null;
 
