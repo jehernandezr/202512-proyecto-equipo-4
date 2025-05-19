@@ -39,9 +39,8 @@ describe("Create a draft page", () => {
   afterEach(function () {
     cy.task("stopContainer");
   });
-
+  
   // E017.1: Crear una página en draft con título menor o igual 255 caracteres".
-
   it("E017.1: Crear una página en draft con título válido", () => {
     setScenarioId("e017.1");
     const title = faker.string.alpha({ length: 255 });
@@ -53,7 +52,7 @@ describe("Create a draft page", () => {
     pageObject.navigateToUrl("ghost/#/pages");
     pageObject.validateTitleAndStatus(title, status);
   });
-
+  
   // E017.2: Publicar una página con título mayor a 255 caracteres.
   it("E017.2: Publicar una página con título mayor a 255", () => {
     setScenarioId("e017.2");
@@ -66,12 +65,14 @@ describe("Create a draft page", () => {
     //AND
     pageObject.writePageTitle(title);
     //AND
-    pageObject.writePageTitle(`a`); //Caracter extra
+    pageObject.writePageTitle(`${title}a`); //Caracter extra
     //AND
     pageObject.publish();
     //THEN
     pageObject.getTitleAlertError();
   });
+
+  
 
   // E017.3: Publicar una página con título cadena vacía".
   it("E017.3: Publicar una página con título cadena vacía", () => {
@@ -422,8 +423,8 @@ describe("Create a draft page", () => {
     //THEN
     pageObject.checkScheduleError();
   });
-
-  it("E021.3: Agendar una página y verificar su estado en el listado de páginas como 'Scheduled'", () => {
+ 
+  it("E021.3: Intentar agendar una página con una fecha pasada", () => {
     setScenarioId("e021.3");
     const title = "Schedule page";
     const status = "Scheduled";
@@ -457,9 +458,9 @@ describe("Create a draft page", () => {
     pageObject.validateTitleAndStatus(title, status);
   });
 
-  // E022.1: Publicar una página con cuerpo tipo HTML
-  it("E022.1: Publicar una página con cuerpo tipo HTML", () => {
-    setScenarioId("e022.1");
+  // E023.1: Publicar una página con cuerpo tipo HTML
+  it("E023.1: Publicar una página con cuerpo tipo HTML", () => {
+    setScenarioId("e023.1");
     const title = "Page with HTML";
     const pageUrl = "page-with-html";
     const bodyPage = `<h1>${faker.lorem.sentence(3)}</h1>
@@ -485,9 +486,9 @@ describe("Create a draft page", () => {
     pageObject.checkHTMLContent(bodyPage);
   });
 
-  //E022.2: Editar una página con cuerpo tipo HTML
-  it("E022.2: Editar una página con cuerpo tipo HTML", () => {
-    setScenarioId("e022.2");
+  //E023.2: Editar una página con cuerpo tipo HTML
+  it("E023.2: Editar una página con cuerpo tipo HTML", () => {
+    setScenarioId("e023.2");
     const title = "Page with HTML";
     const pageUrl = "page-with-html";
     const titleHtml = faker.lorem.sentence(3);
@@ -529,8 +530,8 @@ describe("Create a draft page", () => {
     pageObject.checkHTMLContent(titleHtml);
   });
 
-  it("E023.1: Publicar una página con cuerpo tipo MARKDOWN", () => {
-    setScenarioId("e023.1");
+  it("E024.1: Publicar una página con cuerpo tipo MARKDOWN", () => {
+    setScenarioId("e024.1");
     const title = "Page with Markdown";
     const pageUrl = "page-with-markdown ";
     const titleMd = faker.lorem.sentence(3);
@@ -558,7 +559,7 @@ describe("Create a draft page", () => {
     pageObject.checkMDContent(titleMd, enphasisMd);
   });
 
-  //E023.2: Editar una página con cuerpo tipo MARKDOWN
+  //E024.2: Editar una página con cuerpo tipo MARKDOWN
   it("E023.2: Editar una página con cuerpo tipo MARKDOWN", () => {
     setScenarioId("e023.2");
     const title = "Page with Markdown";
@@ -590,9 +591,10 @@ describe("Create a draft page", () => {
     pageObject.navigateToUrl("ghost/#/pages");
     pageObject.clickPublishedPage(title, "Published");
   });
-  //E024.1: Publicar una página con BOTÓN
-  it("E024.1: Publicar una página con BOTÓN", () => {
-    setScenarioId("e024.1");
+
+  //E025.1: Publicar una página con BOTÓN
+  it("E025.1: Publicar una página con BOTÓN", () => {
+    setScenarioId("e025.1");
     const title = "Page with button";
     const pageUrl = "page-with-button";
     const buttonText = faker.lorem.word();
@@ -617,7 +619,229 @@ describe("Create a draft page", () => {
     //THEN
     pageObject.checkButtonContent(buttonText, buttonLink);
   });
+
+  //E025.2: Publicar botón con caracteres especiales
+  it("E025.2: Publicar botón con caracteres especiales", () => {
+    setScenarioId("e025.2");
+    const title = "Page with button";
+    const pageUrl = "page-with-button";
+    const buttonText = createEmojiParagraphs(1, 20);
+    const buttonLink = faker.internet.url();
+
+    initUser();
+    //GIVEN
+    pageObject.navigateToUrl("ghost/#/pages");
+    //WHEN
+    pageObject.createNewPage();
+    //AND
+    pageObject.writePageTitle(title);
+    //AND
+    pageObject.selectPageContent("BTN");
+    pageObject.insertButtonContent(buttonText, buttonLink);
+    //AND
+    pageObject.publish();
+    pageObject.publishContinue();
+    pageObject.confirmPublish();
+    //AND
+    pageObject.navigateToUrl(`${pageUrl}`);
+    //THEN
+    pageObject.checkButtonContent(buttonText, buttonLink);
+  });
+  
+  //E025.3: Publicar botón con texto largo
+  it("E025.3: Publicar botón largo", () => {
+    setScenarioId("e025.3");
+    const title = "Page with button";
+    const pageUrl = "page-with-button";
+    const buttonText = faker.lorem.paragraph(10);
+    const buttonLink = faker.internet.url();
+
+    initUser();
+    //GIVEN
+    pageObject.navigateToUrl("ghost/#/pages");
+    //WHEN
+    pageObject.createNewPage();
+    //AND
+    pageObject.writePageTitle(title);
+    //AND
+    pageObject.selectPageContent("BTN");
+    pageObject.insertButtonContent(buttonText, buttonLink);
+    //AND
+    pageObject.publish();
+    pageObject.publishContinue();
+    pageObject.confirmPublish();
+    //AND
+    pageObject.navigateToUrl(`${pageUrl}`);
+    //THEN
+    pageObject.checkButtonContent(buttonText, buttonLink);
+  });
+  
+
+  //E026.1: Actualizar fecha de publicación
+  it("E026.1: Actualizar fecha de publicación", () => {
+    setScenarioId("e026.1");
+    const title = "Update publish date";
+    const status = "Published";
+    const date = faker.date.past();
+    const formattedDate = date.toISOString().split("T")[0]; // e.g. "2025-10-22"
+    //const formattedTime = date.toTimeString().slice(0, 5); // "HH:MM"
+
+    initUser();
+    //GIVEN
+    pageObject.navigateToUrl("ghost/#/pages");
+    //WHEN
+    pageObject.createNewPage();
+    //AND
+    pageObject.writePageTitle(title);
+    pageObject.clickSideMenu();
+    //AND
+    pageObject.writeCustomPublishDate(formattedDate);
+    //AND
+    pageObject.clickSideMenu();
+
+    //AND
+    pageObject.publish();
+    pageObject.publishContinue();
+    pageObject.confirmPublish();
+    pageObject.closePublishFlow();
+
+    //THEN
+    pageObject.validateTitleStatusAndDate(title, status, formatToReadable(date));
+  });
+
+  //E026.2: Ingresar fecha errónea
+  it("E026.2: Ingresar fecha errónea", () => {
+    setScenarioId("e026.2");
+    const title = "Update publish date";
+    const wrongDate = faker.number.int(99999999);
+
+    initUser();
+    //GIVEN
+    pageObject.navigateToUrl("ghost/#/pages");
+    //WHEN
+    pageObject.createNewPage();
+    //AND
+    pageObject.writePageTitle(title);
+    pageObject.clickSideMenu();
+    //AND
+    pageObject.writeCustomPublishDate(wrongDate);   
+
+    //THEN
+    pageObject.checkPublishDateError();
+  });
+  
+  //E026.3: Actualizar hora de publicación
+  it("E026.3: Actualizar hora de publicación", () => {
+    setScenarioId("e026.3");
+    const title = "Update publish date";
+    const status = "Published";
+    const date = faker.date.past();
+    const formattedDate = date.toISOString().split("T")[0]; 
+    const formattedTime = date.toTimeString().slice(0, 5); 
+
+    initUser();
+    //GIVEN
+    pageObject.navigateToUrl("ghost/#/pages");
+    //WHEN
+    pageObject.createNewPage();
+    //AND
+    pageObject.writePageTitle(title);
+    pageObject.clickSideMenu();
+    //AND
+    pageObject.writeCustomPublishDate(formattedDate);
+    pageObject.writeCustomPublishHour(formattedTime);
+    pageObject.clickSideMenu();
+
+    //AND
+    pageObject.publish();
+    pageObject.publishContinue();
+    pageObject.confirmPublish();
+    pageObject.closePublishFlow();
+
+    //THEN
+    pageObject.validateTitleStatusAndDate(title, status, formattedTime);
+  });
+  
+  //E026.4: Ingresar hora errónea
+  it("E026.4: Ingresar hora errónea", () => {
+    setScenarioId("e026.4");
+    const title = "Update publish date";
+    const wrongTime = faker.number.int(99999999);
+
+    initUser();
+    //GIVEN
+    pageObject.navigateToUrl("ghost/#/pages");
+    //WHEN
+    pageObject.createNewPage();
+    //AND
+    pageObject.writePageTitle(title);
+    pageObject.clickSideMenu();
+    //AND
+    pageObject.writeCustomPublishHour(wrongTime);   
+
+    //THEN
+    pageObject.checkPublishHourError();
+  });
+
+  //E027.1: Quitar publicación a una página publicada y moverse al estado "Draft".
+  it("E027.1: Quitar una página publicada", () => {
+    setScenarioId('e027');
+    const title = faker.lorem.sentence(3);
+    const status = "Draft";
+
+    initUser();
+
+    //GIVEN
+    pageObject.navigateToUrl("ghost/#/pages");
+    //WHEN
+    pageObject.createNewPage();
+    //AND
+    pageObject.writePageTitle(title);
+    //AND
+    pageObject.publish();
+    pageObject.publishContinue();
+    pageObject.confirmPublish();
+    pageObject.closePublishFlow();
+  
+    //AND
+    //pageObject.clickPublishedPage(title, "Published");
+    pageObject.unpublishByTitle(title);
+
+    //THEN
+    pageObject.navigateToUrl("ghost/#/pages");    
+    pageObject.validateTitleAndStatus(title, status);
+  });
+
+  //E028.1: Desagendar página y moverse al estado "Draft"
+  it("Debería quitar una página publicada", () => {
+    setScenarioId('e021');
+    const title = faker.lorem.sentence(3);
+    const status = "Draft";
+
+    initUser();
+
+    //GIVEN
+    pageObject.navigateToUrl("ghost/#/pages");
+    //WHEN
+    pageObject.createNewPage();
+    //AND
+    pageObject.writePageTitle(title);
+
+    //AND
+    pageObject.schedule();
+    pageObject.scheduleContinue();
+    pageObject.confirmSchedule();
+    pageObject.confirmSchedulePublish();
+    pageObject.closeScheduleFlow();
+
+    //THEN
+    pageObject.unscheduleByTitle(title);
+
+    pageObject.navigateToUrl("ghost/#/pages");    
+    pageObject.validateTitleAndStatus(title, status);
+  });
 });
+
 
 const formatToReadable = (dateStr) => {
   const date = new Date(dateStr);

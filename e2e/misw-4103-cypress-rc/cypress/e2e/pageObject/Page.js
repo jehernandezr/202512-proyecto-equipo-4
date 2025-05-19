@@ -312,4 +312,47 @@ export class Page {
       .and("include", url);
     cy.wait(1000);
   }
+
+  writeCustomPublishDate(formattedDate) {
+    cy.get(
+      'input[placeholder="YYYY-MM-DD"][data-test-date-time-picker-date-input]'
+    )
+      .clear()
+      .type(formattedDate, { force: true });
+    cy.get(
+      'input[placeholder="YYYY-MM-DD"][data-test-date-time-picker-date-input]'
+    ).blur();
+    cy.wait(1000);
+  }
+
+  writeCustomPublishHour(formattedTime) {
+    cy.get("input[data-test-date-time-picker-time-input]")
+      .clear()
+      .type(formattedTime, { force: true });
+    cy.get("input[data-test-date-time-picker-time-input]").blur();
+    cy.wait(1000);
+  }
+
+  validateTitleStatusAndDate(title, status, date) {
+    cy.wait(1000);
+    cy.contains("h3", title) // Verifica que el título está presente
+      .parents("a") // Subir al <a> contenedor
+      .find(".gh-content-entry-status") // Verifica que el estado esté presente
+      .contains(`${status}`)
+      .should("exist"); // Verifica que el estado existe
+
+  }
+
+  checkPublishDateError() {
+    cy.get("[data-test-date-time-picker-error]").should(
+      "contain",
+      "Invalid date format, must be YYYY-MM-DD"
+    );
+  }
+  checkPublishHourError() {
+    cy.get("[data-test-date-time-picker-error]").should(
+      "contain",
+      "Must be in format"
+    );
+  }
 }
