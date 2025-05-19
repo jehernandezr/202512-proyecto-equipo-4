@@ -32,7 +32,7 @@ Actividades a destacar:
 - Se continuó con buenas prácticas: Page Object Model y Given-When-Then.
 - Verificar el correcto funcionamiento de inputs complejos como títulos, extractos y cuerpos con caracteres especiales, emojis, scripts, idiomas no latinos, etc.
 
-En general, se alcanzó el objetivo de ejecutar los 120 escenarios que nos llevaron a encontrar **2** issues.
+En general, se alcanzó el objetivo de ejecutar los 120 escenarios que nos llevaron a encontrar **6** issues.
 
 ### Descripción de Estrategias Utilizadas
 
