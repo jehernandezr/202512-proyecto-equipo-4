@@ -148,6 +148,8 @@ Se generaron datos de forma dinámica con Faker.js usando funciones definidos en
 | E026.2 | F003| Ingresar fecha errónea en publicación de página. | A-priori | Cypress | Negativo |1|
 | E026.3 | F003| Actualizar hora de publicación.                  | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
 | E026.4 | F003| Ingresar hora errónea en publicacion de página.  | A-priori | Cypress | Negativo |1|
+| E027.1 | F003| Quitar publicación a una página publicada y moverse al estado "Draft"    | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
+| E028.1 | F003| Desagendar página y moverse al estado "Draft".                           | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
 | |  | | | | **Total**   | **120** |
 
 ### Reporte de Issues
