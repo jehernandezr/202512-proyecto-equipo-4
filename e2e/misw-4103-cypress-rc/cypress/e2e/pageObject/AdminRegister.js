@@ -72,21 +72,21 @@ export class AdminRegisterPage {
     ];
     const PoolInfoSomeEmpty = [
       {
-        ADMIN_NAME: " ",
+        ADMIN_NAME: "",
         USERNAME: "equipo-4@email.com.co",
         PASSWORD: "Uniandes123.",
         REGISTER_PAGE_SITE_NAME: "Ghosting MISW Site Null0",
       },
       {
         ADMIN_NAME: "Cypressenit Element 2 Misw",
-        USERNAME: " ",
+        USERNAME: "",
         PASSWORD: "Uniandes123.A",
         REGISTER_PAGE_SITE_NAME: "Ghosting MISW Site A2",
       },
       {
         ADMIN_NAME: "Cypressenit  Element 3 Misw",
         USERNAME: "equipo-4@email.com.co",
-        PASSWORD: " ",
+        PASSWORD: "",
         REGISTER_PAGE_SITE_NAME: "Ghosting MISW Site B3",
       },
       {

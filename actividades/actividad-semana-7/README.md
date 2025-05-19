@@ -102,12 +102,23 @@ Se generaron datos de forma dinámica con Faker.js usando funciones definidos en
 | E006.4 | F002 |Crear y publicar un Post con caracteres mayor al limite de 255. | Data pool a-priori. Título de 256 caracteres incluido manualmentee.|Kraken| Negativo | 1 |
 | E008.1 |F002 | Crear un draft post y verificar que es guardado. | Pseudo-aleatoria usando Faker.js. Títulos para draft generados aleatoriamente. |Kraken| Positivo | 4 |
 | E010.1 |F002 | Editar un post publicado con títulos naughty y re-publicarlo. | Data pool a-priori usando Mockaroo usando edit_title_naughty.json guardado en la carpeta fixtures. |Cypress| Positivo | 5| 
-| E011 | F004 |Crear una cuenta admin nueva en el setup y hacer logout y login nuevamente                         |        ||||
-| E012 | F004 |Intento de Login con credenciales incorrectas y correcion de credenciales para un login exitoso    |        ||||
-| E013 | F005 |Intentar Crear un nuevo Miembro por primera vez luego de logearse                                  |        ||||
-| E014 | F005 |Intentar Crear un nuevo Miembro con correo repetido luego de logearse                              |        ||||
-| E015 | F005| Editar la informacion de un Miembro luego de tener +1 miembro creado haciendo filtro por el nombre |        ||||
-| E016 | F005| Editar la informacion de un Miembro luego de tener +1 miembro creado y eliminarlo finalmente       |        ||||
+| E011.1 | F004 |Crear una cuenta admin nueva en el setup y hacer logout y login nuevamente                         |  a-priori      |Cypress|Positivo|1|
+| E011.2 | F004 |Intentar Crear una cuenta admin nueva en el setup algunos datos vacios                             |  a-priori      |Cypress|Negativa|1|
+| E011.3 | F004 |Intentar Crear una cuenta admin nueva en el setup datos frontera                                   |  dinamica       |Cypress|Positivo|1|
+| E011.4 | F004 |Intentar Crear una cuenta admin nueva en el setup datos invalidos                                  |  pseudo-aleatoria |Cypress|Negativa|1|
+| E011.5 | F004 |Intentar Crear una cuenta admin nueva en el setup datos correctos pero correo Invalido             |  pseudo-aleatoria |Cypress|Negativa|1|
+| E012.1 | F004 |Intento de Login con credenciales vacias                                                           |  a-priori         |Cypress|Negativa|1|
+| E012.2 | F004 |Intento de Login con credenciales invalidas en formato incorrecto                                  |  pseudo-aleatoria |Cypress|Negativa|1|
+| E012.3 | F004 |Intento de Login con correo invalido contraseña correcta                                           |  pseudo-aleatoria |Cypress|Negativa|1|
+| E012.4 | F004 |Intento de Login con correo valido y contraseña incorrecta                                         |  pseudo-aleatoria |Cypress|Negativa|1|
+| E012.5 | F004 |Intento de Login con credenciales incorrectas y retrie de login correcto                           |  pseudo-aleatoria |Cypress|Mixta|1|
+| E012.6 | F004 |Intento de Login con credenciales incorrectas y muchos retries bloquear usuario                    |  pseudo-aleatoria |Cypress|Negativa|1|
+| E013.1 | F005 |Intentar Crear un nuevo Miembro Datos Validos                                                      |  a-priori         |Cypress|Positiva|5|
+| E013.2 | F005 |Intentar Crear un nuevo Miembro con tag no valido                                                  |  dinamica         |Cypress|Negativa|5|
+| E013.3 | F005 | Intentar Crear un nuevo Miembro con email o nombre o note no valido                               |  dinamica         |Cypress|Negativa|3|
+| E014 | F005 |Intentar Crear un nuevo Miembro con correo repetido luego de logearse                                |  a-priori         |Cypress|Mixta|5|
+| E015 | F005| Editar la informacion de un Miembro luego de tener +1 miembro creado haciendo filtro por el nombre |  a-priori           |Cypress|Positiva|1|
+| E016 | F005| Editar la informacion de un Miembro luego de tener +1 miembro creado y eliminarlo finalmente       | a-prioria + pseudo-aleatoria  |Cypress|Positiva|5|
 | E017.1 | F003 |Crear una página en draft con título menor o igual a 255.       | Pseudo-aleatoria Faker.js | Cypress | Positivo |1|
 | E017.2 | F003 | Intentar publicar una página con título mayor a 255 caracteres.| Pseudo-aleatoria Faker.js | Cypress | Negativo |1|
 | E017.3 | F003 | Publicar una página con título cadena vacía.                   | A-priori                  | Cypress | Negativo |1|
