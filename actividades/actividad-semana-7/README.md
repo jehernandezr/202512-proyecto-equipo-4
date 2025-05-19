@@ -156,6 +156,7 @@ Se generaron datos de forma dinámica con Faker.js usando funciones definidos en
 |---------|----------------------------------------------------------|
 |[BUG001](https://github.com/Uniandes-MISW4103/202512-proyecto-equipo-4/issues/16)| Creación de títulos con emojis en Post |
 |[BUG002](https://github.com/Uniandes-MISW4103/202512-proyecto-equipo-4/issues/17)|Creación de títulos con caracteres especiales en Post|
-
-
-### El resumen de los pros y los contras de las herramientas para regresión visual utilizadas
+|[BUG003](https://github.com/Uniandes-MISW4103/202512-proyecto-equipo-4/issues/15)| Permitir crear cuenta admin con correo invalido |
+|[BUG004](https://github.com/Uniandes-MISW4103/202512-proyecto-equipo-4/issues/19)| Error Mal mapeado sobre el nombre de un miembro pero relacionado a un tag|
+|[BUG005](https://github.com/Uniandes-MISW4103/202512-proyecto-equipo-4/issues/18)| No se le muestra al usuario el numero maximo de caracteres muestra error backend |
+|[BUG006](https://github.com/Uniandes-MISW4103/202512-proyecto-equipo-4/issues/20)| Se daña el layout al poner un nombre muy largo|
