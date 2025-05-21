@@ -178,7 +178,7 @@ class PostPage {
         for (const post of posts) {
             const titleEl = await post.$('.gh-content-entry-title');
             const statusEl = await post.$('.draft');
-            await titleEl.waitForDisplayed({timeout: 1000});
+            await titleEl.waitForDisplayed({ timeout: 1000 });
             if (await titleEl.isExisting() && await statusEl.isExisting()) {
                 const titleText = await titleEl.getText();
                 const statusText = await statusEl.getText();
@@ -186,17 +186,6 @@ class PostPage {
                     throw new Error(`Found a draft post with title "${title}", but it should not exist.`);
                 }
             }
-        }
-    }
-
-    async assertPublishButtonNotExists() {
-        const button = await this.driver.$('[data-test-button="publish-flow"]');
-
-        const exists = await button.isExisting();
-        const visible = exists ? await button.isDisplayed() : false;
-
-        if (exists && visible) {
-            throw new Error('Publish button found.');
         }
     }
 
@@ -214,8 +203,7 @@ class PostPage {
 
     async editTitle(title) {
         const element = await this.driver.$(".gh-editor-title");
-        await element.clearValue();
-        await element.addValue(title);
+        await element.setValue(title);
         await this.driver.pause(500);
     }
 

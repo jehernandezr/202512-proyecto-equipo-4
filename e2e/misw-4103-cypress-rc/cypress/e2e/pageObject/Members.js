@@ -1,103 +1,6 @@
-import { faker } from "@faker-js/faker";
-
 export class MembersPage {
   constructor(apiUrl) {
     this.apiUrl = apiUrl;
-  }
-
-  randomPickArrayElem(array) {
-    const randomIndex = Math.floor(Math.random() * array.length);
-    return array[randomIndex];
-  }
-
-  dataPoolOnline(escenarioType) {
-    const PoolInvalidLabel = [
-      {
-        name: faker.person.fullName(),
-        email: faker.internet.email(),
-        label: faker.string.alphanumeric(
-          faker.number.int({ min: 192, max: 200 })
-        ),
-      },
-      {
-        name: faker.person.fullName(),
-        email: faker.internet.email(),
-        label: faker.string.alphanumeric(
-          faker.number.int({ min: 192, max: 200 })
-        ),
-      },
-      {
-        name: faker.person.fullName(),
-        email: faker.internet.email(),
-        label: faker.string.alphanumeric(
-          faker.number.int({ min: 192, max: 200 })
-        ),
-      },
-      {
-        name: faker.person.fullName(),
-        email: faker.internet.email(),
-        label: faker.string.alphanumeric(
-          faker.number.int({ min: 192, max: 200 })
-        ),
-      },
-      {
-        name: faker.person.fullName(),
-        email: faker.internet.email(),
-        label: faker.string.alphanumeric(
-          faker.number.int({ min: 192, max: 200 })
-        ),
-      },
-    ];
-    const PoolInvalidOther = [
-      {
-        name: faker.word.words(100),
-        email: faker.internet.email(),
-        label: faker.word.adverb(30),
-        note: faker.lorem.paragraph({ min: 1, max: 1 }),
-        type: "InvalidName",
-      },
-      {
-        name: faker.person.fullName(),
-        email: faker.string.alpha(301).concat("@", faker.internet.domainName()),
-        label: faker.word.adverb(30),
-        note: faker.lorem.paragraph({ min: 1, max: 1 }),
-        type: "InvalidEmail",
-      },
-      {
-        name: faker.person.fullName(),
-        email: faker.internet.email(),
-        label: faker.word.adverb(30),
-        note: faker.lorem.paragraph({ min: 15, max: 30 }),
-        type: "InvalidNote",
-      },
-    ];
-    if (escenarioType === "InvalidLabel") return PoolInvalidLabel;
-    if (escenarioType === "InvalidNameOrEmailOrTitle") return PoolInvalidOther;
-  }
-  dataPollApriori(escenarioType) {
-    const PoolValidInfo = [
-      {
-        name: "Dulcia Hullins",
-        email: "dhullins0@imdb.com",
-      },
-      {
-        name: "Salaidh Sweeten",
-        email: "ssweeten1@nymag.com",
-      },
-      {
-        name: "Cullan Aizikovitch",
-        email: "caizikovitch2@dmoz.org",
-      },
-      {
-        name: "Kylynn Yersin",
-        email: "kyersin3@webmd.com",
-      },
-      {
-        name: "Homere Rabbe",
-        email: "hrabbe4@sitemeter.com",
-      },
-    ];
-    if (escenarioType === "Valid") return PoolValidInfo;
   }
 
   goToMemberPage() {
@@ -121,23 +24,6 @@ export class MembersPage {
     cy.get('.gh-cp-member-email-name input[name="email"]').clear();
 
     cy.get('.gh-cp-member-email-name input[name="email"]').type(email);
-    cy.wait(100);
-  }
-
-  enterMemberLabel(label) {
-    cy.get('label[for="label-input"]').siblings("div").click();
-    cy.wait(100);
-    cy.get('label[for="label-input"]').siblings("div").find("input").clear();
-    cy.get('label[for="label-input"]')
-      .siblings("div")
-      .find("input")
-      .type(`${label}{enter}`);
-
-    cy.wait(100);
-  }
-  enterMemberNote(note) {
-    cy.get("#member-note").clear();
-    cy.get("#member-note").type(note);
     cy.wait(100);
   }
 
@@ -194,6 +80,7 @@ export class MembersPage {
   }
 
   selectMemberActions() {
+  
     cy.get('button[data-test-button="member-actions"]').click();
   }
 
@@ -211,6 +98,7 @@ export class MembersPage {
 
     const selectedMember = this.getMemberFromList(name, email);
 
+
     selectedMember.should("have.length", 1);
   }
 
@@ -219,31 +107,5 @@ export class MembersPage {
       "contain",
       error
     );
-  }
-
-  assertInvalidLabel(error) {
-    cy.get('label[for="member-name"]').siblings("p").should("contain", error);
-  }
-
-  assertInvalidMemeberName(error) {
-    cy.get('label[for="member-name"]').siblings("p").should("contain", error);
-  }
-  assertInvalidEmail(error) {
-    cy.get('label[for="member-email"]').siblings("p").contains(error);
-  }
-  assertInvalidNote(error) {
-    cy.get('label[for="member-note"]').siblings("p").should("contain", error);
-  }
-
-  ignoreCurrentSaveOrEdit() {
-    cy.get("body").then(($body) => {
-      const $btn = $body.find(
-        'div[data-test-modal="unsaved-settings"] button[data-test-leave-button]'
-      );
-      if ($btn.length && $btn.is(":visible")) {
-        cy.wrap($btn).click();
-        cy.wait(1000);
-      }
-    });
   }
 }

@@ -1,22 +1,17 @@
 Feature: Create and Publish a new Post
   As an author
-  I want to try to create a post with a title smaller than 255 chars and publish it
+  I want to create and publish a post in Ghost
   So that it appears publicly on my site
 
   @user1 @web @requiresRegisterAndLogin
-  Scenario Outline: E006.3 - Prueba de borde con títulos de post cercanos al límite de 255-1 y 255 caracteres
+  Scenario: E006 - Como autor creo un nuevo post y lo publico
     Given I navigate to page as loged admin
+    And I set the screenshot id to "e006"
     When I click on new post button
-    And I enter post title "<title>"
+    And I enter post title "<TITLE_NEW_POST>"
     And I enter post body "<BODY_TEXT_POST>"
     And I click on publish button
     And I click on continue to review
     And I confirm publish post
     And I close publish panel
-    Then I should see that the post title is "<title>" and status is Published
-    And I wait for 1 seconds
-
-    Examples:
-      | title       |
-      | 254AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA |
-      | 255AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA |
+    Then I should see that the post title is "<TITLE_NEW_POST>" and status is Published

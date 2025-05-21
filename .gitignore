@@ -137,3 +137,4 @@ dist
 
 # MISW 4103 - Team 4
 /package-lock.json
+.DS_Store

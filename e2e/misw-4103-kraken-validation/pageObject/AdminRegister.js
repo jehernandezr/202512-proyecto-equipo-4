@@ -1,0 +1,117 @@
+class AdminRegisterPage {
+  constructor(driver, apiUrl) {
+    this.driver = driver;
+    this.apiUrl = apiUrl;
+  }
+
+  async goToAdminPage() {
+    await this.driver.url(`${this.apiUrl}/ghost`);
+    await this.driver.pause(1000);
+  }
+
+  async setupAdminAccount(fullName, blogName, email, password) {
+    await this.goToAdminPage();
+    await this.driver.pause(1000);
+    await this.enterBlogName(blogName);
+    await this.driver.pause(500);
+    await this.enterFullName(fullName);
+    await this.driver.pause(500);
+    await this.enterEmail(email);
+    await this.driver.pause(500);
+    await this.enterPassword(password);
+    await this.driver.pause(500);
+    // Wait for the create account button to be clickable
+
+    await this.clickCreateAccount();
+    await this.driver.pause(500);
+    await this.clickSkipOnboarding();
+    await this.driver.pause(500);
+    await this.hideNewsNotification();
+    await this.driver.pause(500);
+  }
+
+  async clickCreateAccount() {
+    const createAccountButton = await this.driver.$(
+      "form button[type='submit']"
+    );
+    await createAccountButton.waitForDisplayed({ timeout: 1000 });
+    await createAccountButton.click();
+  }
+
+  async clickSkipOnboarding() {
+    await this.driver.pause(1000);
+    const skipOnboardingButton = await this.driver.$("#ob-skip");
+    await skipOnboardingButton.waitForDisplayed({ timeout: 1000 });
+    await skipOnboardingButton.click();
+  }
+
+  async enterFullName(fullName) {
+    const fullNameInput = await this.driver.$('input[name="name"]');
+    await fullNameInput.setValue(fullName);
+  }
+  async enterBlogName(blogName) {
+    const blogNameInput = await this.driver.$('input[name="blog-title"]');
+    await blogNameInput.waitForDisplayed({ timeout: 1000 });
+    await blogNameInput.setValue(blogName);
+  }
+  async enterEmail(email) {
+    const emailInput = await this.driver.$('input[name="email"]');
+    await emailInput.waitForDisplayed({ timeout: 1000 });
+    await emailInput.setValue(email);
+  }
+  async enterPassword(password) {
+    const passwordInput = await this.driver.$('input[name="password"]');
+    await passwordInput.waitForDisplayed({ timeout: 1000 });
+    await passwordInput.setValue(password);
+  }
+  async obtaintWelcomeMessage() {
+    const welcomeMessage = await this.driver.$(".gh-onboarding-header>p");
+    await welcomeMessage.waitForDisplayed({ timeout: 2000 });
+    const text = await welcomeMessage.getText();
+    return text;
+  }
+
+  async hideNewsNotification() {
+    try {
+      const toastNews = await this.driver.$(
+        ".gh-nav-bottom>.gh-sidebar-banner>button"
+      );
+      await toastNews.waitForDisplayed({ timeout: 2000 });
+      await toastNews.click();
+    } catch (error) {}
+  }
+
+  async logout() {
+    await this.driver.pause(500);
+
+    await this.hideNewsNotification();
+
+    const profileDivElement = await this.driver.$(
+      ".gh-nav-bottom .gh-user-avatar"
+    );
+    await profileDivElement.waitForDisplayed({ timeout: 1000 });
+    await profileDivElement.click();
+
+    const logoutButton = await this.driver.$(".user-menu-signout");
+    await logoutButton.waitForDisplayed({ timeout: 1000 });
+    await logoutButton.click();
+    await this.driver.pause(500);
+  }
+
+  async sigin(email, password) {
+    const emailInput = await this.driver.$("#identification");
+    await emailInput.waitForDisplayed({ timeout: 1000 });
+    await emailInput.setValue(email);
+
+    const passwordInput = await this.driver.$("#password");
+    await passwordInput.waitForDisplayed({ timeout: 1000 });
+    await passwordInput.setValue(password);
+
+    const loginButton = await this.driver.$(".login.gh-btn");
+    await loginButton.click();
+
+    await this.driver.pause(500);
+  }
+}
+
+module.exports = AdminRegisterPage;

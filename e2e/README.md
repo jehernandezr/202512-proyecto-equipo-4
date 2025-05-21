@@ -40,7 +40,7 @@ Antes de ejecutar las pruebas, deben instalar todas las dependencias necesarias.
 
 ## Distribucion De carpetas
 
-- Se crean carpetas respectivas para tener separadas las pruebas de la version BASE de RELEASE CANDIDATE (rc):
+- Se crean carpetas respectivas para tener separadas las pruebas de la version BASE de RELEASE CANDIDATE (rc) y para la version de validacion de datos:
 
 
 ```bash
@@ -59,3 +59,10 @@ Antes de ejecutar las pruebas, deben instalar todas las dependencias necesarias.
  misw-4103-cypress-base
 ```
 
+```bash
+ misw-4103-cypress-validation
+```
+
+```bash
+ misw-4103-kraken-validation
+```

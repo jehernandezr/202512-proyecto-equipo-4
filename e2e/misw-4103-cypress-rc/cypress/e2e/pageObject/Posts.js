@@ -1,6 +1,3 @@
-import {faker} from '@faker-js/faker'
-
-
 export class PostPage {
     constructor(apiUrl) {
         this.apiUrl = apiUrl;
@@ -11,21 +8,17 @@ export class PostPage {
     }
 
     enterTitlePost(title) {
-        cy.get('.gh-editor-title').clear().type(title, {parseSpecialCharSequences: false});
+        cy.get('.gh-editor-title').clear().type(title);
     }
 
     enterBodyPost(description) {
         cy.get('[data-lexical-editor="true"]').then(($editors) => {
-            cy.wrap($editors[0]).clear().type(description, {parseSpecialCharSequences: false});
+            cy.wrap($editors[0]).clear().type(description);
         });
     }
 
     clickOnPublishButton() {
         cy.get('[data-test-button="publish-flow"]').first().click();
-    }
-
-    clickOnUpdatePost() {
-        cy.get('[data-test-button="publish-save"]').first().click({force: true});
     }
 
     reviewNewPost() {
@@ -80,12 +73,12 @@ export class PostPage {
     verifyPostExists(title, status) {
         cy.visit(`${this.apiUrl}/ghost/#/posts`);
         cy.wait(500);
-        cy.get('.gh-posts-list-item-group').each(($el) => {
-            const titleText = $el.find('.gh-content-entry-title').text().trim();
-            const statusText = $el.find('.gh-content-status span').text().trim().toLowerCase();
-            if (titleText === title && statusText === status.toLowerCase()) {
+        cy.get('.gh-posts-list-item').each(($el) => {
+            const titleText = $el.find(title).text().trim();
+            const statusText = $el.find(status).text().trim();
+            if (titleText === title && statusText === status) {
                 expect(titleText).to.eq(title);
-                expect(statusText).to.eq(status.toLowerCase());
+                expect(statusText).to.eq(status);
                 return false;
             }
         });
@@ -102,25 +95,20 @@ export class PostPage {
         });
     }
 
-    verifyPostBodyContent(description) {
-        cy.get('[data-lexical-editor="true"]').then(($editors) => {
-            const actualText = $editors[0].innerText.trim();
-            expect(actualText).to.eq(description);
-        });
-    }
-
     clickAnalyticsButton() {
         cy.get('.gh-post-list-cta.stats').first().click({force: true});
     }
 
-    openPostSettingsSidebar() {
-        cy.get('[data-test-psm-trigger]')
-            .should('be.visible')
-            .click();
-        cy.wait(500);
+    clickEditPostFromActions() {
+        cy.get('[data-test-button="analytics-actions"]').first().click({force: true});
+        cy.get('.edit-post').first().click({force: true});
     }
 
-    closePostSettingsSidebar() {
+    clickUpdatePost() {
+        cy.get('[data-test-button="publish-save"]').first().click({force: true});
+    }
+
+    openPostSettingsSidebar() {
         cy.get('[data-test-psm-trigger]')
             .should('be.visible')
             .click();
@@ -140,57 +128,5 @@ export class PostPage {
             .scrollIntoView()
             .should('be.visible')
             .click({force: true});
-    }
-
-    getMockaroo(schemaName) {
-        const apiKey = 'ce5db0d0';
-        const url = `https://my.api.mockaroo.com/${schemaName}.json?key=${apiKey}`;
-        return cy.request('GET', url);
-    }
-
-    getFaker(size) {
-        const types = [
-            faker.lorem.sentence,
-            faker.lorem.words,
-            faker.string.uuid,
-            faker.string.symbol({min: 10, max: 100}),
-            faker.internet.emoji,
-            faker.image.avatar(),
-            faker.lorem.slug(10),
-            faker.image.urlPicsumPhotos(),
-            faker.location.streetAddress(),
-            faker.system.networkInterface({interfaceSchema: 'mac'}),
-        ];
-        const pool = [];
-        for (let i = 0; i < size; i++) {
-            const randomType = faker.helpers.arrayElement(types);
-            const value = typeof randomType === 'function' ? randomType() : randomType;
-            pool.push({lorem: value});
-        }
-        return new Cypress.Promise((resolve) => {
-            resolve({body: pool});
-        });
-    }
-
-    enterExcerptText(text) {
-        const data = String(text);
-        cy.get('textarea[name="post-setting-custom-excerpt"]')
-            .click({force: true})
-            .type(data, {parseSpecialCharSequences: false, force: true});
-    }
-
-    verifyExcerptText(expected) {
-        cy.get('textarea[name="post-setting-custom-excerpt"]')
-            .should('be.visible')
-            .invoke('val')
-            .then((actualText) => {
-                expect(actualText.trim()).to.eq(expected);
-            });
-    }
-
-    verifyExcerptLimitError() {
-        cy.get('.gh-alert-content')
-            .should('be.visible')
-            .and('contain.text', 'Validation failed: Excerpt cannot be longer than 300 characters.');
     }
 }
